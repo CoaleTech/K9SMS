@@ -1,0 +1,81 @@
+2025-12-23 18:25:59,193 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:25:59,243 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:25:59,265 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:25:59,266 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:25:59,279 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:25:59,279 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:28:27,175 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_count'}
+2025-12-23 18:28:27,248 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_count'}
+2025-12-23 18:28:27,249 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_count'}
+2025-12-23 18:28:27,274 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:28:27,276 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:28:27,321 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:28:27,342 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:28:27,349 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:28:27,369 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:29:11,769 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_count'}
+2025-12-23 18:29:11,769 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:29:11,770 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_count'}
+2025-12-23 18:29:11,771 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_count'}
+2025-12-23 18:29:11,774 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:29:11,775 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:29:11,818 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:29:11,818 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-23 18:29:11,819 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'cmd': 'frappe.client.get_list'}
+2025-12-30 17:10:18,540 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'limit_page_length': 25, 'limit_start': 0, 'cmd': 'k9_security.k9_management.api.staff.get_staff_shift_assignments'}
+2026-01-01 00:48:32,170 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'doctype': 'K9 Training Program', 'fields': ['name', 'program_name', 'program_type', 'status', 'description', 'duration_hours', 'duration_weeks', 'max_participants', 'difficulty_level', 'instructor', 'certification_type', 'certification_name', 'certification_expiry_months', 'prerequisites', 'curriculum', 'objectives', 'target_audience', 'materials_required', 'evaluation_criteria', 'calculated_duration', 'created_by', 'created_date', 'duration_days', 'modified', 'creation'], 'filters': {}, 'order_by': 'creation desc', 'limit_page_length': 500, 'cmd': 'frappe.client.get_list'}
+2026-01-01 00:49:23,760 ERROR frappe New Exception collected in error log
+Site: k9
+Form Dict: {'doctype': 'K9 Training Program', 'fields': ['name', 'program_name', 'program_type', 'status', 'description', 'duration_hours', 'duration_weeks', 'max_participants', 'difficulty_level', 'instructor', 'certification_type', 'certification_name', 'certification_expiry_months', 'prerequisites', 'curriculum', 'objectives', 'target_audience', 'materials_required', 'evaluation_criteria', 'calculated_duration', 'created_by', 'created_date', 'duration_days', 'modified', 'creation'], 'filters': {}, 'order_by': 'creation desc', 'limit_page_length': 500, 'cmd': 'frappe.client.get_list'}

@@ -1,0 +1,940 @@
+2025-12-23 13:24:28,421 DEBUG cd K9SMS && python3.12 -m venv env
+2025-12-23 13:24:31,644 DEBUG cd K9SMS && /Users/mac/ERPNext/K9SMS/env/bin/python -m pip install --quiet --upgrade pip
+2025-12-23 13:24:34,648 DEBUG cd K9SMS && /Users/mac/ERPNext/K9SMS/env/bin/python -m pip install --quiet wheel
+2025-12-23 13:24:37,048 LOG Getting frappe
+2025-12-23 13:24:37,048 DEBUG cd K9SMS/apps && git clone https://github.com/frappe/frappe.git --branch version-15 --depth 1 --origin upstream
+2025-12-23 13:25:07,536 LOG Installing frappe
+2025-12-23 13:25:07,537 DEBUG cd /Users/mac/ERPNext/K9SMS && /Users/mac/ERPNext/K9SMS/env/bin/python -m pip install --quiet --upgrade -e /Users/mac/ERPNext/K9SMS/apps/frappe 
+2025-12-23 13:27:37,967 DEBUG cd /Users/mac/ERPNext/K9SMS/apps/frappe && yarn install --check-files
+2025-12-23 13:27:51,693 DEBUG cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe:
+2025-12-23 13:27:51,912 WARNING cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe: executed with exit code 7
+2025-12-23 13:27:51,913 WARNING restarting supervisor group `frappe:` failed. Use `bench restart` to retry.
+2025-12-23 13:27:51,913 DEBUG cd K9SMS && bench build
+2025-12-23 13:27:52,134 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-23 13:28:19,175 LOG setting up backups
+2025-12-23 13:31:00,119 LOG backups were set up
+2025-12-23 13:31:00,119 INFO Bench K9SMS initialized
+2025-12-23 13:31:02,648 INFO A newer version of bench is available: 5.27.0 → 5.28.0
+2025-12-23 13:36:37,696 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench get-app erpnext --branch version-15
+2025-12-23 13:36:39,271 LOG Getting erpnext
+2025-12-23 13:36:39,271 DEBUG cd ./apps && git clone https://github.com/frappe/erpnext.git --branch version-15 --depth 1 --origin upstream
+2025-12-23 13:37:47,572 LOG Installing erpnext
+2025-12-23 13:37:47,572 DEBUG cd /Users/mac/ERPNext/K9SMS && /Users/mac/ERPNext/K9SMS/env/bin/python -m pip install --quiet --upgrade -e /Users/mac/ERPNext/K9SMS/apps/erpnext 
+2025-12-23 13:38:04,486 DEBUG cd /Users/mac/ERPNext/K9SMS/apps/erpnext && yarn install --check-files
+2025-12-23 13:38:05,004 DEBUG bench build --app erpnext
+2025-12-23 13:38:05,224 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app erpnext
+2025-12-23 13:38:17,210 DEBUG cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe:
+2025-12-23 13:38:17,516 WARNING cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe: executed with exit code 7
+2025-12-23 13:38:17,516 WARNING restarting supervisor group `frappe:` failed. Use `bench restart` to retry.
+2025-12-23 13:38:18,505 INFO A newer version of bench is available: 5.27.0 → 5.28.0
+2025-12-23 13:40:05,302 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench get-app hrms --branch version-15
+2025-12-23 13:40:07,235 LOG Getting hrms
+2025-12-23 13:40:07,235 DEBUG cd ./apps && git clone https://github.com/frappe/hrms.git --branch version-15 --depth 1 --origin upstream
+2025-12-23 13:40:22,923 LOG Installing hrms
+2025-12-23 13:40:22,924 DEBUG cd /Users/mac/ERPNext/K9SMS && /Users/mac/ERPNext/K9SMS/env/bin/python -m pip install --quiet --upgrade -e /Users/mac/ERPNext/K9SMS/apps/hrms 
+2025-12-23 13:40:25,850 DEBUG cd /Users/mac/ERPNext/K9SMS/apps/hrms && yarn install --check-files
+2025-12-23 13:40:53,590 DEBUG bench build --app hrms
+2025-12-23 13:40:53,827 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app hrms
+2025-12-23 13:41:22,749 DEBUG cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe:
+2025-12-23 13:41:22,985 WARNING cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe: executed with exit code 7
+2025-12-23 13:41:22,986 WARNING restarting supervisor group `frappe:` failed. Use `bench restart` to retry.
+2025-12-23 13:41:23,765 INFO A newer version of bench is available: 5.27.0 → 5.28.0
+2025-12-23 13:42:50,372 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench new-site k9
+2025-12-23 13:45:04,972 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench use k9
+2025-12-23 13:45:19,601 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench install erpnext
+2025-12-23 13:45:19,602 WARNING superuser privileges required for this command
+2025-12-23 13:45:38,042 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench install-app erpnext
+2025-12-23 13:48:56,742 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench install-app hrms
+2025-12-23 13:53:38,575 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench new-app k9_security
+2025-12-23 13:53:38,582 LOG creating new app k9_security
+2025-12-23 13:54:49,956 LOG Installing k9_security
+2025-12-23 13:54:49,959 DEBUG cd /Users/mac/ERPNext/K9SMS && /Users/mac/ERPNext/K9SMS/env/bin/python -m pip install --quiet --upgrade -e /Users/mac/ERPNext/K9SMS/apps/k9_security 
+2025-12-23 13:54:52,781 DEBUG bench build --app k9_security
+2025-12-23 13:54:52,993 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 13:54:57,671 DEBUG cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe:
+2025-12-23 13:54:57,895 WARNING cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe: executed with exit code 7
+2025-12-23 13:54:57,895 WARNING restarting supervisor group `frappe:` failed. Use `bench restart` to retry.
+2025-12-23 13:54:59,117 INFO A newer version of bench is available: 5.27.0 → 5.28.0
+2025-12-23 13:55:05,013 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 install-app k9_security
+2025-12-23 14:01:41,522 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 14:06:00,068 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 list-apps
+2025-12-23 14:06:14,889 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 14:06:24,266 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-23 14:06:24,955 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-23 14:06:24,955 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-23 14:06:24,956 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-23 14:06:24,956 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-23 14:28:24,120 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 14:32:14,061 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 14:33:03,585 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 14:33:40,794 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 14:34:31,640 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-23 14:35:46,140 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 14:36:19,357 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 14:37:14,427 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench new-page k9-dashboard --app k9_security --module k9_management --title K9 Security Dashboard
+2025-12-23 14:50:18,454 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-23 14:50:58,825 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-23 15:03:46,640 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench buuld --app k9_security
+2025-12-23 15:04:00,425 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 15:09:34,909 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-23 15:12:26,852 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-23 15:12:27,538 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-23 15:12:27,547 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-23 15:12:27,547 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-23 15:12:27,553 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-23 15:21:11,999 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench new-doctype K9 Breed --module K9 Management --fields [{"fieldname": "breed_name", "label": "Breed Name", "fieldtype": "Data", "reqd": 1, "unique": 1, "in_list_view": 1}, {"fieldname": "breed_category", "label": "Breed Category", "fieldtype": "Select", "options": "Working Dog\nGuard Dog\nDetection Dog\nSearch and Rescue\nMilitary Working Dog\nOther", "reqd": 1, "in_list_view": 1}, {"fieldname": "description", "label": "Description", "fieldtype": "Small Text"}, {"fieldname": "average_lifespan", "label": "Average Lifespan (Years)", "fieldtype": "Int"}, {"fieldname": "average_weight_kg", "label": "Average Weight (kg)", "fieldtype": "Float"}, {"fieldname": "temperament", "label": "Temperament", "fieldtype": "Small Text"}, {"fieldname": "specializations_suitable", "label": "Suitable Specializations", "fieldtype": "Table", "options": "K9 Breed Specialization"}, {"fieldname": "is_active", "label": "Is Active", "fieldtype": "Check", "default": 1}]
+2025-12-23 15:21:17,874 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench frappe --help
+2025-12-23 15:21:56,629 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --help
+2025-12-23 15:27:15,524 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench doctor
+2025-12-23 15:28:58,776 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_reports.doctype.k9_dashboard_metrics.k9_dashboard_metrics.get_dashboard_data
+2025-12-23 15:29:41,817 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 15:30:14,875 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 15:30:40,162 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_reports.doctype.k9_dashboard_metrics.k9_dashboard_metrics.get_dashboard_data
+2025-12-23 15:36:11,433 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 15:36:32,253 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_reports.doctype.k9_dashboard_metrics.k9_dashboard_metrics.get_dashboard_data
+2025-12-23 15:37:01,967 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_reports.doctype.k9_dashboard_metrics.k9_dashboard_metrics.get_dashboard_data
+2025-12-23 15:37:28,209 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_reports.doctype.k9_dashboard_metrics.k9_dashboard_metrics.get_dashboard_data
+2025-12-23 15:37:36,474 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_reports.doctype.k9_dashboard_metrics.k9_dashboard_metrics.get_dashboard_data
+2025-12-23 15:37:52,309 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_reports.doctype.k9_dashboard_metrics.k9_dashboard_metrics.get_dashboard_data
+2025-12-23 15:38:02,863 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_reports.doctype.k9_dashboard_metrics.k9_dashboard_metrics.get_dashboard_data
+2025-12-23 15:38:47,897 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 15:39:07,480 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_reports.doctype.k9_dashboard_metrics.k9_dashboard_metrics.get_dashboard_data
+2025-12-23 15:40:07,803 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_reports.doctype.k9_dashboard_metrics.k9_dashboard_metrics.get_dashboard_data
+2025-12-23 16:00:22,321 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 16:00:50,935 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 16:26:04,045 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-23 16:26:04,972 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-23 16:26:04,972 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-23 16:26:04,974 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-23 16:26:04,981 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-23 16:26:31,762 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 16:28:51,380 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 16:32:05,524 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 16:34:36,265 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 16:35:37,648 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 16:36:52,990 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 16:38:32,824 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 16:49:25,328 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 17:03:19,304 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-23 17:10:35,698 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-23 17:10:36,643 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-23 17:10:36,648 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-23 17:10:36,650 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-23 17:10:36,651 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-23 17:52:52,106 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 17:53:39,160 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 17:57:56,558 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 18:00:01,750 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2025-12-23 18:02:14,527 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 18:04:45,446 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 18:07:08,828 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 18:13:30,759 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-23 18:16:48,663 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-23 18:18:35,977 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-23 18:21:12,951 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-23 18:23:16,686 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-23 18:24:18,362 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-23 18:24:19,361 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-23 18:24:19,361 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-23 18:24:19,365 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-23 18:24:19,368 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-23 18:24:29,830 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-website-cache
+2025-12-23 18:25:45,186 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-23 18:27:12,047 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-23 18:28:12,321 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-23 18:31:15,464 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-23 18:32:16,987 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-23 18:41:25,529 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-23 18:41:54,863 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-23 18:41:55,474 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-23 18:41:55,476 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-23 18:41:55,482 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-23 18:41:55,483 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-23 18:43:18,691 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-website-cache
+2025-12-23 18:43:36,634 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 18:48:40,890 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-23 18:49:47,992 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security --force
+2025-12-23 19:08:42,644 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 20:29:55,290 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench status
+2025-12-23 20:33:19,785 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --site k9
+2025-12-23 20:34:08,051 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-23 20:34:47,578 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.client.get_list('K9 Dog')
+2025-12-23 20:34:56,038 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-23 20:35:13,222 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute create_test_dog
+2025-12-23 20:35:30,578 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-23 20:35:58,800 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-23 20:36:17,167 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-23 20:36:27,372 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-23 20:36:42,352 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-23 20:37:06,257 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-23 20:37:35,680 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-23 20:37:41,812 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-23 20:37:52,246 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-23 20:37:54,104 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-23 20:38:38,715 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 20:41:31,273 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-23 20:41:33,146 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-website-cache
+2025-12-23 20:42:11,620 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.website.utils.clear_website_cache()
+2025-12-23 20:42:25,573 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.website.utils.clear_website_cache
+2025-12-23 20:50:14,997 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.website.utils.clear_website_cache
+2025-12-23 22:01:35,711 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 22:04:08,498 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-23 22:04:09,260 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-23 22:04:09,263 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-23 22:04:09,266 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-23 22:04:09,268 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-23 22:08:31,967 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-23 22:08:32,558 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-23 22:08:32,559 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-23 22:08:32,563 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-23 22:08:32,574 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-23 22:22:33,778 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-23 22:22:34,443 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-23 22:22:34,450 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-23 22:22:34,452 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-23 22:22:34,454 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-23 22:24:48,085 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-23 22:24:48,713 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-23 22:24:48,726 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-23 22:24:48,726 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-23 22:24:48,730 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-23 22:25:50,593 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-23 22:25:51,211 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-23 22:25:51,211 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-23 22:25:51,212 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-23 22:25:51,216 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-23 22:36:40,555 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 22:43:51,972 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 23:02:47,560 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-23 23:03:50,660 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 23:09:07,693 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 23:09:53,159 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 23:11:17,870 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 23:11:56,661 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security --force
+2025-12-23 23:12:15,771 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 23:12:55,665 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 23:15:29,251 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --version
+2025-12-23 23:18:12,491 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 23:21:25,440 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-23 23:27:29,227 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-24 00:00:01,275 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2025-12-24 00:07:25,921 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-24 00:09:07,769 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-24 00:15:56,984 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-24 00:17:54,820 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-24 00:20:36,391 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 00:22:27,003 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-24 00:24:55,163 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 00:25:42,088 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-24 00:29:53,870 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-24 00:30:04,688 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 00:34:39,676 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-24 00:37:16,142 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-24 00:49:58,185 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 00:53:14,013 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 00:57:07,966 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-24 08:19:00,513 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 09:27:51,984 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench new-doc k9_security k9_report
+2025-12-24 09:27:58,939 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench new-doctype K9 Report k9_security
+2025-12-24 09:28:03,402 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --help
+2025-12-24 09:46:38,455 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench new-doctype K9 Expense --module k9_management --fields [{"fieldname": "expense_date", "label": "Expense Date", "fieldtype": "Date", "reqd": 1}, {"fieldname": "description", "label": "Description", "fieldtype": "Data", "reqd": 1}, {"fieldname": "amount", "label": "Amount", "fieldtype": "Currency", "reqd": 1}, {"fieldname": "budget_category", "label": "Budget Category", "fieldtype": "Link", "options": "K9 Budget Item", "reqd": 1}, {"fieldname": "expense_type", "label": "Expense Type", "fieldtype": "Select", "options": "Operational\nEquipment\nTraining\nMedical\nFacilities\nOther", "reqd": 1}, {"fieldname": "vendor", "label": "Vendor", "fieldtype": "Data"}, {"fieldname": "receipt_attachment", "label": "Receipt Attachment", "fieldtype": "Attach"}, {"fieldname": "approved_by", "label": "Approved By", "fieldtype": "Link", "options": "User"}, {"fieldname": "approval_status", "label": "Approval Status", "fieldtype": "Select", "options": "Draft\nPending\nApproved\nRejected", "default": "Draft"}] --permissions [{"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1}]
+2025-12-24 09:47:07,867 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench frappe --help
+2025-12-24 09:50:30,016 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 10:14:21,157 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 12:00:01,992 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2025-12-24 12:30:33,759 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 12:31:52,278 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 12:36:04,476 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_reports.api.report_builder.create_standard_report_templates
+2025-12-24 12:36:21,238 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_reports.api.report_builder.create_standard_report_templates
+2025-12-24 12:55:14,383 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 12:55:29,173 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.test_erpnext_integration.test_erpnext_integration
+2025-12-24 12:59:12,076 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench new-doctype K9 Purchase Request k9_inventory --fields [{"fieldname": "request_date", "label": "Request Date", "fieldtype": "Date", "reqd": 1, "default": "Today"}, {"fieldname": "requested_by", "label": "Requested By", "fieldtype": "Link", "options": "User", "reqd": 1}, {"fieldname": "department", "label": "Department", "fieldtype": "Select", "options": "Operations\nTraining\nMedical\nEquipment\nFacilities", "reqd": 1}, {"fieldname": "priority", "label": "Priority", "label": "Priority", "fieldtype": "Select", "options": "Low\nMedium\nHigh\nUrgent", "default": "Medium"}, {"fieldname": "request_type", "label": "Request Type", "fieldtype": "Select", "options": "Equipment\nSupplies\nServices\nOther", "reqd": 1}, {"fieldname": "item_name", "label": "Item Name", "fieldtype": "Data", "reqd": 1}, {"fieldname": "description", "label": "Description", "fieldtype": "Text", "reqd": 1}, {"fieldname": "quantity", "label": "Quantity", "fieldtype": "Int", "reqd": 1, "default": 1}, {"fieldname": "estimated_cost", "label": "Estimated Cost", "fieldtype": "Currency", "reqd": 1}, {"fieldname": "supplier", "label": "Preferred Supplier", "fieldtype": "Link", "options": "K9 Supplier"}, {"fieldname": "justification", "label": "Business Justification", "fieldtype": "Text"}, {"fieldname": "approval_status", "label": "Approval Status", "fieldtype": "Select", "options": "Draft\nPending Approval\nApproved\nRejected\nOrdered", "default": "Draft"}, {"fieldname": "approved_by", "label": "Approved By", "fieldtype": "Link", "options": "User"}, {"fieldname": "approval_date", "label": "Approval Date", "fieldtype": "Date"}, {"fieldname": "erpnext_purchase_order", "label": "ERPNext Purchase Order", "fieldtype": "Link", "options": "Purchase Order"}, {"fieldname": "notes", "label": "Notes", "fieldtype": "Text"}] --permissions [{"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1}]
+2025-12-24 12:59:37,016 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench new-doctype K9 Purchase Request k9_inventory
+2025-12-24 12:59:50,738 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --help
+2025-12-24 13:05:10,299 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench new-doctype K9 Equipment Purchase Request --module k9_inventory --fields [{"fieldname": "equipment_name", "label": "Equipment Name", "fieldtype": "Data", "reqd": 1}, {"fieldname": "equipment_type", "label": "Equipment Type", "fieldtype": "Select", "options": "Training\nProtection\nMedical\nCommunication\nVehicle Equipment", "reqd": 1}, {"fieldname": "quantity", "label": "Quantity Required", "fieldtype": "Int", "reqd": 1, "default": 1}, {"fieldname": "priority", "label": "Priority", "fieldtype": "Select", "options": "Low\nMedium\nHigh\nCritical", "reqd": 1, "default": "Medium"}, {"fieldname": "required_by_date", "label": "Required By Date", "fieldtype": "Date", "reqd": 1}, {"fieldname": "estimated_cost", "label": "Estimated Cost", "fieldtype": "Currency"}, {"fieldname": "justification", "label": "Justification", "fieldtype": "Text", "reqd": 1}, {"fieldname": "requested_by", "label": "Requested By", "fieldtype": "Link", "options": "User", "reqd": 1}, {"fieldname": "approved_by", "label": "Approved By", "fieldtype": "Link", "options": "User"}, {"fieldname": "approval_status", "label": "Approval Status", "fieldtype": "Select", "options": "Draft\nPending Approval\nApproved\nRejected", "default": "Draft"}, {"fieldname": "erpnext_material_request", "label": "ERPNext Material Request", "fieldtype": "Link", "options": "Material Request", "read_only": 1}, {"fieldname": "erpnext_purchase_order", "label": "ERPNext Purchase Order", "fieldtype": "Link", "options": "Purchase Order", "read_only": 1}] --permissions [{"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1}]
+2025-12-24 13:05:19,152 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench frappe new-doctype K9 Equipment Purchase Request --module k9_inventory --fields [{"fieldname": "equipment_name", "label": "Equipment Name", "fieldtype": "Data", "reqd": 1}, {"fieldname": "equipment_type", "label": "Equipment Type", "fieldtype": "Select", "options": "Training\nProtection\nMedical\nCommunication\nVehicle Equipment", "reqd": 1}, {"fieldname": "quantity", "label": "Quantity Required", "fieldtype": "Int", "reqd": 1, "default": 1}, {"fieldname": "priority", "label": "Priority", "fieldtype": "Select", "options": "Low\nMedium\nHigh\nCritical", "reqd": 1, "default": "Medium"}, {"fieldname": "required_by_date", "label": "Required By Date", "fieldtype": "Date", "reqd": 1}, {"fieldname": "estimated_cost", "label": "Estimated Cost", "fieldtype": "Currency"}, {"fieldname": "justification", "label": "Justification", "fieldtype": "Text", "reqd": 1}, {"fieldname": "requested_by", "label": "Requested By", "fieldtype": "Link", "options": "User", "reqd": 1}, {"fieldname": "approved_by", "label": "Approved By", "fieldtype": "Link", "options": "User"}, {"fieldname": "approval_status", "label": "Approval Status", "fieldtype": "Select", "options": "Draft\nPending Approval\nApproved\nRejected", "default": "Draft"}, {"fieldname": "erpnext_material_request", "label": "ERPNext Material Request", "fieldtype": "Link", "options": "Material Request", "read_only": 1}, {"fieldname": "erpnext_purchase_order", "label": "ERPNext Purchase Order", "fieldtype": "Link", "options": "Purchase Order", "read_only": 1}] --permissions [{"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1}]
+2025-12-24 13:06:16,069 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 13:10:20,638 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-24 13:12:56,523 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 13:17:59,362 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-24 13:19:53,471 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-24 13:19:54,497 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-24 13:19:54,500 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-24 13:19:54,500 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-24 13:19:54,502 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-24 13:39:02,051 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench new-doc k9_customer_activity
+2025-12-24 13:46:27,667 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 13:47:43,044 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 13:49:53,054 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-24 14:20:27,120 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 14:23:48,572 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench use k9
+2025-12-24 14:24:12,322 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench run-tests --doctype K9 Employee Shift
+2025-12-24 14:24:56,340 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 set-config allow_tests true
+2025-12-24 14:25:13,549 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench run-tests --doctype K9 Employee Shift
+2025-12-24 14:26:41,729 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 14:27:45,638 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 14:29:25,824 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 14:30:36,097 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-24 14:32:52,561 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench run-tests --doctype K9 Employee Shift --test k9_security.k9_hr.doctype.k9_employee_shift.test_k9_employee_shift
+2025-12-24 18:00:02,041 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2025-12-25 00:00:01,719 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2025-12-29 12:00:07,245 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2025-12-29 20:30:41,240 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-29 20:30:52,293 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-29 20:30:53,195 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-29 20:30:53,206 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-29 20:30:53,209 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-29 20:30:53,210 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-29 20:31:00,096 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-29 22:49:50,948 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-29 22:52:08,673 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-29 22:54:41,239 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench doctor
+2025-12-29 22:54:53,244 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-29 23:13:01,976 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench setup assets
+2025-12-29 23:13:01,986 WARNING /Users/mac/ERPNext/mkahawa/env/bin/bench setup assets executed with exit code 2
+2025-12-29 23:13:02,751 INFO A newer version of bench is available: 5.27.0 → 5.28.0
+2025-12-29 23:13:06,627 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench setup --help
+2025-12-29 23:13:07,266 INFO A newer version of bench is available: 5.27.0 → 5.28.0
+2025-12-29 23:13:12,926 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --force
+2025-12-29 23:20:41,570 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-29 23:20:42,542 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-29 23:20:42,572 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-29 23:20:42,572 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-29 23:20:42,572 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-29 23:26:21,198 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-29 23:26:22,108 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-29 23:26:22,117 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-29 23:26:22,130 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-29 23:26:22,130 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-29 23:34:58,429 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-29 23:40:25,900 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-29 23:40:47,451 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build
+2025-12-29 23:42:19,001 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-29 23:43:26,683 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-29 23:44:02,609 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-29 23:44:04,586 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-29 23:44:04,607 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-29 23:44:04,625 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-29 23:44:04,627 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-29 23:46:59,813 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-29 23:47:06,533 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-29 23:47:11,852 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security --force
+2025-12-29 23:47:20,178 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-29 23:47:22,312 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-29 23:47:22,325 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-29 23:47:22,340 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-29 23:47:22,379 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-29 23:51:23,574 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-29 23:54:49,613 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-29 23:55:03,048 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-29 23:55:26,868 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench restart
+2025-12-29 23:55:27,688 DEBUG cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe:
+2025-12-29 23:55:28,091 WARNING cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe: executed with exit code 7
+2025-12-29 23:55:28,091 WARNING /Users/mac/ERPNext/mkahawa/env/bin/bench restart executed with exit code 1
+2025-12-29 23:55:28,807 INFO A newer version of bench is available: 5.27.0 → 5.28.0
+2025-12-29 23:55:40,091 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-29 23:55:41,772 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-29 23:55:41,790 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-29 23:55:41,798 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-29 23:55:41,799 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-29 23:57:53,701 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-29 23:57:54,811 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-29 23:57:54,811 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-29 23:57:54,814 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-29 23:57:54,815 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-30 00:00:01,222 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2025-12-30 00:01:40,336 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-30 00:03:11,040 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-30 00:03:25,680 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench restart
+2025-12-30 00:03:26,781 DEBUG cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe:
+2025-12-30 00:03:27,820 WARNING cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe: executed with exit code 7
+2025-12-30 00:03:27,821 WARNING /Users/mac/ERPNext/mkahawa/env/bin/bench restart executed with exit code 1
+2025-12-30 00:03:28,856 INFO A newer version of bench is available: 5.27.0 → 5.28.0
+2025-12-30 00:08:01,731 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-30 00:09:04,487 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-30 00:09:06,335 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-30 00:09:06,360 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-30 00:09:06,364 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-30 00:09:06,376 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-30 00:11:05,460 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-30 12:00:01,781 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2025-12-30 12:04:27,319 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-30 12:05:03,285 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-30 12:08:39,929 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-30 12:21:03,948 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-30 12:21:04,706 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-30 12:21:04,707 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-30 12:21:04,712 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-30 12:21:04,715 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-30 12:24:24,389 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench restart
+2025-12-30 12:24:24,712 DEBUG cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe:
+2025-12-30 12:24:24,940 WARNING cd /Users/mac/ERPNext/K9SMS && supervisorctl restart frappe: executed with exit code 7
+2025-12-30 12:24:24,940 WARNING /Users/mac/ERPNext/mkahawa/env/bin/bench restart executed with exit code 1
+2025-12-30 12:24:25,605 INFO A newer version of bench is available: 5.27.0 → 5.28.0
+2025-12-30 12:27:11,582 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app frappe
+2025-12-30 12:43:18,846 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench list-sites
+2025-12-30 12:43:36,579 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench site list
+2025-12-30 12:43:44,524 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --help
+2025-12-30 12:52:28,563 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app frappe
+2025-12-30 12:53:24,203 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-30 12:53:25,801 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app frappe --force
+2025-12-30 13:00:57,659 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-30 13:02:08,014 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-30 13:06:13,489 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-30 13:06:54,059 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 get-config developer_mode
+2025-12-30 13:07:16,086 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench set-config developer_mode false
+2025-12-30 13:07:25,186 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench config set-common-config developer_mode false
+2025-12-30 13:07:25,193 WARNING /Users/mac/ERPNext/mkahawa/env/bin/bench config set-common-config developer_mode false executed with exit code 2
+2025-12-30 13:07:26,646 INFO A newer version of bench is available: 5.27.0 → 5.28.0
+2025-12-30 13:07:30,651 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench config set-common-config --help
+2025-12-30 13:07:50,209 INFO A newer version of bench is available: 5.27.0 → 5.28.0
+2025-12-30 13:07:57,951 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench config set-common-config -c developer_mode false
+2025-12-30 13:07:58,666 INFO A newer version of bench is available: 5.27.0 → 5.28.0
+2025-12-30 13:38:27,038 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app frappe
+2025-12-30 13:42:16,302 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-30 13:42:17,198 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-30 13:42:17,206 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-30 13:42:17,206 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-30 13:42:17,211 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-30 13:46:59,625 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-30 13:47:00,281 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-30 13:47:00,291 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-30 13:47:00,292 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-30 13:47:00,297 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-30 14:22:46,096 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-30 14:36:09,089 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-30 14:39:53,005 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-30 14:40:04,853 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-30 14:40:24,325 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-30 14:40:25,158 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2025-12-30 14:40:25,163 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2025-12-30 14:40:25,165 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2025-12-30 14:40:25,168 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2025-12-30 15:14:17,238 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-30 15:15:19,754 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-30 15:55:43,353 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-30 15:55:53,706 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench clear-cache
+2025-12-30 16:20:36,612 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-30 17:25:55,598 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench mariadb --execute USE k9; SELECT name FROM tabDocType WHERE name LIKE '%Food Consumption%';
+2025-12-30 17:59:32,889 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-30 18:00:01,922 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2025-12-30 18:00:32,819 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute create_sample_data.create_sample_data
+2025-12-30 18:00:40,565 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.create_sample_data.create_sample_data
+2025-12-30 18:00:52,988 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_inventory.api.inventory.create_sample_data
+2025-12-30 18:01:01,639 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_inventory.api.inventory.create_sample_data
+2025-12-30 18:01:09,861 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_inventory.api.inventory.create_sample_data
+2025-12-30 18:01:19,072 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_inventory.api.inventory.create_sample_data
+2025-12-30 18:08:42,351 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.demo_data.setup_demo_data
+2025-12-30 18:08:51,541 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c frappe.get_all('Role', fields=['name'])
+2025-12-30 18:10:57,796 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.demo_data.setup_demo_data
+2025-12-30 18:11:26,424 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.demo_data.setup_demo_data
+2025-12-30 18:11:57,547 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.demo_data.setup_demo_data
+2025-12-30 18:12:34,244 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.demo_data.setup_demo_data
+2025-12-30 18:12:45,259 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-30 18:15:38,572 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.demo_data.setup_demo_data
+2025-12-30 18:15:52,908 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.demo_data.setup_demo_data
+2025-12-30 18:16:00,304 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-30 18:17:51,648 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.test_enhanced_procurement.test_enhanced_procurement
+2025-12-30 18:18:06,428 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench python apps/k9_security/test_enhanced_procurement.py
+2025-12-30 18:18:13,622 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --site k9
+2025-12-30 18:18:19,211 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --help
+2025-12-30 18:18:46,317 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.demo_data.setup_demo_data
+2025-12-30 18:19:02,925 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.demo_data.setup_demo_data
+2025-12-30 18:19:13,355 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.demo_data.setup_demo_data
+2025-12-30 18:19:20,575 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.test_enhanced_procurement.test_enhanced_procurement
+2025-12-30 18:19:32,997 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.test_enhanced_procurement.test_enhanced_procurement
+2025-12-30 18:19:57,042 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.test_enhanced_procurement.test_enhanced_procurement
+2025-12-30 18:20:09,592 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.test_enhanced_procurement.test_enhanced_procurement
+2025-12-30 18:30:27,198 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.client.get_list --args ["User", {"name": ["=", frappe.session.user]}, ["name", "roles"]]
+2025-12-30 18:32:45,445 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 18:33:53,694 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.get_roles
+2025-12-30 18:34:23,636 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.get_all('Has Role', filters={'parent': frappe.session.user, 'role': 'K9 Manager'})
+2025-12-30 18:34:49,345 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 18:35:24,299 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute debug_permissions.debug_permissions
+2025-12-30 18:35:34,557 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.api.permission.has_app_permission
+2025-12-30 18:37:59,333 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-30 18:45:58,883 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.get_all('Has Role', filters={'parent': frappe.session.user})
+2025-12-30 18:52:27,006 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --execute import frappe; print('User:', frappe.session.user); print('Roles:', frappe.session.user_roles if hasattr(frappe.session, 'user_roles') else 'No user_roles'); print('Boot roles:', frappe.get_roles(frappe.session.user) if frappe.session.user != 'Guest' else 'Guest user')
+2025-12-30 18:56:06,916 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_management.api.dogs.get_dogs --args []
+2025-12-30 18:56:14,276 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb --execute SELECT u.name, r.role FROM `tabUser` u LEFT JOIN `tabHas Role` r ON u.name = r.parent WHERE u.name = 'Administrator' OR u.enabled = 1 LIMIT 10;
+2025-12-30 18:56:19,736 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb --execute SELECT name FROM `tabRole` WHERE name LIKE '%K9%' OR name LIKE '%Veterinarian%' OR name = 'System Administrator';
+2025-12-30 18:56:53,891 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb --execute SELECT name FROM `tabRole` WHERE name IN ('K9 Manager', 'K9 Handler', 'Veterinarian', 'System Administrator');
+2025-12-30 18:57:09,970 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb --execute INSERT INTO `tabHas Role` (name, creation, modified, modified_by, owner, docstatus, parent, parenttype, parentfield, role) VALUES (UUID(), NOW(), NOW(), 'Administrator', 'Administrator', 0, 'Administrator', 'User', 'roles', 'K9 Manager') ON DUPLICATE KEY UPDATE modified = NOW();
+2025-12-30 18:57:30,784 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb --execute SELECT u.name, r.role FROM `tabUser` u LEFT JOIN `tabHas Role` r ON u.name = r.parent WHERE u.name = 'Administrator' AND r.role = 'K9 Manager';
+2025-12-30 18:57:36,377 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2025-12-30 20:15:38,713 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2025-12-30 20:57:18,872 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2025-12-30 21:00:34,625 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-30 21:02:05,788 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c from k9_security.k9_security.demo_data import setup_demo_data; result = setup_demo_data(); print('Demo data setup result:', result)
+2025-12-30 21:02:17,566 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-30 21:03:28,629 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --help
+2025-12-30 21:06:25,314 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_security.demo_data.setup_demo_data
+2025-12-30 21:06:51,607 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb
+2025-12-30 21:13:09,580 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:13:55,082 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:14:05,168 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:14:12,073 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_security.demo_data.setup_demo_data
+2025-12-30 21:14:26,665 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:14:45,829 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:15:22,529 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench new-site k9 --db-name _5999b4fce829cab7 --admin-password admin
+2025-12-30 21:15:29,425 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2025-12-30 21:15:50,239 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_security.demo_data.setup_demo_data
+2025-12-30 21:16:04,932 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 setup-demo-data
+2025-12-30 21:16:29,495 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:16:48,837 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:17:01,213 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:17:26,223 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:17:39,360 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:17:57,532 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:18:04,596 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:18:14,269 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:18:27,639 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:18:41,437 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:18:53,670 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:19:02,815 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-30 21:19:13,955 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-31 19:49:46,654 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-31 19:50:02,243 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-31 19:50:28,178 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-31 19:51:05,410 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2025-12-31 19:56:59,232 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --execute from simple_demo_setup import setup_comprehensive_demo_data; setup_comprehensive_demo_data()
+2025-12-31 19:57:32,014 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c from simple_demo_setup import setup_comprehensive_demo_data; setup_comprehensive_demo_data()
+2025-12-31 19:58:10,220 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --help
+2025-12-31 19:58:14,403 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --help
+2025-12-31 19:58:18,060 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute simple_demo_setup.setup_comprehensive_demo_data
+2025-12-31 19:58:30,186 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_security.demo_setup.setup_comprehensive_demo_data
+2025-12-31 19:59:12,755 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.create_sample_data.create_sample_data
+2025-12-31 20:00:20,784 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench use k9
+2025-12-31 20:00:25,148 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.create_sample_data.create_sample_data
+2025-12-31 20:00:46,890 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 20:04:38,931 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 20:07:31,182 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute create_training_programs
+2025-12-31 20:07:39,863 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.create_training_programs
+2025-12-31 20:08:58,344 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.create_training_programs.create_training_programs
+2025-12-31 20:09:02,445 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --site k9
+2025-12-31 20:09:06,600 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --help
+2025-12-31 20:09:11,238 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench run python apps/k9_security/create_training_programs.py
+2025-12-31 20:09:16,044 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --help
+2025-12-31 20:09:19,965 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute --site k9 k9_security.create_training_programs.create_training_programs
+2025-12-31 20:09:24,174 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute --help
+2025-12-31 20:10:43,366 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 20:12:16,297 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.training_setup.create_training_programs
+2025-12-31 20:19:51,804 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c from k9_security.demo_data import DemoData; d = DemoData(); d.create_training_programs_and_schedules()
+2025-12-31 20:19:58,012 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 20:22:14,544 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-31 20:23:41,608 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 20:23:46,862 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 20:24:14,619 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-31 20:24:32,561 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 20:24:43,301 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 20:27:02,083 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 20:52:41,914 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --site k9
+2025-12-31 20:53:15,308 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --help
+2025-12-31 20:54:47,655 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --autoreload
+2025-12-31 20:56:29,511 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.demo_data.K9SecurityDemoData.create_training_programs_and_schedules --args []
+2025-12-31 20:58:57,227 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench use k9
+2025-12-31 20:59:00,148 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:01:39,014 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute run_training_demo.run_training_demo
+2025-12-31 21:01:47,013 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.run_training_demo.run_training_demo
+2025-12-31 21:01:52,569 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:02:54,450 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:03:32,572 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:03:39,352 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:03:44,559 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:04:03,190 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:04:12,481 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:04:20,377 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:04:32,848 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:04:39,383 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:04:45,030 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:04:51,277 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:04:56,180 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:05:01,719 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:06:30,569 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:06:39,661 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:06:44,799 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:06:50,064 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:07:05,307 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:07:13,404 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:07:19,507 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:07:31,884 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:07:38,884 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:07:47,142 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:07:56,676 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:08:03,187 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:08:08,403 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:08:15,081 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:08:40,166 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:08:48,119 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:08:55,986 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:09:07,581 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:09:15,551 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:09:48,931 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:22:31,253 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:22:37,856 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:22:47,454 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:22:53,407 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:23:16,968 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:25:16,498 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:25:37,299 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:27:37,137 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:27:45,667 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:29:16,419 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-31 21:32:00,614 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-31 21:32:25,966 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:32:46,140 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:33:04,390 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:33:18,601 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2025-12-31 21:33:41,629 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:36:17,108 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:37:03,539 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:38:05,145 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:40:14,552 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:40:28,098 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:41:23,027 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:42:31,263 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:42:47,744 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2025-12-31 21:44:15,820 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 00:00:00,679 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-01 00:45:19,563 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 00:47:04,060 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2026-01-01 00:47:11,064 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 00:47:29,513 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 00:47:54,855 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 00:48:04,865 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 00:48:10,990 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 00:48:56,264 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 00:49:02,004 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 00:55:03,622 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 00:56:23,183 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_sessions()
+2026-01-01 00:56:42,243 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 00:58:44,330 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --site k9
+2026-01-01 00:59:26,487 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench exec from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_sessions(); print('Training sessions created')
+2026-01-01 01:11:01,141 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_management.api.training.get_training_sessions
+2026-01-01 01:26:33,861 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 01:27:54,183 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 01:28:16,470 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 08:12:17,025 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2026-01-01 08:12:58,845 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench doctor
+2026-01-01 08:21:10,969 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 08:23:41,780 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2026-01-01 08:24:17,973 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c from frappe.permissions import get_valid_perms; print('K9 Training Program permissions:'); print(get_valid_perms('K9 Training Program')); print('K9 Dog permissions:'); print(get_valid_perms('K9 Dog'))
+2026-01-01 08:25:35,990 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 08:31:47,941 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c print('Checking Employee permissions...'); from frappe.permissions import get_valid_perms; perms = get_valid_perms('Employee'); print([p['role'] for p in perms if p.get('read')])
+2026-01-01 09:14:33,750 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 09:15:08,596 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c from frappe.core.doctype.role.role import get_all_roles; print('Available roles:'); print(get_all_roles())
+2026-01-01 09:17:11,532 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 09:17:25,750 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 09:18:29,417 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 09:20:18,296 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2026-01-01 09:22:32,681 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 09:23:07,655 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2026-01-01 09:26:56,524 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 09:27:35,673 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2026-01-01 09:35:47,428 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 09:37:10,406 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2026-01-01 09:56:03,357 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 09:57:15,117 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2026-01-01 10:17:29,644 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate --skip-search-index
+2026-01-01 10:18:40,298 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2026-01-01 11:13:49,052 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 11:14:47,558 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c 
+import requests
+import json
+response = requests.post('http://localhost:8027/api/method/k9_security.k9_management.api.master_data.get_master_data_summary', 
+                        headers={'Content-Type': 'application/json'},
+                        data=json.dumps({}))
+print('Status Code:', response.status_code)
+if response.status_code == 200:
+    print('API Response:', json.dumps(response.json(), indent=2))
+else:
+    print('Error:', response.text)
+
+2026-01-01 11:19:54,420 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --sites k9 --execute 
+import frappe
+
+# Test master data API
+try:
+    frappe.get_doc('DocType', 'K9 Breed')
+    print('✓ K9 Breed DocType exists')
+except:
+    print('✗ K9 Breed DocType not found')
+
+try:
+    frappe.get_doc('DocType', 'K9 Diet Type')
+    print('✓ K9 Diet Type DocType exists')
+except:
+    print('✗ K9 Diet Type DocType not found')
+
+try:
+    frappe.get_doc('DocType', 'K9 Test Type')  
+    print('✓ K9 Test Type DocType exists')
+except:
+    print('✗ K9 Test Type DocType not found')
+
+# Test core doctypes
+core_doctypes = ['K9 Dog', 'K9 Staff', 'K9 Vehicle', 'K9 Training Schedule']
+for dt in core_doctypes:
+    try:
+        count = frappe.db.count(dt)
+        print(f'✓ {dt}: {count} records')
+    except Exception as e:
+        print(f'✗ {dt}: Error - {str(e)}')
+
+print('System validation complete!')
+
+2026-01-01 11:20:49,314 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --execute validate_system.py
+2026-01-01 11:21:38,500 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --help
+2026-01-01 11:28:26,806 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2026-01-01 11:48:29,808 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2026-01-01 12:00:02,547 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-01 12:00:47,120 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench build --app k9_security
+2026-01-01 12:04:42,172 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_fleet_demo_data.run
+2026-01-01 12:05:20,253 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_fleet_demo_data.run
+2026-01-01 12:05:28,774 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console -c import frappe; meta = frappe.get_meta('K9 Fleet Vehicle'); print([f.fieldname for f in meta.fields])
+2026-01-01 12:05:35,239 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.get_meta --args {"doctype": "K9 Fleet Vehicle"}
+2026-01-01 12:05:58,184 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_fleet_demo_data.run
+2026-01-01 12:07:01,232 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_fleet_demo_data.run
+2026-01-01 12:07:11,410 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 12:07:51,851 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_fleet_demo_data.run
+2026-01-01 12:10:48,100 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 12:10:49,808 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_fleet_demo_data.run
+2026-01-01 12:12:42,616 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 12:12:44,376 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_fleet_demo_data.run
+2026-01-01 12:15:56,908 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 12:15:58,822 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_fleet_demo_data.run
+2026-01-01 12:18:52,160 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 12:18:53,905 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_fleet_demo_data.run
+2026-01-01 12:19:07,919 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 12:30:53,716 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 12:37:26,270 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2026-01-01 12:40:32,923 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 12:44:26,424 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2026-01-01 12:45:08,222 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 12:45:19,061 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 12:45:36,885 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 12:45:53,647 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.demo_data.create_fuel_logs_demo
+2026-01-01 12:50:53,522 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 12:50:55,119 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 13:05:20,975 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 13:10:36,501 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 13:12:48,352 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console -c from k9_security.k9_fleet_management.api.fleet import get_fuel_logs; print(get_fuel_logs(limit=10))
+2026-01-01 13:13:32,082 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 13:13:42,338 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 13:19:59,082 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2026-01-01 13:20:36,558 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 13:21:55,129 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2026-01-01 13:22:11,178 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-01 13:22:31,952 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 13:27:17,610 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 18:00:02,517 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-01 21:35:05,909 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2026-01-01 21:35:07,272 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2026-01-01 21:35:07,277 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2026-01-01 21:35:07,278 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2026-01-01 21:35:07,284 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2026-01-01 21:42:28,145 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c from k9_security.k9_management.api.dogs import get_dogs; print(get_dogs())
+2026-01-01 21:42:38,711 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 21:56:10,118 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --site k9 -c from k9_security.k9_management.api.dogs import get_dogs; result = get_dogs(); print('SUCCESS: get_dogs() returned', len(result.get('dogs', [])), 'dogs')
+2026-01-01 21:56:17,914 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console --help
+2026-01-01 21:56:39,890 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_management.api.dogs.get_dogs --args []
+2026-01-01 22:00:37,416 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.create_sample_data.create_sample_data
+2026-01-01 22:01:01,094 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c exec(open('create_vet_appointments_demo.py').read())
+2026-01-01 22:01:06,013 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute create_vet_appointments_demo.create_vet_appointments_demo
+2026-01-01 22:01:27,233 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench python create_vet_appointments_demo.py
+2026-01-01 22:24:49,269 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console
+2026-01-01 22:27:41,293 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_management.api.vet_appointments.get_vet_appointments
+2026-01-01 22:28:05,620 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_management.api.vet_appointments.get_vet_appointments
+2026-01-01 22:28:28,482 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_management.api.vet_appointments.get_vet_appointments
+2026-01-01 22:29:01,383 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_management.api.dogs.get_dogs --args []
+2026-01-01 22:29:14,187 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_management.api.vet_appointments.create_vet_appointment --args ["{\"dog\": \"K9-001\", \"appointment_date\": \"2026-01-15 10:00:00\", \"appointment_type\": \"Routine Checkup\", \"veterinarian\": \"Dr. Sarah Johnson\", \"clinic\": \"City Animal Hospital\", \"reason\": \"Annual health checkup and vaccinations\", \"status\": \"Scheduled\"}"]
+2026-01-01 22:29:20,633 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_management.api.vet_appointments.create_vet_appointment --args ["{\"dog\": \"K9-002\", \"appointment_date\": \"2026-01-20 14:30:00\", \"appointment_type\": \"Vaccination\", \"veterinarian\": \"Dr. Michael Chen\", \"clinic\": \"Metro Vet Clinic\", \"reason\": \"Vaccination booster shots\", \"status\": \"Scheduled\"}"]
+2026-01-01 22:29:29,949 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_management.api.vet_appointments.create_vet_appointment --args ["{\"dog\": \"K9-003\", \"appointment_date\": \"2025-12-15 09:00:00\", \"appointment_type\": \"Follow-up\", \"veterinarian\": \"Dr. Emily Rodriguez\", \"clinic\": \"K9 Care Center\", \"reason\": \"Follow-up on previous treatment\", \"status\": \"Completed\"}"]
+2026-01-01 22:29:43,076 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_management.api.vet_appointments.create_vet_appointment --args ["{\"dog\": \"K9-004\", \"appointment_date\": \"2026-02-10 11:15:00\", \"appointment_type\": \"Emergency\", \"veterinarian\": \"Dr. David Thompson\", \"clinic\": \"Emergency Animal Services\", \"reason\": \"Injury assessment and treatment\", \"status\": \"Scheduled\"}"]
+2026-01-01 22:29:54,481 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_management.api.vet_appointments.create_vet_appointment --args ["{\"dog\": \"K9-005\", \"appointment_date\": \"2025-11-20 16:00:00\", \"appointment_type\": \"Surgery\", \"veterinarian\": \"Dr. Lisa Park\", \"clinic\": \"Veterinary Specialists\", \"reason\": \"Dental cleaning and check\", \"status\": \"Completed\"}"]
+2026-01-01 22:30:00,739 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_management.api.vet_appointments.create_vet_appointment --args ["{\"dog\": \"K9-006\", \"appointment_date\": \"2026-01-25 13:45:00\", \"appointment_type\": \"Routine Checkup\", \"veterinarian\": \"Dr. Robert Wilson\", \"clinic\": \"Companion Animal Hospital\", \"reason\": \"Weight management consultation\", \"status\": \"Confirmed\"}"]
+2026-01-01 22:30:08,108 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench execute k9_security.k9_management.api.vet_appointments.get_vet_appointments
+2026-01-01 22:56:29,797 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-01 23:01:45,994 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2026-01-01 23:04:17,505 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:05:04,882 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_security.fixtures.demo_data_comprehensive.create_comprehensive_demo_data
+2026-01-01 23:05:39,884 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:07:34,281 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:11:04,507 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:12:39,463 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:16:54,665 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2026-01-01 23:17:25,570 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:20:52,254 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:21:37,724 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:22:30,863 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:26:56,642 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console --execute 
+import frappe
+from k9_security.k9_crm.api.customer_engagement import get_recent_customer_activities, get_pending_follow_ups
+
+print('Testing get_recent_customer_activities...')
+result = get_recent_customer_activities(limit=5)
+print(f'Success: {result.get("success")}')
+print(f'Total activities: {result.get("total", 0)}')
+
+print('\nTesting get_pending_follow_ups...')
+result = get_pending_follow_ups(limit=5)
+print(f'Success: {result.get("success")}')
+print(f'Total follow-ups: {result.get("total", 0)}')
+
+2026-01-01 23:27:06,457 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:27:20,917 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:27:33,567 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:27:54,636 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:29:04,365 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:32:50,008 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:33:01,571 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:34:21,052 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:34:29,789 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:34:49,837 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:34:56,745 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:35:07,002 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-01 23:35:35,215 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-02 00:00:01,835 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-02 00:19:44,849 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2026-01-02 00:19:45,828 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2026-01-02 00:19:45,834 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2026-01-02 00:19:45,835 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2026-01-02 00:19:45,841 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2026-01-02 00:26:30,812 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console --execute print(frappe.get_all('Customer', limit=5, fields=['name', 'customer_name']))
+2026-01-02 00:26:36,844 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.get_all('Customer', limit=5, fields=['name', 'customer_name'])
+2026-01-02 00:27:19,628 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_security.create_assignment_demo.create_assignment_demo_data
+2026-01-02 00:27:28,752 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_assignment_demo.create_assignment_demo_data
+2026-01-02 00:27:37,443 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.get_all --args ["Customer", {"fields": ["name", "customer_name"], "limit": 20}]
+2026-01-02 00:28:13,778 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_assignment_demo.create_assignment_demo_data
+2026-01-02 00:28:28,419 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.db.count --args ["K9 Assignment"]
+2026-01-02 00:31:53,939 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_incident_demo.create_incident_demo_data
+2026-01-02 00:32:28,693 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_incident_demo.create_incident_demo_data
+2026-01-02 00:33:44,701 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_incident_demo.create_incident_demo_data
+2026-01-02 00:35:38,169 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_incident_demo.create_incident_demo_data
+2026-01-02 00:35:45,986 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.db.count --args ["K9 Dog"]
+2026-01-02 00:35:58,808 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_incident_demo.create_incident_demo_data
+2026-01-02 00:36:29,981 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_incident_demo.create_incident_demo_data
+2026-01-02 00:37:08,945 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_incident_demo.create_incident_demo_data
+2026-01-02 00:37:23,516 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.db.count --args ["K9 Incident Report"]
+2026-01-02 00:52:37,209 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.k9_security.create_equipment_demo.create_equipment_demo_data
+2026-01-02 00:52:44,423 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_equipment_demo.create_equipment_demo_data
+2026-01-02 00:52:55,424 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute frappe.get_all('Warehouse', fields=['name'], limit=20)
+2026-01-02 00:53:01,783 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-02 00:54:59,651 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_equipment_demo.create_equipment_demo_data
+2026-01-02 00:55:27,419 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console
+2026-01-02 00:55:43,185 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e DESCRIBE `tabK9 Equipment`;
+2026-01-02 00:57:33,754 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_equipment_demo.create_equipment_demo_data
+2026-01-02 01:00:38,887 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e DESCRIBE `tabK9 Food Inventory`;
+2026-01-02 01:00:52,134 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e SELECT name FROM tabWarehouse WHERE disabled=0 LIMIT 10; SELECT name, supplier_name FROM `tabK9 Supplier` LIMIT 10;
+2026-01-02 01:01:00,463 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e SELECT name FROM tabUOM WHERE enabled=1 LIMIT 15;
+2026-01-02 01:01:08,081 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e SELECT name FROM tabUOM WHERE name IN ('Kg', 'kg', 'Kilogram', 'Gram', 'g', 'Nos', 'Unit', 'Box', 'Litre', 'Liter', 'Each', 'Can') OR name LIKE '%gram%' OR name LIKE '%liter%' OR name LIKE '%litre%';
+2026-01-02 01:01:14,861 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e SELECT name, item_name, item_group FROM tabItem WHERE item_group LIKE '%Food%' OR item_name LIKE '%food%' OR item_name LIKE '%kibble%' OR item_name LIKE '%treat%' LIMIT 10;
+2026-01-02 01:01:28,428 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e SELECT name, item_group FROM tabItem LIMIT 10;
+2026-01-02 01:01:34,937 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e SELECT * FROM `tabK9 Food Inventory` LIMIT 5;
+2026-01-02 01:03:15,975 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_food_demo.create_food_demo_data
+2026-01-02 01:03:24,259 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e DESCRIBE `tabK9 Supplier`;
+2026-01-02 01:03:29,457 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e SHOW COLUMNS FROM `tabK9 Supplier`;
+2026-01-02 01:04:36,817 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_food_demo.create_food_demo_data
+2026-01-02 01:04:45,464 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e SELECT food_type, quantity, unit, reorder_level, CASE WHEN quantity <= 0 THEN 'Out of Stock' WHEN quantity <= reorder_level THEN 'Low Stock' ELSE 'In Stock' END as status FROM `tabK9 Food Inventory` ORDER BY food_type LIMIT 15;
+2026-01-02 01:06:29,222 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e SHOW COLUMNS FROM `tabK9 Food Consumption Log`; SHOW COLUMNS FROM `tabK9 Food Consumption Item`;
+2026-01-02 01:06:40,636 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e SELECT name FROM `tabK9 Dog` LIMIT 10; SELECT food_type FROM `tabK9 Food Inventory` LIMIT 10;
+2026-01-02 01:06:52,032 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e SELECT name, dog_name FROM `tabK9 Dog`; SELECT food_type, unit FROM `tabK9 Food Inventory`;
+2026-01-02 01:07:32,761 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_consumption_demo.create_consumption_demo_data
+2026-01-02 01:07:42,901 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 mariadb -e SELECT date, food_type, quantity_consumed, dog FROM `tabK9 Food Consumption Log` ORDER BY date DESC LIMIT 15;
+2026-01-02 06:27:49,961 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 execute k9_security.create_consumption_demo.create_consumption_demo_data
+2026-01-02 06:29:47,603 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c from k9_security.k9_management.api.consumption_logs import get_consumption_logs; print(get_consumption_logs(limit=5))
+2026-01-02 06:34:15,257 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2026-01-02 06:34:16,200 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2026-01-02 06:34:16,214 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2026-01-02 06:34:16,220 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2026-01-02 06:34:16,325 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2026-01-02 06:34:37,573 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 console -c 
+count = frappe.db.sql('SELECT COUNT(*) FROM `tabK9 Food Consumption Log`')[0][0]
+print(f'Total consumption logs: {count}')
+if count > 0:
+    sample = frappe.db.sql('SELECT name, date, food_type, quantity_consumed, dog FROM `tabK9 Food Consumption Log` LIMIT 3', as_dict=True)
+    print('Sample records:')
+    for rec in sample:
+        print(rec)
+
+2026-01-02 06:43:19,080 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench migrate
+2026-01-02 06:45:32,412 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench console -c import k9_security.k9_reports.api.dashboard; print('Import successful')
+2026-01-02 06:45:56,636 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 migrate
+2026-01-02 06:46:18,138 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-02 06:55:55,391 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --site k9 clear-cache
+2026-01-02 12:00:01,973 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-02 18:00:02,131 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-03 00:00:02,702 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-03 12:00:01,775 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-03 18:00:01,867 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-04 00:00:02,126 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-04 06:00:02,488 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-04 12:00:02,262 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-05 00:00:02,710 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-05 12:00:01,971 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-05 18:00:02,030 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-06 00:00:02,406 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-06 06:00:12,373 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-06 12:00:02,866 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-06 18:00:18,115 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-07 00:00:02,565 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-07 06:00:02,589 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-07 12:00:01,853 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-07 18:00:01,763 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-08 12:00:02,146 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-08 18:00:02,151 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-09 06:00:01,759 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-09 12:00:02,017 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-09 18:00:01,842 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-10 12:00:02,188 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-10 18:00:02,071 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-11 00:00:02,581 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-11 06:00:02,816 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-11 12:00:01,701 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-11 18:00:04,626 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-12 00:00:02,829 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-12 12:00:02,357 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-12 18:00:08,791 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-13 00:00:01,708 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-13 06:00:02,234 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-13 12:00:06,089 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-13 18:00:02,347 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-14 00:00:01,874 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-14 06:00:02,258 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-14 12:00:01,926 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-14 18:00:02,061 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-15 12:00:02,123 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-16 00:00:03,423 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-16 06:00:02,833 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-16 08:45:47,400 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench start
+2026-01-16 08:45:48,804 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench serve --port 8027
+2026-01-16 08:45:48,805 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench watch
+2026-01-16 08:45:48,818 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench schedule
+2026-01-16 08:45:48,827 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench worker
+2026-01-16 12:00:02,533 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-16 18:00:03,068 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-17 12:00:02,213 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-18 18:00:01,734 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-19 12:00:02,008 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-19 18:00:01,408 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-20 12:00:03,391 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-21 00:00:02,897 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-21 12:00:02,864 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-21 18:00:02,579 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-22 06:01:45,521 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-22 12:00:01,782 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-22 18:00:01,682 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-23 00:00:01,803 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-23 06:00:01,491 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-23 12:00:04,836 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-23 18:00:01,944 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-24 00:00:01,796 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-24 06:00:06,813 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-24 12:00:02,237 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-24 18:00:01,955 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-25 00:00:02,192 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-25 06:01:39,657 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-25 12:00:04,697 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-25 18:00:02,628 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-26 00:00:02,586 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup
+2026-01-26 12:00:09,709 INFO /Users/mac/ERPNext/mkahawa/env/bin/bench --verbose --site all backup

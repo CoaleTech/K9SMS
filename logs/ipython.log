@@ -1,0 +1,1165 @@
+2025-12-23 20:34:28,508 INFO ipython === bench console session ===
+2025-12-23 20:34:28,508 INFO ipython === session end ===
+2025-12-23 20:35:32,501 INFO ipython === bench console session ===
+2025-12-23 20:35:32,501 INFO ipython # Create test dog
+2025-12-23 20:35:32,502 INFO ipython existing = frappe.get_all('K9 Dog', filters={'tag_number': 'TEST-001'})
+2025-12-23 20:35:32,502 INFO ipython if not existing:
+    dog = frappe.get_doc({
+        'doctype': 'K9 Dog',
+        'dog_name': 'Max',
+        'tag_number': 'TEST-001',
+        'breed': 'German Shepherd',
+        'age': 3,
+        'status': 'Active',
+        'current_handler': 'Test Handler'
+    })
+    dog.insert()
+    frappe.db.commit()
+    print('Test dog created successfully')
+else:
+    print('Test dog already exists')
+2025-12-23 20:35:32,502 INFO ipython === session end ===
+2025-12-23 20:36:00,452 INFO ipython === bench console session ===
+2025-12-23 20:36:00,452 INFO ipython # Create test breed
+2025-12-23 20:36:00,453 INFO ipython existing_breed = frappe.get_all('K9 Breed', filters={'breed_name': 'German Shepherd'})
+2025-12-23 20:36:00,453 INFO ipython if not existing_breed:
+    breed = frappe.get_doc({
+        'doctype': 'K9 Breed',
+        'breed_name': 'German Shepherd',
+        'description': 'Intelligent and loyal working dog breed',
+        'average_weight_kg': 30.0,
+        'average_height_cm': 60.0,
+        'life_expectancy_years': 9,
+        'temperament': 'Confident, courageous, smart',
+        'is_active': 1
+    })
+    breed.insert()
+    frappe.db.commit()
+    print('German Shepherd breed created')
+else:
+    print('German Shepherd breed already exists')
+2025-12-23 20:36:00,453 INFO ipython === session end ===
+2025-12-23 20:36:19,080 INFO ipython === bench console session ===
+2025-12-23 20:36:19,080 INFO ipython # Check for existing employees
+2025-12-23 20:36:19,080 INFO ipython employees = frappe.get_all('Employee', limit=5)
+2025-12-23 20:36:19,080 INFO ipython print('Existing employees:', len(employees))
+2025-12-23 20:36:19,080 INFO ipython if employees:
+    for emp in employees:
+        print(f'  {emp.name}')
+else:
+    print('No employees found, creating a test employee')
+    emp = frappe.get_doc({
+        'doctype': 'Employee',
+        'first_name': 'Test',
+        'last_name': 'Handler',
+        'employee_name': 'Test Handler',
+        'status': 'Active'
+    })
+    emp.insert()
+    frappe.db.commit()
+    print('Test employee created')
+2025-12-23 20:36:19,080 INFO ipython === session end ===
+2025-12-23 20:36:29,286 INFO ipython === bench console session ===
+2025-12-23 20:36:29,286 INFO ipython # Create test dog
+2025-12-23 20:36:29,286 INFO ipython existing = frappe.get_all('K9 Dog', filters={'tag_number': 'TEST-001'})
+2025-12-23 20:36:29,286 INFO ipython if not existing:
+    dog = frappe.get_doc({
+        'doctype': 'K9 Dog',
+        'dog_name': 'Max',
+        'tag_number': 'TEST-001',
+        'breed': 'German Shepherd',
+        'age': 3,
+        'status': 'Active'
+    })
+    dog.insert()
+    frappe.db.commit()
+    print('Test dog created successfully')
+else:
+    print('Test dog already exists')
+2025-12-23 20:36:29,286 INFO ipython === session end ===
+2025-12-23 20:36:44,317 INFO ipython === bench console session ===
+2025-12-23 20:36:44,318 INFO ipython # Create test dog
+2025-12-23 20:36:44,318 INFO ipython existing = frappe.get_all('K9 Dog', filters={'tag_number': 'TEST-001'})
+2025-12-23 20:36:44,318 INFO ipython if not existing:
+    from datetime import date
+    dob = date.today().replace(year=date.today().year - 3)
+    dog = frappe.get_doc({
+        'doctype': 'K9 Dog',
+        'dog_name': 'Max',
+        'tag_number': 'TEST-001',
+        'breed': 'German Shepherd',
+        'date_of_birth': dob,
+        'status': 'Active'
+    })
+    dog.insert()
+    frappe.db.commit()
+    print('Test dog created successfully')
+else:
+    print('Test dog already exists')
+2025-12-23 20:36:44,318 INFO ipython === session end ===
+2025-12-23 20:37:08,235 INFO ipython === bench console session ===
+2025-12-23 20:37:08,235 INFO ipython # Create test dog with ignore_permissions
+2025-12-23 20:37:08,235 INFO ipython existing = frappe.get_all('K9 Dog', filters={'tag_number': 'TEST-001'})
+2025-12-23 20:37:08,236 INFO ipython if not existing:
+    from datetime import date
+    dob = date.today().replace(year=date.today().year - 3)
+    dog = frappe.get_doc({
+        'doctype': 'K9 Dog',
+        'dog_name': 'Max',
+        'tag_number': 'TEST-001',
+        'breed': 'German Shepherd',
+        'date_of_birth': dob,
+        'status': 'Active'
+    })
+    dog.insert(ignore_permissions=True)
+    frappe.db.commit()
+    print('Test dog created successfully')
+else:
+    print('Test dog already exists')
+2025-12-23 20:37:08,236 INFO ipython === session end ===
+2025-12-23 20:37:44,093 INFO ipython === bench console session ===
+2025-12-23 20:37:44,093 INFO ipython # Create test dog
+2025-12-23 20:37:44,093 INFO ipython existing = frappe.get_all('K9 Dog', filters={'tag_number': 'TEST-001'})
+2025-12-23 20:37:44,093 INFO ipython if not existing:
+    from datetime import date
+    dob = date.today().replace(year=date.today().year - 3)
+    dog = frappe.get_doc({
+        'doctype': 'K9 Dog',
+        'dog_name': 'Max',
+        'tag_number': 'TEST-001',
+        'breed': 'German Shepherd',
+        'date_of_birth': dob,
+        'status': 'Active'
+    })
+    dog.insert(ignore_permissions=True)
+    frappe.db.commit()
+    print('Test dog created successfully')
+else:
+    print('Test dog already exists')
+2025-12-23 20:37:44,093 INFO ipython === session end ===
+2025-12-23 20:37:56,343 INFO ipython === bench console session ===
+2025-12-23 20:37:56,344 INFO ipython # Create test dog
+2025-12-23 20:37:56,344 INFO ipython existing = frappe.get_all('K9 Dog', filters={'tag_number': 'TEST-001'})
+2025-12-23 20:37:56,344 INFO ipython if not existing:
+    from datetime import date
+    dob = date.today().replace(year=date.today().year - 3)
+    dog = frappe.get_doc({
+        'doctype': 'K9 Dog',
+        'dog_name': 'Max',
+        'tag_number': 'TEST-001',
+        'breed': 'German Shepherd',
+        'date_of_birth': dob,
+        'status': 'Active'
+    })
+    dog.insert(ignore_permissions=True)
+    frappe.db.commit()
+    print('Test dog created successfully')
+else:
+    print('Test dog already exists')
+2025-12-23 20:37:56,344 INFO ipython === session end ===
+2025-12-30 18:00:07,500 INFO ipython === bench console session ===
+2025-12-30 18:00:07,500 INFO ipython === session end ===
+2025-12-30 18:15:18,313 INFO ipython === bench console session ===
+2025-12-30 18:15:18,313 INFO ipython === session end ===
+2025-12-30 18:33:12,121 INFO ipython === bench console session ===
+2025-12-30 18:33:12,122 INFO ipython === session end ===
+2025-12-30 18:35:01,665 INFO ipython === bench console session ===
+2025-12-30 18:35:01,665 INFO ipython === session end ===
+2025-12-30 21:01:39,136 INFO ipython === bench console session ===
+2025-12-30 21:01:39,136 INFO ipython from k9_security.k9_security.demo_data import setup_demo_data
+setup_demo_data()
+2025-12-30 21:01:39,136 INFO ipython from k9_security.k9_security.demo_data import setup_demo_data
+setup_demo_data()
+2025-12-30 21:01:39,137 INFO ipython === session end ===
+2025-12-30 21:02:18,835 INFO ipython === bench console session ===
+2025-12-30 21:02:18,835 INFO ipython from k9_security.k9_security.demo_data import setup_demo_data; result = setup_demo_data(); print('Demo data setup result:', result)
+2025-12-30 21:02:18,835 INFO ipython === session end ===
+2025-12-30 21:13:48,257 INFO ipython === bench console session ===
+2025-12-30 21:13:48,258 INFO ipython === session end ===
+2025-12-30 21:13:56,586 INFO ipython === bench console session ===
+2025-12-30 21:13:56,587 INFO ipython from k9_security.k9_security.demo_data import setup_demo_data; setup_demo_data()
+2025-12-30 21:13:56,587 INFO ipython === session end ===
+2025-12-30 21:14:06,649 INFO ipython === bench console session ===
+2025-12-30 21:14:06,649 INFO ipython import k9_security; print('k9_security imported'); import k9_security.k9_security; print('k9_security.k9_security imported'); import k9_security.k9_security.demo_data; print('demo_data imported')
+2025-12-30 21:14:06,649 INFO ipython === session end ===
+2025-12-30 21:14:28,218 INFO ipython === bench console session ===
+2025-12-30 21:14:28,219 INFO ipython import sys; sys.path.append('/Users/mac/ERPNext/K9SMS/apps'); exec(open('/Users/mac/ERPNext/K9SMS/apps/k9_security/k9_security/demo_data.py').read()); setup_demo_data()
+2025-12-30 21:14:28,219 INFO ipython === session end ===
+2025-12-30 21:14:47,778 INFO ipython === bench console session ===
+2025-12-30 21:14:47,779 INFO ipython import sys; sys.path.append('/Users/mac/ERPNext/K9SMS/apps'); import frappe; frappe.init(site='k9'); frappe.connect(); exec(open('/Users/mac/ERPNext/K9SMS/apps/k9_security/k9_security/demo_data.py').read()); demo = K9SecurityDemoData(); demo.setup_demo_data()
+2025-12-30 21:14:47,779 INFO ipython === session end ===
+2025-12-30 21:16:31,202 INFO ipython === bench console session ===
+2025-12-30 21:16:31,203 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS/apps/k9_security'); import k9_security.demo_data; print('Import successful'); result = k9_security.demo_data.setup_demo_data(); print('Result:', result)
+2025-12-30 21:16:31,203 INFO ipython === session end ===
+2025-12-30 21:16:50,835 INFO ipython === bench console session ===
+2025-12-30 21:16:50,835 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS/apps/k9_security'); import k9_security.demo_data; result = k9_security.demo_data.setup_demo_data(); print('Result:', result)
+2025-12-30 21:16:50,835 INFO ipython === session end ===
+2025-12-30 21:17:03,960 INFO ipython === bench console session ===
+2025-12-30 21:17:03,960 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS/apps/k9_security'); import k9_security.demo_data; result = k9_security.demo_data.setup_demo_data(); print('Result:', result)
+2025-12-30 21:17:03,960 INFO ipython === session end ===
+2025-12-30 21:17:27,910 INFO ipython === bench console session ===
+2025-12-30 21:17:27,910 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS/apps/k9_security'); import k9_security.demo_data; result = k9_security.demo_data.setup_demo_data(); print('Result:', result)
+2025-12-30 21:17:27,910 INFO ipython === session end ===
+2025-12-30 21:17:41,029 INFO ipython === bench console session ===
+2025-12-30 21:17:41,063 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS/apps/k9_security'); import k9_security.demo_data; result = k9_security.demo_data.setup_demo_data(); print('Result:', result)
+2025-12-30 21:17:41,064 INFO ipython === session end ===
+2025-12-30 21:17:59,133 INFO ipython === bench console session ===
+2025-12-30 21:17:59,133 INFO ipython exec(open('simple_demo_setup.py').read()); setup_simple_demo_data()
+2025-12-30 21:17:59,133 INFO ipython === session end ===
+2025-12-30 21:18:06,131 INFO ipython === bench console session ===
+2025-12-30 21:18:06,131 INFO ipython exec(open('/Users/mac/ERPNext/K9SMS/simple_demo_setup.py').read()); setup_simple_demo_data()
+2025-12-30 21:18:06,131 INFO ipython === session end ===
+2025-12-30 21:18:15,726 INFO ipython === bench console session ===
+2025-12-30 21:18:15,726 INFO ipython exec(open('/Users/mac/ERPNext/K9SMS/simple_demo_setup.py').read()); setup_simple_demo_data()
+2025-12-30 21:18:15,727 INFO ipython === session end ===
+2025-12-30 21:18:29,107 INFO ipython === bench console session ===
+2025-12-30 21:18:29,107 INFO ipython exec(open('/Users/mac/ERPNext/K9SMS/simple_demo_setup.py').read()); setup_simple_demo_data()
+2025-12-30 21:18:29,107 INFO ipython === session end ===
+2025-12-30 21:18:42,910 INFO ipython === bench console session ===
+2025-12-30 21:18:42,911 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS'); import simple_demo_setup; result = simple_demo_setup.setup_simple_demo_data(); print('Result:', result)
+2025-12-30 21:18:42,911 INFO ipython === session end ===
+2025-12-30 21:18:55,178 INFO ipython === bench console session ===
+2025-12-30 21:18:55,178 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS'); import simple_demo_setup; result = simple_demo_setup.setup_simple_demo_data(); print('Result:', result)
+2025-12-30 21:18:55,178 INFO ipython === session end ===
+2025-12-30 21:19:04,307 INFO ipython === bench console session ===
+2025-12-30 21:19:04,307 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS'); import simple_demo_setup; result = simple_demo_setup.setup_simple_demo_data(); print('Result:', result)
+2025-12-30 21:19:04,307 INFO ipython === session end ===
+2025-12-30 21:19:15,457 INFO ipython === bench console session ===
+2025-12-30 21:19:15,457 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS'); import simple_demo_setup; result = simple_demo_setup.setup_simple_demo_data(); print('Result:', result)
+2025-12-30 21:19:15,458 INFO ipython === session end ===
+2025-12-31 19:49:48,175 INFO ipython === bench console session ===
+2025-12-31 19:49:48,176 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS'); import simple_demo_setup; result = simple_demo_setup.setup_simple_demo_data(); print('Result:', result)
+2025-12-31 19:49:48,176 INFO ipython === session end ===
+2025-12-31 19:50:03,312 INFO ipython === bench console session ===
+2025-12-31 19:50:03,312 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS'); import simple_demo_setup; result = simple_demo_setup.setup_simple_demo_data(); print('Result:', result)
+2025-12-31 19:50:03,312 INFO ipython === session end ===
+2025-12-31 19:50:29,233 INFO ipython === bench console session ===
+2025-12-31 19:50:29,233 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS'); import simple_demo_setup; result = simple_demo_setup.setup_simple_demo_data(); print('Result:', result)
+2025-12-31 19:50:29,233 INFO ipython === session end ===
+2025-12-31 19:51:06,462 INFO ipython === bench console session ===
+2025-12-31 19:51:06,462 INFO ipython import sys; sys.path.insert(0, '/Users/mac/ERPNext/K9SMS'); import simple_demo_setup; result = simple_demo_setup.setup_simple_demo_data(); print('Result:', result)
+2025-12-31 19:51:06,462 INFO ipython === session end ===
+2025-12-31 20:04:25,867 INFO ipython === bench console session ===
+2025-12-31 20:04:25,867 INFO ipython exec("from k9_security.create_sample_data import create_sample_data; create_sample_data()")
+2025-12-31 20:04:25,867 INFO ipython import sys; sys.path.append('apps/k9_security'); from create_sample_data import create_sample_data; create_sample_data()
+2025-12-31 20:04:25,867 INFO ipython bench console -c "import frappe; programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name', 'program_type', 'status']); print('Training Programs:', programs)"
+2025-12-31 20:04:25,867 INFO ipython === session end ===
+2025-12-31 20:07:27,075 INFO ipython === bench console session ===
+2025-12-31 20:07:27,075 INFO ipython import frappe; programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name', 'program_type', 'status']); print('Training Programs:', programs)
+2025-12-31 20:07:27,075 INFO ipython schedules = frappe.get_all('K9 Training Schedule', fields=['name', 'title', 'training_program', 'status']); print('Training Schedules:', schedules)
+2025-12-31 20:07:27,075 INFO ipython tests = frappe.get_all('K9 Training Test', fields=['name', 'dog', 'test_type', 'program', 'result']); print('Training Tests:', tests)
+2025-12-31 20:07:27,075 INFO ipython grep -n "prerequisites" /Users/mac/ERPNext/K9SMS/apps/k9_security/k9_security/k9_training/doctype/k9_training_program/k9_training_program.json
+2025-12-31 20:07:27,075 INFO ipython !grep -n "prerequisites" /Users/mac/ERPNext/K9SMS/apps/k9_security/k9_security/k9_training/doctype/k9_training_program/k9_training_program.json
+2025-12-31 20:07:27,075 INFO ipython !sed -n '140,160p' /Users/mac/ERPNext/K9SMS/apps/k9_security/k9_security/k9_training/doctype/k9_training_program/k9_training_program.json
+2025-12-31 20:07:27,075 INFO ipython !grep -A 10 "curriculum" /Users/mac/ERPNext/K9SMS/apps/k9_security/k9_security/k9_training/doctype/k9_training_program/k9_training_program.json
+2025-12-31 20:07:27,076 INFO ipython import frappe
+2025-12-31 20:07:27,076 INFO ipython from frappe.utils import nowdate, add_days
+2025-12-31 20:07:27,076 INFO ipython # Create training programs without problematic fields
+2025-12-31 20:07:27,076 INFO ipython programs_data = [
+    {
+            'program_name': 'Basic Obedience Training',
+                    'program_type': 'Certification',
+                            'status': 'Active',
+                                    'description': 'Foundation training for all K9 units covering basic commands and obedience',
+                                            'duration_hours': 40,
+                                                    'max_participants': 10,
+                                                            'difficulty_level': 'Beginner',
+                                                                    'certification_type': 'Basic Obedience',
+                                                                            'certification_name': 'K9 Basic Obedience Certificate',
+                                                                                    'certification_expiry_months': 12,
+                                                                                            'objectives': 'Teach basic commands, leash walking, and obedience',
+                                                                                                    'target_audience': 'New K9 units and handlers',
+                                                                                                            'materials_required': 'Training collars, leashes, treats, training aids',
+                                                                                                                    'evaluation_criteria': 'Pass/fail based on command execution'
+                                                                                                                        },
+                                                                                                                            {
+                                                                                                                                    'program_name': 'Detection Training',
+                                                                                                                                            'program_type': 'Specialized',
+                                                                                                                                                    'status': 'Active',
+                                                                                                                                                            'description': 'Advanced training for detection of explosives and narcotics',
+                                                                                                                                                                    'duration_hours': 80,
+                                                                                                                                                                            'max_participants': 6,
+                                                                                                                                                                                    'difficulty_level': 'Advanced',
+                                                                                                                                                                                            'certification_type': 'Detection Specialist',
+                                                                                                                                                                                                    'certification_name': 'K9 Detection Specialist Certificate',
+                                                                                                                                                                                                            'certification_expiry_months': 24,
+                                                                                                                                                                                                                    'objectives': 'Train dogs to detect specific substances with high accuracy',
+                                                                                                                                                                                                                            'target_audience': 'Experienced K9 teams',
+                                                                                                                                                                                                                                    'materials_required': 'Detection aids, training substances, scent boxes',
+                                                                                                                                                                                                                                            'evaluation_criteria': '90% accuracy in detection tests'
+                                                                                                                                                                                                                                                },
+                                                                                                                                                                                                                                                    {
+                                                                                                                                                                                                                                                            'program_name': 'Patrol Training',
+                                                                                                                                                                                                                                                                    'program_type': 'Skill Development',
+                                                                                                                                                                                                                                                                            'status': 'Active',
+                                                                                                                                                                                                                                                                                    'description': 'Training for patrol duties and security operations',
+                                                                                                                                                                                                                                                                                            'duration_hours': 60,
+                                                                                                                                                                                                                                                                                                    'max_participants': 8,
+                                                                                                                                                                                                                                                                                                            'difficulty_level': 'Intermediate',
+                                                                                                                                                                                                                                                                                                                    'certification_type': 'Patrol Operations',
+                                                                                                                                                                                                                                                                                                                            'certification_name': 'K9 Patrol Operations Certificate',
+                                                                                                                                                                                                                                                                                                                                    'certification_expiry_months': 18,
+                                                                                                                                                                                                                                                                                                                                            'objectives': 'Prepare teams for security patrol operations',
+                                                                                                                                                                                                                                                                                                                                                    'target_audience': 'Active duty K9 teams',
+                                                                                                                                                                                                                                                                                                                                                            'materials_required': 'Patrol equipment, urban training props',
+                                                                                                                                                                                                                                                                                                                                                                    'evaluation_criteria': 'Successful completion of patrol scenarios'
+                                                                                                                                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                                                                                                                                        ]
+2025-12-31 20:07:27,076 INFO ipython for program_data in programs_data:
+        try:
+                    program = frappe.get_doc({
+                                'doctype': 'K9 Training Program',
+                                            **program_data
+                                                    })
+                                                            program.insert()
+2025-12-31 20:07:27,076 INFO ipython         print(f"Created training program: {program.name}")
+2025-12-31 20:07:27,076 INFO ipython     except Exception as e:
+            print(f"Skipping training program {program_data['program_name']}: {e}")
+2025-12-31 20:07:27,076 INFO ipython frappe.db.commit()
+2025-12-31 20:07:27,076 INFO ipython import frappe
+2025-12-31 20:07:27,076 INFO ipython from frappe.utils import nowdate, add_days
+2025-12-31 20:07:27,076 INFO ipython # Create training programs without problematic fields
+2025-12-31 20:07:27,077 INFO ipython programs_data = [
+    {
+            'program_name': 'Basic Obedience Training',
+                    'program_type': 'Certification',
+                            'status': 'Active',
+                                    'description': 'Foundation training for all K9 units covering basic commands and obedience',
+                                            'duration_hours': 40,
+                                                    'max_participants': 10,
+                                                            'difficulty_level': 'Beginner',
+                                                                    'certification_type': 'Basic Obedience',
+                                                                            'certification_name': 'K9 Basic Obedience Certificate',
+                                                                                    'certification_expiry_months': 12,
+                                                                                            'objectives': 'Teach basic commands, leash walking, and obedience',
+                                                                                                    'target_audience': 'New K9 units and handlers',
+                                                                                                            'materials_required': 'Training collars, leashes, treats, training aids',
+                                                                                                                    'evaluation_criteria': 'Pass/fail based on command execution'
+                                                                                                                        },
+                                                                                                                            {
+                                                                                                                                    'program_name': 'Detection Training',
+                                                                                                                                            'program_type': 'Specialized',
+                                                                                                                                                    'status': 'Active',
+                                                                                                                                                            'description': 'Advanced training for detection of explosives and narcotics',
+                                                                                                                                                                    'duration_hours': 80,
+                                                                                                                                                                            'max_participants': 6,
+                                                                                                                                                                                    'difficulty_level': 'Advanced',
+                                                                                                                                                                                            'certification_type': 'Detection Specialist',
+                                                                                                                                                                                                    'certification_name': 'K9 Detection Specialist Certificate',
+                                                                                                                                                                                                            'certification_expiry_months': 24,
+                                                                                                                                                                                                                    'objectives': 'Train dogs to detect specific substances with high accuracy',
+                                                                                                                                                                                                                            'target_audience': 'Experienced K9 teams',
+                                                                                                                                                                                                                                    'materials_required': 'Detection aids, training substances, scent boxes',
+                                                                                                                                                                                                                                            'evaluation_criteria': '90% accuracy in detection tests'
+                                                                                                                                                                                                                                                },
+                                                                                                                                                                                                                                                    {
+                                                                                                                                                                                                                                                            'program_name': 'Patrol Training',
+                                                                                                                                                                                                                                                                    'program_type': 'Skill Development',
+                                                                                                                                                                                                                                                                            'status': 'Active',
+                                                                                                                                                                                                                                                                                    'description': 'Training for patrol duties and security operations',
+                                                                                                                                                                                                                                                                                            'duration_hours': 60,
+                                                                                                                                                                                                                                                                                                    'max_participants': 8,
+                                                                                                                                                                                                                                                                                                            'difficulty_level': 'Intermediate',
+                                                                                                                                                                                                                                                                                                                    'certification_type': 'Patrol Operations',
+                                                                                                                                                                                                                                                                                                                            'certification_name': 'K9 Patrol Operations Certificate',
+                                                                                                                                                                                                                                                                                                                                    'certification_expiry_months': 18,
+                                                                                                                                                                                                                                                                                                                                            'objectives': 'Prepare teams for security patrol operations',
+                                                                                                                                                                                                                                                                                                                                                    'target_audience': 'Active duty K9 teams',
+                                                                                                                                                                                                                                                                                                                                                            'materials_required': 'Patrol equipment, urban training props',
+                                                                                                                                                                                                                                                                                                                                                                    'evaluation_criteria': 'Successful completion of patrol scenarios'
+                                                                                                                                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                                                                                                                                        ]
+2025-12-31 20:07:27,077 INFO ipython for program_data in programs_data:
+        try:
+                    program = frappe.get_doc({
+                                'doctype': 'K9 Training Program',
+                                            **program_data
+                                                    })
+                                                            program.insert()
+2025-12-31 20:07:27,077 INFO ipython         print(f"Created training program: {program.name}")
+2025-12-31 20:07:27,077 INFO ipython     except Exception as e:
+            print(f"Skipping training program {program_data['program_name']}: {e}")
+2025-12-31 20:07:27,077 INFO ipython frappe.db.commit()
+2025-12-31 20:07:27,077 INFO ipython python create_training_programs.py
+2025-12-31 20:07:27,077 INFO ipython python create_training_programs.py
+2025-12-31 20:07:27,077 INFO ipython === session end ===
+2025-12-31 20:12:00,202 INFO ipython === bench console session ===
+2025-12-31 20:12:00,203 INFO ipython === session end ===
+2025-12-31 20:22:09,111 INFO ipython === bench console session ===
+2025-12-31 20:22:09,111 INFO ipython from k9_security.demo_data import DemoData; d = DemoData(); d.create_training_programs_and_schedules()
+2025-12-31 20:22:09,111 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 20:22:09,111 INFO ipython mkdir -p /Users/mac/ERPNext/K9SMS/apps/k9_security/k9_security/k9_training/doctype/k9_training_program_prerequisite
+2025-12-31 20:22:09,111 INFO ipython mkdir -p /Users/mac/ERPNext/K9SMS/apps/k9_security/k9_security/k9_training/doctype/k9_training_program_module
+2025-12-31 20:22:09,111 INFO ipython bench migrate
+2025-12-31 20:22:09,111 INFO ipython === session end ===
+2025-12-31 20:24:10,370 INFO ipython === bench console session ===
+2025-12-31 20:24:10,371 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 20:24:10,371 INFO ipython === session end ===
+2025-12-31 20:26:43,175 INFO ipython === bench console session ===
+2025-12-31 20:26:43,175 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 20:26:43,175 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 20:26:43,175 INFO ipython from frappe.utils import nowdate, getdate, add_months; print(type(nowdate())); print(type(add_months(nowdate(), 1))); print(type(getdate(add_months(nowdate(), 1))))
+2025-12-31 20:26:43,175 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 20:26:43,175 INFO ipython === session end ===
+2025-12-31 20:40:48,793 INFO ipython === bench console session ===
+2025-12-31 20:40:48,793 INFO ipython === session end ===
+2025-12-31 20:55:41,394 INFO ipython === bench console session ===
+2025-12-31 20:55:41,395 INFO ipython === session end ===
+2025-12-31 21:01:30,033 INFO ipython === bench console session ===
+2025-12-31 21:01:30,033 INFO ipython === session end ===
+2025-12-31 21:02:32,269 INFO ipython === bench console session ===
+2025-12-31 21:02:32,270 INFO ipython === session end ===
+2025-12-31 21:02:56,694 INFO ipython === bench console session ===
+2025-12-31 21:02:56,695 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 21:02:56,695 INFO ipython === session end ===
+2025-12-31 21:03:34,637 INFO ipython === bench console session ===
+2025-12-31 21:03:34,638 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 21:03:34,638 INFO ipython === session end ===
+2025-12-31 21:03:40,582 INFO ipython === bench console session ===
+2025-12-31 21:03:40,582 INFO ipython trainers = frappe.get_all('Employee', filters={'designation': 'K9 Trainer'}, fields=['name', 'employee_name']); print('Trainers found:', len(trainers)); print(trainers)
+2025-12-31 21:03:40,582 INFO ipython === session end ===
+2025-12-31 21:03:45,772 INFO ipython === bench console session ===
+2025-12-31 21:03:45,772 INFO ipython employees = frappe.get_all('Employee', fields=['name', 'employee_name', 'designation']); print('Employees found:', len(employees)); [print(f'{e["name"]}: {e.get("designation", "No designation")}') for e in employees[:5]]
+2025-12-31 21:03:45,772 INFO ipython === session end ===
+2025-12-31 21:04:06,134 INFO ipython === bench console session ===
+2025-12-31 21:04:06,135 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.setup_demo_data()
+2025-12-31 21:04:06,135 INFO ipython === session end ===
+2025-12-31 21:04:14,914 INFO ipython === bench console session ===
+2025-12-31 21:04:14,914 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_staff_and_handlers()
+2025-12-31 21:04:14,914 INFO ipython === session end ===
+2025-12-31 21:04:21,603 INFO ipython === bench console session ===
+2025-12-31 21:04:21,604 INFO ipython employees = frappe.get_all('Employee', fields=['name', 'employee_name', 'designation']); print('Employees found:', len(employees)); [print(f'{e["name"]}: {e.get("designation", "No designation")}') for e in employees]
+2025-12-31 21:04:21,604 INFO ipython === session end ===
+2025-12-31 21:04:34,780 INFO ipython === bench console session ===
+2025-12-31 21:04:34,780 INFO ipython trainer = frappe.get_doc({
+    'doctype': 'Employee',
+    'employee_name': 'Jane Trainer',
+    'designation': 'K9 Trainer',
+    'department': 'Training',
+    'date_of_joining': frappe.utils.nowdate(),
+    'status': 'Active',
+    'company': frappe.defaults.get_defaults().get('company') or 'K9 Security Inc'
+})
+2025-12-31 21:04:34,780 INFO ipython trainer.insert()
+2025-12-31 21:04:34,780 INFO ipython print('Trainer created:', trainer.name)
+2025-12-31 21:04:34,780 INFO ipython === session end ===
+2025-12-31 21:04:41,661 INFO ipython === bench console session ===
+2025-12-31 21:04:41,661 INFO ipython trainer = frappe.get_doc({
+    'doctype': 'Employee',
+    'employee_name': 'Jane Trainer',
+    'first_name': 'Jane',
+    'last_name': 'Trainer',
+    'designation': 'K9 Trainer',
+    'department': 'Training',
+    'date_of_joining': frappe.utils.nowdate(),
+    'date_of_birth': frappe.utils.add_years(frappe.utils.nowdate(), -30),
+    'gender': 'Female',
+    'status': 'Active',
+    'company': frappe.defaults.get_defaults().get('company') or 'K9 Security Inc'
+})
+2025-12-31 21:04:41,661 INFO ipython trainer.insert()
+2025-12-31 21:04:41,662 INFO ipython print('Trainer created:', trainer.name)
+2025-12-31 21:04:41,662 INFO ipython === session end ===
+2025-12-31 21:04:47,566 INFO ipython === bench console session ===
+2025-12-31 21:04:47,566 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 21:04:47,566 INFO ipython === session end ===
+2025-12-31 21:04:52,520 INFO ipython === bench console session ===
+2025-12-31 21:04:52,520 INFO ipython trainers = frappe.get_all('Employee', filters={'designation': 'K9 Trainer'}, fields=['name', 'employee_name']); print('Trainers found:', len(trainers)); print(trainers)
+2025-12-31 21:04:52,521 INFO ipython === session end ===
+2025-12-31 21:04:57,979 INFO ipython === bench console session ===
+2025-12-31 21:04:57,979 INFO ipython emp = frappe.get_doc('Employee', 'HR-EMP-00007'); print('Designation:', emp.designation)
+2025-12-31 21:04:57,979 INFO ipython === session end ===
+2025-12-31 21:05:02,925 INFO ipython === bench console session ===
+2025-12-31 21:05:02,925 INFO ipython employees = frappe.get_all('Employee', fields=['name', 'employee_name', 'designation']); print('Employees found:', len(employees)); [print(f'{e["name"]}: {e.get("designation", "No designation")}') for e in employees]
+2025-12-31 21:05:02,925 INFO ipython === session end ===
+2025-12-31 21:06:32,754 INFO ipython === bench console session ===
+2025-12-31 21:06:32,754 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 21:06:32,754 INFO ipython === session end ===
+2025-12-31 21:06:40,875 INFO ipython === bench console session ===
+2025-12-31 21:06:40,875 INFO ipython programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name']); print('Programs found:', len(programs))
+2025-12-31 21:06:40,876 INFO ipython === session end ===
+2025-12-31 21:06:46,279 INFO ipython === bench console session ===
+2025-12-31 21:06:46,280 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 21:06:46,280 INFO ipython === session end ===
+2025-12-31 21:06:51,311 INFO ipython === bench console session ===
+2025-12-31 21:06:51,311 INFO ipython programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name']); print('Programs found:', len(programs)); [print(p['program_name']) for p in programs]
+2025-12-31 21:06:51,311 INFO ipython === session end ===
+2025-12-31 21:07:06,775 INFO ipython === bench console session ===
+2025-12-31 21:07:06,776 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 21:07:06,776 INFO ipython === session end ===
+2025-12-31 21:07:14,929 INFO ipython === bench console session ===
+2025-12-31 21:07:14,930 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 21:07:14,930 INFO ipython === session end ===
+2025-12-31 21:07:20,726 INFO ipython === bench console session ===
+2025-12-31 21:07:20,726 INFO ipython programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name']); print('Programs found:', len(programs)); [print(p['program_name']) for p in programs]
+2025-12-31 21:07:20,726 INFO ipython === session end ===
+2025-12-31 21:07:33,127 INFO ipython === bench console session ===
+2025-12-31 21:07:33,127 INFO ipython frappe.db.commit(); programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name']); print('Programs found:', len(programs)); [print(p['program_name']) for p in programs]
+2025-12-31 21:07:33,127 INFO ipython === session end ===
+2025-12-31 21:07:40,370 INFO ipython === bench console session ===
+2025-12-31 21:07:40,371 INFO ipython program = frappe.get_doc({
+    'doctype': 'K9 Training Program',
+    'program_name': 'Test Program',
+    'duration_weeks': 8,
+    'difficulty_level': 'Beginner',
+    'description': 'Test program',
+    'status': 'Active'
+})
+2025-12-31 21:07:40,371 INFO ipython try:
+    program.insert()
+    print('Program created successfully:', program.name)
+    frappe.db.commit()
+except Exception as e:
+    print('Error creating program:', str(e))
+2025-12-31 21:07:40,371 INFO ipython === session end ===
+2025-12-31 21:07:48,359 INFO ipython === bench console session ===
+2025-12-31 21:07:48,360 INFO ipython programs = frappe.get_all('K9 Training Program'); print('Programs found:', len(programs)); print(programs)
+2025-12-31 21:07:48,360 INFO ipython === session end ===
+2025-12-31 21:07:58,230 INFO ipython === bench console session ===
+2025-12-31 21:07:58,231 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2025-12-31 21:07:58,231 INFO ipython === session end ===
+2025-12-31 21:08:04,681 INFO ipython === bench console session ===
+2025-12-31 21:08:04,681 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit(); print('Committed')
+2025-12-31 21:08:04,681 INFO ipython === session end ===
+2025-12-31 21:08:09,617 INFO ipython === bench console session ===
+2025-12-31 21:08:09,617 INFO ipython programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name']); print('Programs found:', len(programs)); [print(p['program_name']) for p in programs]
+2025-12-31 21:08:09,617 INFO ipython === session end ===
+2025-12-31 21:08:19,172 INFO ipython === bench console session ===
+2025-12-31 21:08:19,172 INFO ipython frappe.delete_doc('K9 Training Program', 'Test Program'); frappe.db.commit(); print('Test program deleted')
+2025-12-31 21:08:19,173 INFO ipython === session end ===
+2025-12-31 21:08:41,406 INFO ipython === bench console session ===
+2025-12-31 21:08:41,406 INFO ipython programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name', 'status']); print('Training Programs:'); [print(f'  {p["program_name"]} ({p["status"]})') for p in programs]
+2025-12-31 21:08:41,407 INFO ipython === session end ===
+2025-12-31 21:08:49,385 INFO ipython === bench console session ===
+2025-12-31 21:08:49,385 INFO ipython dogs = frappe.get_all('K9 Dog', fields=['name', 'dog_name']); print('Dogs found:', len(dogs))
+2025-12-31 21:08:49,386 INFO ipython === session end ===
+2025-12-31 21:08:57,213 INFO ipython === bench console session ===
+2025-12-31 21:08:57,213 INFO ipython sessions = frappe.get_all('K9 Training Session'); print('Training Sessions found:', len(sessions))
+2025-12-31 21:08:57,213 INFO ipython === session end ===
+2025-12-31 21:09:08,877 INFO ipython === bench console session ===
+2025-12-31 21:09:08,877 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit()
+2025-12-31 21:09:08,877 INFO ipython === session end ===
+2025-12-31 21:09:16,786 INFO ipython === bench console session ===
+2025-12-31 21:09:16,786 INFO ipython sessions = frappe.get_all('K9 Training Session'); tests = frappe.get_all('K9 Training Test'); print('Training Sessions:', len(sessions)); print('Training Tests:', len(tests))
+2025-12-31 21:09:16,786 INFO ipython === session end ===
+2025-12-31 21:09:50,205 INFO ipython === bench console session ===
+2025-12-31 21:09:50,206 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit()
+2025-12-31 21:09:50,206 INFO ipython === session end ===
+2025-12-31 21:22:33,543 INFO ipython === bench console session ===
+2025-12-31 21:22:33,543 INFO ipython trainer = frappe.get_doc({
+    'doctype': 'Employee',
+    'employee_name': 'Jane Trainer',
+    'first_name': 'Jane',
+    'last_name': 'Trainer',
+    'designation': 'K9 Trainer',
+    'department': 'Training',
+    'date_of_joining': frappe.utils.nowdate(),
+    'date_of_birth': frappe.utils.add_years(frappe.utils.nowdate(), -30),
+    'gender': 'Female',
+    'status': 'Active',
+    'company': frappe.defaults.get_defaults().get('company') or 'K9 Security Inc'
+})
+2025-12-31 21:22:33,543 INFO ipython try:
+    trainer.insert()
+    frappe.db.commit()
+    print('Trainer created successfully:', trainer.name)
+except Exception as e:
+    print('Error creating trainer:', str(e))
+2025-12-31 21:22:33,543 INFO ipython === session end ===
+2025-12-31 21:22:38,731 INFO ipython === bench console session ===
+2025-12-31 21:22:38,731 INFO ipython dogs = frappe.get_all('K9 Dog', fields=['name', 'dog_name']); print('Dogs found:', len(dogs))
+2025-12-31 21:22:38,731 INFO ipython === session end ===
+2025-12-31 21:22:48,653 INFO ipython === bench console session ===
+2025-12-31 21:22:48,654 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit()
+2025-12-31 21:22:48,654 INFO ipython === session end ===
+2025-12-31 21:22:54,296 INFO ipython === bench console session ===
+2025-12-31 21:22:54,296 INFO ipython programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name'])
+2025-12-31 21:22:54,296 INFO ipython schedules = frappe.get_all('K9 Training Schedule', fields=['name', 'title'])
+2025-12-31 21:22:54,296 INFO ipython sessions = frappe.get_all('K9 Training Session', fields=['name', 'dog'])
+2025-12-31 21:22:54,296 INFO ipython tests = frappe.get_all('K9 Training Test', fields=['name', 'dog'])
+2025-12-31 21:22:54,297 INFO ipython print('Training Programs:', len(programs))
+2025-12-31 21:22:54,297 INFO ipython print('Training Schedules:', len(schedules))
+2025-12-31 21:22:54,297 INFO ipython print('Training Sessions:', len(sessions))
+2025-12-31 21:22:54,297 INFO ipython print('Training Tests:', len(tests))
+2025-12-31 21:22:54,297 INFO ipython === session end ===
+2025-12-31 21:23:18,022 INFO ipython === bench console session ===
+2025-12-31 21:23:18,022 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_dogs(); frappe.db.commit()
+2025-12-31 21:23:18,023 INFO ipython === session end ===
+2025-12-31 21:25:17,433 INFO ipython === bench console session ===
+2025-12-31 21:25:17,433 INFO ipython from frappe.utils import nowdate, add_years; print('nowdate():', type(nowdate())); print('add_years result:', type(add_years(nowdate(), -3)))
+2025-12-31 21:25:17,433 INFO ipython === session end ===
+2025-12-31 21:25:38,269 INFO ipython === bench console session ===
+2025-12-31 21:25:38,269 INFO ipython from frappe.utils import nowdate, add_years
+2025-12-31 21:25:38,269 INFO ipython print('nowdate():', repr(nowdate()))
+2025-12-31 21:25:38,269 INFO ipython print('add_years result:', repr(add_years(nowdate(), -3)))
+2025-12-31 21:25:38,270 INFO ipython dog = frappe.get_doc({
+    'doctype': 'K9 Dog',
+    'dog_name': 'Test Dog',
+    'tag_number': 'TEST-001',
+    'breed': 'German Shepherd',
+    'date_of_birth': add_years(nowdate(), -3),
+    'status': 'Active'
+})
+2025-12-31 21:25:38,270 INFO ipython try:
+    dog.insert()
+    print('Dog created successfully')
+except Exception as e:
+    print('Error:', str(e))
+2025-12-31 21:25:38,270 INFO ipython === session end ===
+2025-12-31 21:27:38,281 INFO ipython === bench console session ===
+2025-12-31 21:27:38,281 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_dogs(); frappe.db.commit()
+2025-12-31 21:27:38,281 INFO ipython === session end ===
+2025-12-31 21:27:47,239 INFO ipython === bench console session ===
+2025-12-31 21:27:47,239 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit()
+2025-12-31 21:27:47,240 INFO ipython === session end ===
+2025-12-31 21:32:27,977 INFO ipython === bench console session ===
+2025-12-31 21:32:27,977 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit()
+2025-12-31 21:32:27,977 INFO ipython === session end ===
+2025-12-31 21:32:47,006 INFO ipython === bench console session ===
+2025-12-31 21:32:47,006 INFO ipython emp = frappe.db.exists('Employee', 'HR-EMP-00007'); print('Employee exists:', emp)
+2025-12-31 21:32:47,006 INFO ipython === session end ===
+2025-12-31 21:33:05,512 INFO ipython === bench console session ===
+2025-12-31 21:33:05,512 INFO ipython emp = frappe.get_doc('Employee', 'HR-EMP-00007'); print('Employee user_id:', getattr(emp, 'user_id', 'No user_id'))
+2025-12-31 21:33:05,512 INFO ipython === session end ===
+2025-12-31 21:33:43,591 INFO ipython === bench console session ===
+2025-12-31 21:33:43,591 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit()
+2025-12-31 21:33:43,591 INFO ipython === session end ===
+2025-12-31 21:36:18,053 INFO ipython === bench console session ===
+2025-12-31 21:36:18,053 INFO ipython test_types = frappe.get_all('K9 Test Type'); print('Test types found:', len(test_types))
+2025-12-31 21:36:18,053 INFO ipython === session end ===
+2025-12-31 21:37:05,252 INFO ipython === bench console session ===
+2025-12-31 21:37:05,252 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit()
+2025-12-31 21:37:05,252 INFO ipython === session end ===
+2025-12-31 21:38:06,961 INFO ipython === bench console session ===
+2025-12-31 21:38:06,961 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit()
+2025-12-31 21:38:06,961 INFO ipython === session end ===
+2025-12-31 21:40:16,242 INFO ipython === bench console session ===
+2025-12-31 21:40:16,242 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit()
+2025-12-31 21:40:16,243 INFO ipython === session end ===
+2025-12-31 21:40:29,946 INFO ipython === bench console session ===
+2025-12-31 21:40:29,946 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit()
+2025-12-31 21:40:29,946 INFO ipython === session end ===
+2025-12-31 21:41:24,763 INFO ipython === bench console session ===
+2025-12-31 21:41:24,763 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit()
+2025-12-31 21:41:24,763 INFO ipython === session end ===
+2025-12-31 21:42:32,520 INFO ipython === bench console session ===
+2025-12-31 21:42:32,520 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules(); frappe.db.commit()
+2025-12-31 21:42:32,521 INFO ipython === session end ===
+2025-12-31 21:42:48,630 INFO ipython === bench console session ===
+2025-12-31 21:42:48,630 INFO ipython programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name'])
+2025-12-31 21:42:48,631 INFO ipython schedules = frappe.get_all('K9 Training Schedule', fields=['name', 'title'])
+2025-12-31 21:42:48,631 INFO ipython sessions = frappe.get_all('K9 Training Session', fields=['name'])
+2025-12-31 21:42:48,631 INFO ipython tests = frappe.get_all('K9 Training Test', fields=['name'])
+2025-12-31 21:42:48,631 INFO ipython test_types = frappe.get_all('K9 Test Type', fields=['name'])
+2025-12-31 21:42:48,631 INFO ipython print('Training Programs:', len(programs))
+2025-12-31 21:42:48,631 INFO ipython print('Training Schedules:', len(schedules))
+2025-12-31 21:42:48,631 INFO ipython print('Training Sessions:', len(sessions))
+2025-12-31 21:42:48,631 INFO ipython print('Training Tests:', len(tests))
+2025-12-31 21:42:48,631 INFO ipython print('Test Types:', len(test_types))
+2025-12-31 21:42:48,631 INFO ipython === session end ===
+2025-12-31 21:44:16,799 INFO ipython === bench console session ===
+2025-12-31 21:44:16,800 INFO ipython programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name', 'status']); print('API would return:', len(programs)); [print(p) for p in programs]
+2025-12-31 21:44:16,800 INFO ipython === session end ===
+2026-01-01 00:47:13,761 INFO ipython === bench console session ===
+2026-01-01 00:47:13,762 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2026-01-01 00:47:13,762 INFO ipython === session end ===
+2026-01-01 00:47:44,303 INFO ipython === bench console session ===
+2026-01-01 00:47:44,304 INFO ipython from k9_security.demo_data import K9SecurityDemoData; d = K9SecurityDemoData(); d.create_training_programs_and_schedules()
+2026-01-01 00:47:44,304 INFO ipython === session end ===
+2026-01-01 00:47:56,069 INFO ipython === bench console session ===
+2026-01-01 00:47:56,069 INFO ipython programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name', 'program_type', 'status', 'instructor', 'duration_weeks']); print('Programs found:', len(programs)); [print(f'{p["program_name"]} - {p["program_type"]} - {p["status"]} - Instructor: {p.get("instructor", "None")}') for p in programs]
+2026-01-01 00:47:56,069 INFO ipython === session end ===
+2026-01-01 00:48:06,062 INFO ipython === bench console session ===
+2026-01-01 00:48:06,063 INFO ipython trainer = frappe.get_value('Employee', {'employee_name': 'Jane Trainer'}, 'name'); print('Trainer found:', trainer)
+2026-01-01 00:48:06,063 INFO ipython === session end ===
+2026-01-01 00:48:12,244 INFO ipython === bench console session ===
+2026-01-01 00:48:12,244 INFO ipython trainer = frappe.get_value('Employee', {'employee_name': 'Jane Trainer'}, 'name'); programs = frappe.get_all('K9 Training Program'); print(f'Updating {len(programs)} programs with trainer {trainer}'); [frappe.db.set_value('K9 Training Program', p.name, 'instructor', trainer) for p in programs]; frappe.db.commit(); print('Done')
+2026-01-01 00:48:12,244 INFO ipython === session end ===
+2026-01-01 00:48:57,506 INFO ipython === bench console session ===
+2026-01-01 00:48:57,507 INFO ipython import frappe; doc = frappe.get_doc('K9 Training Program', frappe.get_all('K9 Training Program')[0].name); print('Available fields:'); [print(f'{k}: {v}') for k, v in doc.as_dict().items() if k in ['program_name', 'program_type', 'status', 'instructor', 'duration_weeks', 'description']]
+2026-01-01 00:48:57,507 INFO ipython === session end ===
+2026-01-01 00:49:03,291 INFO ipython === bench console session ===
+2026-01-01 00:49:03,291 INFO ipython programs = frappe.get_all('K9 Training Program', fields=['name', 'program_name']); updates = {'Basic Obedience': 8, 'Detection Training': 12, 'Patrol Training': 10, 'Search & Rescue': 16, 'Explosives Detection': 14}; [frappe.db.set_value('K9 Training Program', p['name'], 'duration_weeks', updates.get(p['program_name'], 8)) for p in programs]; frappe.db.commit(); print('Updated duration_weeks for all programs')
+2026-01-01 00:49:03,292 INFO ipython === session end ===
+2026-01-01 00:57:47,776 INFO ipython === bench console session ===
+2026-01-01 00:57:47,776 INFO ipython === session end ===
+2026-01-01 01:29:00,928 INFO ipython === bench console session ===
+2026-01-01 01:29:00,929 INFO ipython === session end ===
+2026-01-01 08:28:14,063 INFO ipython === bench console session ===
+2026-01-01 08:28:14,063 INFO ipython curl -s http://localhost:8027/api/method/k9_security.k9_training.api.training.get_training_schedules | head -20
+2026-01-01 08:28:14,063 INFO ipython ps aux | grep bench
+2026-01-01 08:28:14,064 INFO ipython === session end ===
+2026-01-01 09:17:13,236 INFO ipython === bench console session ===
+2026-01-01 09:17:13,238 INFO ipython from frappe.core.doctype.role.role import get_all_roles; print('Available roles:'); print([r for r in get_all_roles() if 'K9' in r or 'Trainer' in r])
+2026-01-01 09:17:13,238 INFO ipython === session end ===
+2026-01-01 09:17:27,031 INFO ipython === bench console session ===
+2026-01-01 09:17:27,032 INFO ipython import frappe; roles = frappe.get_all('Role', pluck='name'); print('K9-related roles:'); print([r for r in roles if 'K9' in r or 'Trainer' in r])
+2026-01-01 09:17:27,032 INFO ipython === session end ===
+2026-01-01 12:19:09,170 INFO ipython === bench console session ===
+2026-01-01 12:19:09,170 INFO ipython print("=== Fleet Demo Data Summary ===")
+2026-01-01 12:19:09,171 INFO ipython print(f"Vehicles: {frappe.db.count('K9 Fleet Vehicle')}")
+2026-01-01 12:19:09,171 INFO ipython print(f"Maintenance Records: {frappe.db.count('K9 Fleet Maintenance')}")
+2026-01-01 12:19:09,171 INFO ipython print(f"Fuel Logs: {frappe.db.count('K9 Fuel Log')}")
+2026-01-01 12:19:09,171 INFO ipython print(f"Fleet Trips: {frappe.db.count('K9 Fleet Trip')}")
+2026-01-01 12:19:09,171 INFO ipython print()
+2026-01-01 12:19:09,171 INFO ipython print("=== Vehicle List ===")
+2026-01-01 12:19:09,171 INFO ipython vehicles = frappe.get_all('K9 Fleet Vehicle', fields=['vehicle_number', 'make', 'model', 'status', 'current_mileage'])
+2026-01-01 12:19:09,171 INFO ipython === session end ===
+2026-01-01 12:45:09,747 INFO ipython === bench console session ===
+2026-01-01 12:45:09,747 INFO ipython # Delete existing fuel logs
+2026-01-01 12:45:09,747 INFO ipython frappe.db.sql("DELETE FROM `tabK9 Fuel Log`")
+2026-01-01 12:45:09,748 INFO ipython frappe.db.commit()
+2026-01-01 12:45:09,748 INFO ipython print("Deleted existing fuel logs")
+2026-01-01 12:45:09,748 INFO ipython # Get vehicles
+2026-01-01 12:45:09,748 INFO ipython vehicles = frappe.get_all('K9 Fleet Vehicle', pluck='name')
+2026-01-01 12:45:09,748 INFO ipython print(f"Found {len(vehicles)} vehicles")
+2026-01-01 12:45:09,748 INFO ipython # Create new fuel logs
+2026-01-01 12:45:09,748 INFO ipython import random
+2026-01-01 12:45:09,748 INFO ipython from frappe.utils import add_days, nowdate
+2026-01-01 12:45:09,748 INFO ipython stations = ['Shell Station', 'Total Energies', 'Rubis', 'National Oil', 'Kobil']
+2026-01-01 12:45:09,748 INFO ipython fuel_types = {'Diesel': ['Toyota Hilux', 'Ford Ranger', 'Isuzu', 'Mercedes Sprinter', 'Van', 'Truck'], 'Gasoline': ['Suzuki', 'Honda', 'Subaru']}
+2026-01-01 12:45:09,748 INFO ipython for vehicle in vehicles:
+    vehicle_doc = frappe.get_doc('K9 Fleet Vehicle', vehicle)
+    
+2026-01-01 12:45:09,748 INFO ipython     # Determine fuel type based on vehicle
+2026-01-01 12:45:09,749 INFO ipython     fuel_type = 'Diesel'
+2026-01-01 12:45:09,749 INFO ipython     for ft, keywords in fuel_types.items():
+        for keyword in keywords:
+            if keyword.lower() in vehicle.lower() or (vehicle_doc.make and keyword.lower() in vehicle_doc.make.lower()):
+                fuel_type = ft
+                break
+    
+2026-01-01 12:45:09,749 INFO ipython     num_logs = random.randint(8, 20)
+2026-01-01 12:45:09,749 INFO ipython     current_mileage = random.randint(10000, 30000)
+2026-01-01 12:45:09,749 INFO ipython     for i in range(num_logs):
+        fuel_date = add_days(nowdate(), -random.randint(0, 120))
+        liters = round(random.uniform(15, 55), 1)
+        price_per_liter = random.uniform(175, 195) if fuel_type == 'Diesel' else random.uniform(180, 200)
+        cost = round(liters * price_per_liter, 2)
+        current_mileage += random.randint(100, 500)
+        
+2026-01-01 12:45:09,749 INFO ipython         fuel_log = frappe.get_doc({
+            'doctype': 'K9 Fuel Log',
+            'vehicle': vehicle,
+            'date': fuel_date,
+            'liters': liters,
+            'cost': cost,
+            'mileage': current_mileage,
+            'fuel_type': fuel_type,
+            'fuel_station': f'{random.choice(stations)} #{random.randint(1, 50)}',
+            'notes': f'Regular fuel fill-up'
+        })
+2026-01-01 12:45:09,749 INFO ipython         fuel_log.insert(ignore_permissions=True)
+2026-01-01 12:45:09,749 INFO ipython frappe.db.commit()
+2026-01-01 12:45:09,750 INFO ipython print(f"Created fuel logs for {len(vehicles)} vehicles")
+2026-01-01 12:45:09,750 INFO ipython === session end ===
+2026-01-01 12:45:20,132 INFO ipython === bench console session ===
+2026-01-01 12:45:20,132 INFO ipython # Count and sample fuel logs
+2026-01-01 12:45:20,132 INFO ipython count = frappe.db.count('K9 Fuel Log')
+2026-01-01 12:45:20,132 INFO ipython print(f"Total fuel logs: {count}")
+2026-01-01 12:45:20,132 INFO ipython # Sample some logs
+2026-01-01 12:45:20,132 INFO ipython logs = frappe.db.sql("""
+    SELECT fl.name, fl.vehicle, fl.date, fl.liters, fl.cost, fl.mileage, fl.fuel_type, fl.fuel_station,
+           v.vehicle_number
+    FROM `tabK9 Fuel Log` fl
+    LEFT JOIN `tabK9 Fleet Vehicle` v ON fl.vehicle = v.name
+    ORDER BY fl.date DESC
+    LIMIT 5
+""", as_dict=True)
+2026-01-01 12:45:20,132 INFO ipython print("\nSample fuel logs:")
+2026-01-01 12:45:20,133 INFO ipython === session end ===
+2026-01-01 12:45:37,998 INFO ipython === bench console session ===
+2026-01-01 12:45:37,998 INFO ipython import random
+2026-01-01 12:45:37,998 INFO ipython from frappe.utils import add_days, nowdate
+2026-01-01 12:45:37,998 INFO ipython # Delete existing
+2026-01-01 12:45:37,998 INFO ipython frappe.db.sql("DELETE FROM `tabK9 Fuel Log`")
+2026-01-01 12:45:37,998 INFO ipython frappe.db.commit()
+2026-01-01 12:45:37,998 INFO ipython # Get vehicles
+2026-01-01 12:45:37,999 INFO ipython vehicles = frappe.get_all('K9 Fleet Vehicle', pluck='name')
+2026-01-01 12:45:37,999 INFO ipython print(f"Found {len(vehicles)} vehicles")
+2026-01-01 12:45:37,999 INFO ipython stations = ['Shell Station', 'Total Energies', 'Rubis', 'National Oil', 'Kobil']
+2026-01-01 12:45:37,999 INFO ipython total_logs = 0
+2026-01-01 12:45:37,999 INFO ipython for vehicle in vehicles:
+    vehicle_doc = frappe.get_doc('K9 Fleet Vehicle', vehicle)
+    fuel_type = vehicle_doc.fuel_type or 'Diesel'
+    
+2026-01-01 12:45:37,999 INFO ipython     num_logs = random.randint(10, 25)
+2026-01-01 12:45:37,999 INFO ipython     current_mileage = random.randint(15000, 40000)
+2026-01-01 12:45:37,999 INFO ipython     for i in range(num_logs):
+        fuel_date = add_days(nowdate(), -random.randint(0, 180))
+        liters = round(random.uniform(20, 60), 1)
+        price_per_liter = random.uniform(175, 195) if fuel_type == 'Diesel' else random.uniform(180, 200)
+        cost = round(liters * price_per_liter, 2)
+        current_mileage += random.randint(150, 600)
+        
+2026-01-01 12:45:37,999 INFO ipython         fuel_log = frappe.get_doc({
+            'doctype': 'K9 Fuel Log',
+            'vehicle': vehicle,
+            'date': fuel_date,
+            'liters': liters,
+            'cost': cost,
+            'mileage': current_mileage,
+            'fuel_type': fuel_type,
+            'fuel_station': f'{random.choice(stations)} #{random.randint(1, 50)}',
+            'notes': 'Regular fuel fill-up'
+        })
+2026-01-01 12:45:37,999 INFO ipython         fuel_log.insert(ignore_permissions=True)
+2026-01-01 12:45:37,999 INFO ipython         total_logs += 1
+2026-01-01 12:45:37,999 INFO ipython frappe.db.commit()
+2026-01-01 12:45:38,000 INFO ipython print(f"Created {total_logs} fuel logs")
+2026-01-01 12:45:38,000 INFO ipython === session end ===
+2026-01-01 12:50:56,039 INFO ipython === bench console session ===
+2026-01-01 12:50:56,039 INFO ipython logs = frappe.db.sql("""
+    SELECT fl.name, fl.date, fl.liters, fl.cost, fl.mileage, fl.fuel_type, fl.fuel_station,
+           v.vehicle_number
+    FROM `tabK9 Fuel Log` fl
+    LEFT JOIN `tabK9 Fleet Vehicle` v ON fl.vehicle = v.name
+    ORDER BY fl.date DESC
+    LIMIT 5
+""", as_dict=True)
+2026-01-01 12:50:56,039 INFO ipython print("Sample fuel logs:")
+2026-01-01 12:50:56,039 INFO ipython for log in logs:
+    eff = round(log['mileage'] / log['liters'], 1) if log['liters'] else 0
+    print(f"  {log['vehicle_number']}: {log['date']} - {log['liters']}L @ KES {log['cost']:,.0f} ({log['fuel_type']}) - {log['mileage']:,} km")
+exit()
+2026-01-01 12:50:56,039 INFO ipython === session end ===
+2026-01-01 13:13:32,982 INFO ipython === bench console session ===
+2026-01-01 13:13:32,982 INFO ipython from k9_security.k9_fleet_management.api.fleet import get_fuel_logs; result = get_fuel_logs(limit=10); print('Success:', len(result.get('fuel_logs', [])))
+2026-01-01 13:13:32,983 INFO ipython === session end ===
+2026-01-01 13:22:32,865 INFO ipython === bench console session ===
+2026-01-01 13:22:32,865 INFO ipython from k9_security.k9_fleet_management.api.fleet import get_trips; result = get_trips(limit=5); print('Success:', len(result.get('trips', [])))
+2026-01-01 13:22:32,865 INFO ipython === session end ===
+2026-01-01 21:43:30,341 INFO ipython === bench console session ===
+2026-01-01 21:43:30,343 INFO ipython === session end ===
+2026-01-01 22:26:08,828 INFO ipython === bench console session ===
+2026-01-01 22:26:08,846 INFO ipython === session end ===
+2026-01-01 23:04:51,254 INFO ipython === bench console session ===
+2026-01-01 23:04:51,255 INFO ipython exec(open('apps/k9_security/k9_security/fixtures/demo_data_comprehensive.py').read())
+2026-01-01 23:04:51,255 INFO ipython from k9_security.k9_security.fixtures.demo_data_comprehensive import create_comprehensive_demo_data
+2026-01-01 23:04:51,255 INFO ipython === session end ===
+2026-01-01 23:07:03,482 INFO ipython === bench console session ===
+2026-01-01 23:07:03,482 INFO ipython === session end ===
+2026-01-01 23:09:27,325 INFO ipython === bench console session ===
+2026-01-01 23:09:27,326 INFO ipython exec(open('create_demo_data_simple.py').read())
+2026-01-01 23:09:27,326 INFO ipython from frappe.utils import add_days, nowdate
+2026-01-01 23:09:27,326 INFO ipython supplier = frappe.new_doc('K9 Supplier')
+2026-01-01 23:09:27,326 INFO ipython supplier.supplier_name = 'PetCorp Supplies'
+2026-01-01 23:09:27,326 INFO ipython supplier.supplier_type = 'Food'
+2026-01-01 23:09:27,326 INFO ipython supplier.contact_person = 'John Smith'
+2026-01-01 23:09:27,326 INFO ipython supplier.email = 'john@petcorp.com'
+2026-01-01 23:09:27,326 INFO ipython supplier.phone = '+1-555-0101'
+2026-01-01 23:09:27,327 INFO ipython supplier.address = '123 Pet Supply St'
+2026-01-01 23:09:27,327 INFO ipython supplier.pincode = '12345'
+2026-01-01 23:09:27,327 INFO ipython supplier.rating = 4.5
+2026-01-01 23:09:27,327 INFO ipython supplier.status = 'Active'
+2026-01-01 23:09:27,327 INFO ipython supplier.insert()
+2026-01-01 23:09:27,327 INFO ipython print(f"Created supplier: {supplier.name}")
+2026-01-01 23:09:27,327 INFO ipython supplier.supplier_code = 'SUP-001'
+2026-01-01 23:09:27,327 INFO ipython supplier.save()
+2026-01-01 23:09:27,327 INFO ipython print(f"Saved supplier: {supplier.name}")
+2026-01-01 23:09:27,328 INFO ipython supplier.supplier_type = 'Food Supplier'
+2026-01-01 23:09:27,328 INFO ipython supplier.save()
+2026-01-01 23:09:27,328 INFO ipython print(f"Successfully saved supplier: {supplier.name}")
+2026-01-01 23:09:27,328 INFO ipython # Create K9 Dog
+2026-01-01 23:09:27,328 INFO ipython dog = frappe.new_doc('K9 Dog')
+2026-01-01 23:09:27,328 INFO ipython dog.dog_name = 'Rex'
+2026-01-01 23:09:27,328 INFO ipython dog.breed = 'German Shepherd'
+2026-01-01 23:09:27,328 INFO ipython dog.date_of_birth = add_days(nowdate(), -1095)
+2026-01-01 23:09:27,328 INFO ipython dog.gender = 'Male'
+2026-01-01 23:09:27,329 INFO ipython dog.status = 'Active'
+2026-01-01 23:09:27,329 INFO ipython dog.handler = 'Officer Johnson'
+2026-01-01 23:09:27,329 INFO ipython dog.specialization = 'Security Patrol'
+2026-01-01 23:09:27,329 INFO ipython dog.weight = 35.5
+2026-01-01 23:09:27,329 INFO ipython dog.microchip_id = 'MC001REX'
+2026-01-01 23:09:27,329 INFO ipython dog.registration_number = 'K9-2024-001'
+2026-01-01 23:09:27,329 INFO ipython dog.insert()
+2026-01-01 23:09:27,329 INFO ipython print(f"Created dog: {dog.name}")
+2026-01-01 23:09:27,329 INFO ipython dog.tag_number = 'TAG-001'
+2026-01-01 23:09:27,330 INFO ipython dog.insert()
+2026-01-01 23:09:27,330 INFO ipython print(f"Successfully created dog: {dog.name}")
+2026-01-01 23:09:27,330 INFO ipython # Create K9 Customer Feedback
+2026-01-01 23:09:27,330 INFO ipython if not frappe.db.exists('Customer', 'Metro Airport Authority'):
+        customer = frappe.new_doc('Customer')
+            customer.customer_name = 'Metro Airport Authority'
+2026-01-01 23:09:27,330 INFO ipython     customer.insert()
+2026-01-01 23:09:27,330 INFO ipython     print(f"Created customer: {customer.name}")
+2026-01-01 23:09:27,330 INFO ipython feedback = frappe.new_doc('K9 Customer Feedback') 
+2026-01-01 23:09:27,330 INFO ipython feedback.customer = 'Metro Airport Authority'
+2026-01-01 23:09:27,331 INFO ipython feedback.feedback_type = 'Service Quality'
+2026-01-01 23:09:27,331 INFO ipython feedback.subject = 'Excellent K9 security services'
+2026-01-01 23:09:27,331 INFO ipython feedback.rating = 5
+2026-01-01 23:09:27,331 INFO ipython feedback.description = 'Very satisfied with the K9 security services provided.'
+2026-01-01 23:09:27,331 INFO ipython feedback.status = 'Received'
+2026-01-01 23:09:27,331 INFO ipython feedback.insert()
+2026-01-01 23:09:27,331 INFO ipython print(f"Created feedback: {feedback.name}")
+2026-01-01 23:09:27,331 INFO ipython # Create customer first
+2026-01-01 23:09:27,331 INFO ipython customer = frappe.new_doc('Customer')
+2026-01-01 23:09:27,332 INFO ipython customer.customer_name = 'Metro Airport Authority'
+2026-01-01 23:09:27,332 INFO ipython customer.customer_type = 'Company'
+2026-01-01 23:09:27,332 INFO ipython customer.insert()
+2026-01-01 23:09:27,332 INFO ipython print(f"Created customer: {customer.name}")
+2026-01-01 23:09:27,332 INFO ipython # Fix feedback status
+2026-01-01 23:09:27,332 INFO ipython feedback.status = 'New'
+2026-01-01 23:09:27,332 INFO ipython feedback.save()
+2026-01-01 23:09:27,332 INFO ipython print(f"Updated feedback: {feedback.name}")
+2026-01-01 23:09:27,332 INFO ipython # Create K9 Customer Communication
+2026-01-01 23:09:27,333 INFO ipython communication = frappe.new_doc('K9 Customer Communication')
+2026-01-01 23:09:27,333 INFO ipython communication.customer = 'Metro Airport Authority'
+2026-01-01 23:09:27,333 INFO ipython communication.communication_type = 'Email'
+2026-01-01 23:09:27,333 INFO ipython communication.subject = 'Service update'
+2026-01-01 23:09:27,333 INFO ipython communication.direction = 'Outbound'
+2026-01-01 23:09:27,333 INFO ipython communication.message = 'Thank you for choosing our K9 security services.'
+2026-01-01 23:09:27,333 INFO ipython communication.status = 'Sent'
+2026-01-01 23:09:27,333 INFO ipython communication.insert()
+2026-01-01 23:09:27,333 INFO ipython print(f"Created communication: {communication.name}")
+2026-01-01 23:09:27,333 INFO ipython # Commit the transaction
+2026-01-01 23:09:27,333 INFO ipython frappe.db.commit()
+2026-01-01 23:09:27,334 INFO ipython print("Demo data committed successfully!")
+2026-01-01 23:09:27,334 INFO ipython === session end ===
+2026-01-01 23:12:14,590 INFO ipython === bench console session ===
+2026-01-01 23:12:14,590 INFO ipython === session end ===
+2026-01-01 23:13:40,555 INFO ipython === bench console session ===
+2026-01-01 23:13:40,555 INFO ipython from k9_security.k9_security.demo_data import K9SecurityDemoData
+2026-01-01 23:13:40,555 INFO ipython demo = K9SecurityDemoData()
+2026-01-01 23:13:40,555 INFO ipython result = demo.setup_demo_data()
+2026-01-01 23:13:40,555 INFO ipython print(result)
+2026-01-01 23:13:40,555 INFO ipython exec(open('/Users/mac/ERPNext/K9SMS/apps/k9_security/k9_security/demo_data.py').read())
+2026-01-01 23:13:40,555 INFO ipython demo = K9SecurityDemoData()
+2026-01-01 23:13:40,556 INFO ipython result = demo.create_dogs()
+2026-01-01 23:13:40,556 INFO ipython print("Dogs created:", result)
+2026-01-01 23:13:40,556 INFO ipython === session end ===
+2026-01-01 23:20:03,850 INFO ipython === bench console session ===
+2026-01-01 23:20:03,850 INFO ipython === session end ===
+2026-01-01 23:21:19,587 INFO ipython === bench console session ===
+2026-01-01 23:21:19,587 INFO ipython exec(open('/Users/mac/ERPNext/K9SMS/apps/k9_security/k9_security/demo_data.py').read())
+2026-01-01 23:21:19,587 INFO ipython demo = K9SecurityDemoData()
+2026-01-01 23:21:19,587 INFO ipython result = demo.create_dogs()
+2026-01-01 23:21:19,587 INFO ipython print("Demo dogs creation result:", result)
+2026-01-01 23:21:19,587 INFO ipython def add_years_simple(date_str, years):
+        from datetime import datetime
+            if isinstance(date_str, str):
+                        base_date = datetime.strptime(date_str, '%Y-%m-%d')
+2026-01-01 23:21:19,588 INFO ipython     else:
+            base_date = date_str
+2026-01-01 23:21:19,588 INFO ipython     return base_date.replace(year=base_date.year + years).strftime('%Y-%m-%d')
+2026-01-01 23:21:19,588 INFO ipython # Test it
+2026-01-01 23:21:19,588 INFO ipython from frappe.utils import nowdate
+2026-01-01 23:21:19,588 INFO ipython test_date = add_years_simple(nowdate(), -3)
+2026-01-01 23:21:19,588 INFO ipython print("Test date:", test_date)
+2026-01-01 23:21:19,588 INFO ipython === session end ===
+2026-01-01 23:22:21,898 INFO ipython === bench console session ===
+2026-01-01 23:22:21,898 INFO ipython === session end ===
+2026-01-01 23:23:06,051 INFO ipython === bench console session ===
+2026-01-01 23:23:06,052 INFO ipython exec(open('simple_demo_data.py').read())
+2026-01-01 23:23:06,052 INFO ipython from simple_demo_data import create_simple_demo_data
+2026-01-01 23:23:06,052 INFO ipython result = create_simple_demo_data()
+2026-01-01 23:23:06,052 INFO ipython print("Demo data creation result:", result)
+2026-01-01 23:23:06,052 INFO ipython # Create additional demo equipment directly  
+2026-01-01 23:23:06,052 INFO ipython equipment2 = frappe.new_doc('K9 Equipment')
+2026-01-01 23:23:06,052 INFO ipython equipment2.name = 'GPS Collar #1'
+2026-01-01 23:23:06,052 INFO ipython equipment2.item_code = 'ITM-GPS-001'
+2026-01-01 23:23:06,052 INFO ipython equipment2.type = 'Training' 
+2026-01-01 23:23:06,053 INFO ipython equipment2.quantity = 1
+2026-01-01 23:23:06,053 INFO ipython equipment2.location = 'Stores - K9'
+2026-01-01 23:23:06,053 INFO ipython equipment2.status = 'Available'
+2026-01-01 23:23:06,053 INFO ipython equipment2.valuation_rate = 200.00
+2026-01-01 23:23:06,053 INFO ipython equipment2.insert()
+2026-01-01 23:23:06,053 INFO ipython print(f"Created equipment: {equipment2.name}")
+2026-01-01 23:23:06,053 INFO ipython # Check existing data
+2026-01-01 23:23:06,053 INFO ipython dogs = frappe.get_all('K9 Dog', fields=['name', 'dog_name'])
+2026-01-01 23:23:06,053 INFO ipython print(f"Total dogs: {len(dogs)}")
+2026-01-01 23:23:06,053 INFO ipython equipment = frappe.get_all('K9 Equipment', fields=['name', 'type'])
+2026-01-01 23:23:06,054 INFO ipython print(f"Total equipment: {len(equipment)}")
+2026-01-01 23:23:06,054 INFO ipython frappe.db.commit()
+2026-01-01 23:23:06,054 INFO ipython print("Additional demo data committed!")
+2026-01-01 23:23:06,054 INFO ipython === session end ===
+2026-01-01 23:27:07,406 INFO ipython === bench console session ===
+2026-01-01 23:27:07,407 INFO ipython import frappe
+2026-01-01 23:27:07,407 INFO ipython from k9_security.k9_crm.api.customer_engagement import get_recent_customer_activities, get_pending_follow_ups
+2026-01-01 23:27:07,407 INFO ipython print('Testing get_recent_customer_activities...')
+2026-01-01 23:27:07,407 INFO ipython result = get_recent_customer_activities(limit=5)
+2026-01-01 23:27:07,407 INFO ipython print('Success:', result.get('success'))
+2026-01-01 23:27:07,407 INFO ipython print('Total activities:', result.get('total', 0))
+2026-01-01 23:27:07,407 INFO ipython print()
+2026-01-01 23:27:07,407 INFO ipython print('Testing get_pending_follow_ups...')
+2026-01-01 23:27:07,407 INFO ipython result = get_pending_follow_ups(limit=5)
+2026-01-01 23:27:07,407 INFO ipython print('Success:', result.get('success'))
+2026-01-01 23:27:07,407 INFO ipython print('Total follow-ups:', result.get('total', 0))
+2026-01-01 23:27:07,408 INFO ipython === session end ===
+2026-01-01 23:27:21,841 INFO ipython === bench console session ===
+2026-01-01 23:27:21,841 INFO ipython import frappe
+2026-01-01 23:27:21,841 INFO ipython import k9_security.k9_crm.api.customer_engagement as ce
+2026-01-01 23:27:21,841 INFO ipython print('Available methods in customer_engagement module:')
+2026-01-01 23:27:21,841 INFO ipython methods = [attr for attr in dir(ce) if not attr.startswith('_') and callable(getattr(ce, attr))]
+2026-01-01 23:27:21,841 INFO ipython for method in sorted(methods):
+    print(f'  - {method}')
+    
+2026-01-01 23:27:21,841 INFO ipython print()
+2026-01-01 23:27:21,841 INFO ipython print('Checking if our new methods exist:')
+2026-01-01 23:27:21,842 INFO ipython print(f'get_recent_customer_activities: {hasattr(ce, "get_recent_customer_activities")}')
+2026-01-01 23:27:21,842 INFO ipython print(f'get_pending_follow_ups: {hasattr(ce, "get_pending_follow_ups")}')
+2026-01-01 23:27:21,842 INFO ipython === session end ===
+2026-01-01 23:27:35,083 INFO ipython === bench console session ===
+2026-01-01 23:27:35,083 INFO ipython import frappe
+2026-01-01 23:27:35,083 INFO ipython from datetime import datetime, timedelta
+2026-01-01 23:27:35,083 INFO ipython # Create a test customer activity
+2026-01-01 23:27:35,084 INFO ipython test_activity = frappe.new_doc('K9 Customer Activity')
+2026-01-01 23:27:35,084 INFO ipython test_activity.activity_type = 'Call'
+2026-01-01 23:27:35,084 INFO ipython test_activity.customer = 'CUST-0001'
+2026-01-01 23:27:35,084 INFO ipython test_activity.customer_name = 'Test Customer'
+2026-01-01 23:27:35,084 INFO ipython test_activity.subject = 'Follow-up call regarding security services'
+2026-01-01 23:27:35,084 INFO ipython test_activity.activity_date = frappe.utils.nowdate()
+2026-01-01 23:27:35,084 INFO ipython test_activity.next_follow_up_date = frappe.utils.add_days(frappe.utils.nowdate(), 2)
+2026-01-01 23:27:35,084 INFO ipython test_activity.status = 'Completed'
+2026-01-01 23:27:35,084 INFO ipython test_activity.outcome = 'Positive'
+2026-01-01 23:27:35,084 INFO ipython test_activity.contact_person = 'John Doe'
+2026-01-01 23:27:35,085 INFO ipython test_activity.save()
+2026-01-01 23:27:35,085 INFO ipython print(f'Created test activity: {test_activity.name}')
+2026-01-01 23:27:35,085 INFO ipython # Test the methods again with some data
+2026-01-01 23:27:35,085 INFO ipython from k9_security.k9_crm.api.customer_engagement import get_recent_customer_activities, get_pending_follow_ups
+2026-01-01 23:27:35,085 INFO ipython print()
+2026-01-01 23:27:35,085 INFO ipython print('Testing with data:')
+2026-01-01 23:27:35,085 INFO ipython result = get_recent_customer_activities(limit=5)
+2026-01-01 23:27:35,085 INFO ipython print(f'Activities found: {len(result.get("activities", []))}')
+2026-01-01 23:27:35,085 INFO ipython result = get_pending_follow_ups(limit=5)
+2026-01-01 23:27:35,085 INFO ipython print(f'Follow-ups found: {len(result.get("follow_ups", []))}')
+2026-01-01 23:27:35,085 INFO ipython === session end ===
+2026-01-01 23:27:55,686 INFO ipython === bench console session ===
+2026-01-01 23:27:55,686 INFO ipython import frappe
+2026-01-01 23:27:55,686 INFO ipython from datetime import datetime, timedelta
+2026-01-01 23:27:55,686 INFO ipython # Create a test customer activity with correct values
+2026-01-01 23:27:55,687 INFO ipython test_activity = frappe.new_doc('K9 Customer Activity')
+2026-01-01 23:27:55,687 INFO ipython test_activity.activity_type = 'Call'
+2026-01-01 23:27:55,687 INFO ipython test_activity.customer = 'CUST-0001'
+2026-01-01 23:27:55,687 INFO ipython test_activity.customer_name = 'Test Customer'
+2026-01-01 23:27:55,687 INFO ipython test_activity.subject = 'Follow-up call regarding security services'
+2026-01-01 23:27:55,687 INFO ipython test_activity.activity_date = frappe.utils.nowdate()
+2026-01-01 23:27:55,687 INFO ipython test_activity.next_follow_up_date = frappe.utils.add_days(frappe.utils.nowdate(), 2)
+2026-01-01 23:27:55,687 INFO ipython test_activity.status = 'Completed'
+2026-01-01 23:27:55,687 INFO ipython test_activity.outcome = 'Successful'  # Use valid option
+2026-01-01 23:27:55,687 INFO ipython test_activity.contact_person = 'John Doe'
+2026-01-01 23:27:55,687 INFO ipython test_activity.save()
+2026-01-01 23:27:55,687 INFO ipython print(f'Created test activity: {test_activity.name}')
+2026-01-01 23:27:55,687 INFO ipython # Test the methods again with some data
+2026-01-01 23:27:55,687 INFO ipython from k9_security.k9_crm.api.customer_engagement import get_recent_customer_activities, get_pending_follow_ups
+2026-01-01 23:27:55,688 INFO ipython print()
+2026-01-01 23:27:55,688 INFO ipython print('Testing with data:')
+2026-01-01 23:27:55,688 INFO ipython result = get_recent_customer_activities(limit=5)
+2026-01-01 23:27:55,688 INFO ipython print(f'Activities found: {len(result.get("activities", []))}')
+2026-01-01 23:27:55,688 INFO ipython if result.get('activities'):
+    activity = result['activities'][0]
+    print(f'  - {activity.get("activity_type")}: {activity.get("subject")}')
+2026-01-01 23:27:55,688 INFO ipython result = get_pending_follow_ups(limit=5)
+2026-01-01 23:27:55,688 INFO ipython print(f'Follow-ups found: {len(result.get("follow_ups", []))}')
+2026-01-01 23:27:55,688 INFO ipython if result.get('follow_ups'):
+    follow_up = result['follow_ups'][0]
+    print(f'  - Due: {follow_up.get("next_follow_up_date")} ({follow_up.get("urgency")})')
+2026-01-01 23:27:55,688 INFO ipython === session end ===
+2026-01-01 23:29:05,296 INFO ipython === bench console session ===
+2026-01-01 23:29:05,296 INFO ipython import frappe
+2026-01-01 23:29:05,296 INFO ipython import json
+2026-01-01 23:29:05,296 INFO ipython # Test the methods via the framework's call mechanism to simulate API access
+2026-01-01 23:29:05,296 INFO ipython result = frappe.call('k9_security.k9_crm.api.customer_engagement.get_recent_customer_activities', limit=5)
+2026-01-01 23:29:05,296 INFO ipython print('get_recent_customer_activities API result:')
+2026-01-01 23:29:05,296 INFO ipython print(json.dumps(result, indent=2, default=str))
+2026-01-01 23:29:05,296 INFO ipython print()
+2026-01-01 23:29:05,296 INFO ipython result = frappe.call('k9_security.k9_crm.api.customer_engagement.get_pending_follow_ups', limit=5)
+2026-01-01 23:29:05,296 INFO ipython print('get_pending_follow_ups API result:')
+2026-01-01 23:29:05,297 INFO ipython print(json.dumps(result, indent=2, default=str))
+2026-01-01 23:29:05,297 INFO ipython === session end ===
+2026-01-01 23:32:50,890 INFO ipython === bench console session ===
+2026-01-01 23:32:50,890 INFO ipython import frappe
+2026-01-01 23:32:50,890 INFO ipython # Test the customers API directly to see what it returns
+2026-01-01 23:32:50,890 INFO ipython result = frappe.call('frappe.client.get_list', 
+    doctype='Customer',
+    fields=['name', 'customer_name', 'customer_type', 'territory', 'customer_group'],
+    filters={'customer_type': 'Company'},
+    order_by='customer_name asc',
+    limit_page_length=10
+)
+2026-01-01 23:32:50,890 INFO ipython print('Direct API result type:', type(result))
+2026-01-01 23:32:50,890 INFO ipython print('Direct API result:', result)
+2026-01-01 23:32:50,890 INFO ipython === session end ===
+2026-01-01 23:33:02,641 INFO ipython === bench console session ===
+2026-01-01 23:33:02,641 INFO ipython # Simulate what the frontend frappeRequest would do
+2026-01-01 23:33:02,641 INFO ipython import frappe
+2026-01-01 23:33:02,642 INFO ipython import requests
+2026-01-01 23:33:02,642 INFO ipython import json
+2026-01-01 23:33:02,642 INFO ipython # Make a request similar to what frappeRequest would make
+2026-01-01 23:33:02,642 INFO ipython response = requests.post(
+    'http://localhost:8000/api/method/frappe.client.get_list',
+    headers={
+        'Content-Type': 'application/json',
+        'X-Frappe-CSRF-Token': frappe.session.csrf_token
+    },
+    cookies=frappe.local.cookie_manager,
+    json={
+        'doctype': 'Customer',
+        'fields': ['name', 'customer_name', 'customer_type'],
+        'filters': {'customer_type': 'Company'},
+        'order_by': 'customer_name asc',
+        'limit_page_length': 5
+    }
+)
+2026-01-01 23:33:02,642 INFO ipython print('Response status:', response.status_code)
+2026-01-01 23:33:02,643 INFO ipython print('Response headers:', dict(response.headers))
+2026-01-01 23:33:02,643 INFO ipython print('Response JSON:', response.json())
+2026-01-01 23:33:02,643 INFO ipython === session end ===
+2026-01-01 23:34:22,662 INFO ipython === bench console session ===
+2026-01-01 23:34:22,662 INFO ipython import frappe
+2026-01-01 23:34:22,662 INFO ipython # Test the custom customers API
+2026-01-01 23:34:22,662 INFO ipython result = frappe.call('k9_security.k9_crm.api.customers.get_customers')
+2026-01-01 23:34:22,662 INFO ipython print('Custom customers API result:')
+2026-01-01 23:34:22,663 INFO ipython print('Success:', result.get('success'))
+2026-01-01 23:34:22,663 INFO ipython print('Total customers:', result.get('total', 0))
+2026-01-01 23:34:22,663 INFO ipython print('Customers data type:', type(result.get('customers', [])))
+2026-01-01 23:34:22,663 INFO ipython print('Sample customer:', result.get('customers', [{}])[0] if result.get('customers') else 'No customers')
+2026-01-01 23:34:22,663 INFO ipython === session end ===
+2026-01-01 23:34:30,953 INFO ipython === bench console session ===
+2026-01-01 23:34:30,953 INFO ipython import frappe
+2026-01-01 23:34:30,953 INFO ipython # Test the custom customers API with full response
+2026-01-01 23:34:30,953 INFO ipython result = frappe.call('k9_security.k9_crm.api.customers.get_customers')
+2026-01-01 23:34:30,953 INFO ipython print('Full API result:', result)
+2026-01-01 23:34:30,953 INFO ipython === session end ===
+2026-01-01 23:34:51,013 INFO ipython === bench console session ===
+2026-01-01 23:34:51,013 INFO ipython import frappe
+2026-01-01 23:34:51,013 INFO ipython # Test the custom customers API after fixes
+2026-01-01 23:34:51,013 INFO ipython result = frappe.call('k9_security.k9_crm.api.customers.get_customers')
+2026-01-01 23:34:51,013 INFO ipython print('Fixed API result:')
+2026-01-01 23:34:51,013 INFO ipython print('Success:', result.get('success'))
+2026-01-01 23:34:51,013 INFO ipython print('Total customers:', result.get('total', 0))
+2026-01-01 23:34:51,013 INFO ipython if result.get('customers'):
+    print('Sample customer:', result['customers'][0])
+else:
+    print('No customers found')
+2026-01-01 23:34:51,013 INFO ipython === session end ===
+2026-01-01 23:34:57,943 INFO ipython === bench console session ===
+2026-01-01 23:34:57,943 INFO ipython import frappe
+2026-01-01 23:34:57,943 INFO ipython result = frappe.call('k9_security.k9_crm.api.customers.get_customers')
+2026-01-01 23:34:57,944 INFO ipython print('Error:', result.get('error'))
+2026-01-01 23:34:57,944 INFO ipython === session end ===
+2026-01-01 23:35:07,890 INFO ipython === bench console session ===
+2026-01-01 23:35:07,890 INFO ipython import frappe
+2026-01-01 23:35:07,891 INFO ipython # Check what fields are available in the Customer doctype
+2026-01-01 23:35:07,891 INFO ipython customer_meta = frappe.get_meta('Customer')
+2026-01-01 23:35:07,891 INFO ipython print('Customer DocType fields:')
+2026-01-01 23:35:07,891 INFO ipython for field in customer_meta.fields:
+    if field.fieldtype in ['Data', 'Link', 'Select', 'Date', 'Datetime', 'Phone', 'Email']:
+        print(f'  - {field.fieldname} ({field.fieldtype}): {field.label}')
+2026-01-01 23:35:07,891 INFO ipython === session end ===
+2026-01-01 23:35:36,082 INFO ipython === bench console session ===
+2026-01-01 23:35:36,082 INFO ipython import frappe
+2026-01-01 23:35:36,082 INFO ipython result = frappe.call('k9_security.k9_crm.api.customers.get_customers')
+2026-01-01 23:35:36,083 INFO ipython print('API result:')
+2026-01-01 23:35:36,083 INFO ipython print('Success:', result.get('success'))
+2026-01-01 23:35:36,083 INFO ipython print('Total customers:', result.get('total', 0))
+2026-01-01 23:35:36,083 INFO ipython if result.get('customers'):
+    print('Sample customer:', result['customers'][0])
+2026-01-01 23:35:36,083 INFO ipython === session end ===
+2026-01-02 00:53:03,068 INFO ipython === bench console session ===
+2026-01-02 00:53:03,068 INFO ipython print(frappe.get_all('Warehouse', fields=['name'], limit=20))
+2026-01-02 00:53:03,068 INFO ipython === session end ===
+2026-01-02 00:55:28,509 INFO ipython === bench console session ===
+2026-01-02 00:55:28,509 INFO ipython # Check the K9 Equipment table structure
+2026-01-02 00:55:28,509 INFO ipython result = frappe.db.sql("DESCRIBE `tabK9 Equipment`", as_dict=True)
+2026-01-02 00:55:28,509 INFO ipython === session end ===

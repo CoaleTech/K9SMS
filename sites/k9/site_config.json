@@ -1,0 +1,11 @@
+{
+ "allow_tests": true,
+ "db_name": "_5999b4fce829cab7",
+ "db_password": "AoPq1gDPOXqCsTPB",
+ "db_type": "mariadb",
+ "developer_mode": false,
+ "encryption_key": "T_s1O7wy1NWV040M_RbFOrsjNhWoL2AXK5wINymeKxU=",
+ "user_type_doctype_limit": {
+  "employee_self_service": 40
+ }
+}

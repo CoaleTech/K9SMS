@@ -1,0 +1,20 @@
+{
+ "background_workers": 1,
+ "default_site": "k9",
+ "developer_mode": false,
+ "file_watcher_port": 6814,
+ "frappe_user": "mac",
+ "gunicorn_workers": 33,
+ "live_reload": true,
+ "rebase_on_pull": false,
+ "redis_cache": "redis://127.0.0.1:13027",
+ "redis_queue": "redis://127.0.0.1:11027",
+ "redis_socketio": "redis://127.0.0.1:13027",
+ "restart_supervisor_on_update": false,
+ "restart_systemd_on_update": false,
+ "serve_default_site": true,
+ "shallow_clone": true,
+ "socketio_port": 9025,
+ "use_redis_auth": false,
+ "webserver_port": 8027
+}

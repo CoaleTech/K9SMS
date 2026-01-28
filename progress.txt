@@ -33,7 +33,7 @@
 ### Phase 4: Child Tables (Priority 3)
 - [x] US011: Create K9 Medication Item child doctype
 - [x] US012: Create K9 Medical Cost Item child doctype
-- [ ] US013: Create K9 Diet Supplement Item child doctype
+- [x] US013: Create K9 Diet Supplement Item child doctype
 
 ### Phase 5: Training Module (Priority 4)
 - [ ] US014: Create K9 Training Log doctype
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 12 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012)
+- Completed: 13 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013)
 - In Progress: 0
-- Remaining: 49
-- Progress: 20%
+- Remaining: 48
+- Progress: 21%
 
 ---
 
@@ -369,5 +369,24 @@
 - The frappe.ui.form.on() pattern is used for client-side field change handlers
 - For child tables, the parent doctype needs to be created before the child table can be used
 - The amount field is read_only: 1 since it's calculated, not user-entered
+
+---
+
+### 2026-01-28 - US013
+- K9 Diet Supplement Item child doctype created (k9_logistics/doctype/k9_diet_supplement_item/)
+- All fields: supplement_item (Link to Item, Required), daily_amount, frequency, notes
+- Frequency options: Daily, Twice Daily, Weekly, As Needed
+- Module: K9 Logistics
+- istable: 1
+- Used in K9 Diet Plan's supplements child table (to be implemented in US030)
+- Files: k9_logistics/doctype/k9_diet_supplement_item/
+
+**Learnings for future iterations:**
+- The k9_logistics module directory was created at the same level as k9_health, k9_management, etc. (k9sms/k9_logistics/)
+- Link to "Item" doctype connects to ERPNext's Item master for inventory integration
+- Frequency fieldtype with Select options is used for recurring supplement schedules
+- This is the first doctype created in the K9 Logistics module
+- Child tables for diet supplements link to ERPNext Item doctype for inventory tracking
+- Module directory naming: k9_logistics (not k9sms/k9sms/k9_logistics) for new doctypes
 
 ---

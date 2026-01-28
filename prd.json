@@ -90,7 +90,7 @@
         "Permissions configured",
         "Test by creating a vaccine type record"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US006",

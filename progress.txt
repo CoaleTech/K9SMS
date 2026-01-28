@@ -21,7 +21,7 @@
 - [x] US002: Create K9 Specialization doctype
 - [x] US003: Create K9 Kennel Facility doctype
 - [x] US004: Create Veterinary Provider doctype
-- [ ] US005: Create K9 Vaccine Type doctype
+- [x] US005: Create K9 Vaccine Type doctype
 - [ ] US006: Create K9 Specialization Item child doctype
 - [x] US007: Create K9 Training Aid Item child doctype
 
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 5 (US001, US002, US003, US004, US007)
+- Completed: 6 (US001, US002, US003, US004, US005, US007)
 - In Progress: 0
-- Remaining: 56
-- Progress: 8%
+- Remaining: 55
+- Progress: 10%
 
 ---
 
@@ -224,5 +224,29 @@
 - Check fields can have default values using `default: 1` for checked
 - Small Text fieldtype is used for multi-line text input (not full text editor)
 - Text Editor fieldtype is for rich text content
+
+---
+
+### 2026-01-28 - US005
+- K9 Vaccine Type doctype created (k9sms/k9_health/doctype/k9_vaccine_type/)
+- All fields: vaccine_name, vaccine_code, category, validity_months, reminder_days_before, description
+- Category options: Core, Non-Core, Required by Law
+- validity_months default: 12 (Int fieldtype)
+- reminder_days_before default: 30 (Int fieldtype)
+- vaccine_name is unique and required
+- vaccine_code is required
+- category required, appears in list view and standard filter
+- Permissions for K9 System Manager (full), K9 Veterinarian (read/write/create), K9 Handler (read only)
+- Track changes enabled for master data
+- Quick entry enabled
+- Files: k9sms/k9_health/doctype/k9_vaccine_type/
+
+**Learnings for future iterations:**
+- Int fieldtype is used for whole number values like months and days
+- Default values for Int fields are set as strings (e.g., "12", "30")
+- in_standard_filter: 1 makes the field appear in the filter sidebar
+- in_list_view: 1 shows the field in the list view
+- Quick entry can be enabled with quick_entry: 1
+- Vaccine types are master data used in other doctypes (e.g., Medical Records)
 
 ---

@@ -1,0 +1,120 @@
+{
+  "actions": [],
+  "allow_copy": 0,
+  "autoname": "field:vaccine_name",
+  "creation": "2026-01-28 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "vaccine_name",
+    "vaccine_code",
+    "category",
+    "column_break_1",
+    "validity_months",
+    "reminder_days_before",
+    "description"
+  ],
+  "fields": [
+    {
+      "fieldname": "vaccine_name",
+      "fieldtype": "Data",
+      "label": "Vaccine Name",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "vaccine_code",
+      "fieldtype": "Data",
+      "label": "Code",
+      "reqd": 1
+    },
+    {
+      "fieldname": "category",
+      "fieldtype": "Select",
+      "label": "Category",
+      "options": "Core\nNon-Core\nRequired by Law",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "default": "12",
+      "fieldname": "validity_months",
+      "fieldtype": "Int",
+      "label": "Validity (Months)",
+      "reqd": 1
+    },
+    {
+      "default": "30",
+      "fieldname": "reminder_days_before",
+      "fieldtype": "Int",
+      "label": "Reminder Days Before"
+    },
+    {
+      "fieldname": "description",
+      "fieldtype": "Text Editor",
+      "label": "Description"
+    }
+  ],
+  "hide_toolbar": 0,
+  "idx": 0,
+  "image_field": "",
+  "in_create": 0,
+  "in_dialog": 0,
+  "is_submittable": 0,
+  "links": [],
+  "modified": "2026-01-28 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Health",
+  "name": "K9 Vaccine Type",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Veterinarian",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Handler",
+      "share": 1
+    }
+  ],
+  "quick_entry": 1,
+  "read_only": 0,
+  "read_only_onload": 0,
+  "show_name_in_global_search": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

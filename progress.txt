@@ -31,7 +31,7 @@
 - [x] US010: Create K9 Handler Assignment doctype
 
 ### Phase 4: Child Tables (Priority 3)
-- [ ] US011: Create K9 Medication Item child doctype
+- [x] US011: Create K9 Medication Item child doctype
 - [ ] US012: Create K9 Medical Cost Item child doctype
 - [ ] US013: Create K9 Diet Supplement Item child doctype
 
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 10 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010)
+- Completed: 11 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011)
 - In Progress: 0
-- Remaining: 51
-- Progress: 16%
+- Remaining: 50
+- Progress: 18%
 
 ---
 
@@ -331,5 +331,24 @@
 - The "User" doctype is for Frappe system users (used in approved_by field)
 - Assignment tracking doctypes typically link K9 Profile to Employee (handler)
 - Module directory is k9_management (not k9_management_system)
+
+---
+
+### 2026-01-28 - US011
+- K9 Medication Item child doctype created (k9sms/k9_health/doctype/k9_medication_item/)
+- All fields: medication_name (Data, Required), dosage, frequency, duration_days (Int), instructions (Small Text)
+- Module: K9 Health
+- istable: 1
+- Used in K9 Medical Record's medications child table
+- Files: k9sms/k9_health/doctype/k9_medication_item/
+
+**Learnings for future iterations:**
+- Child tables for medical records follow same pattern as other child tables
+- medication_name is the title field for this child table (helps with identification)
+- duration_days uses Int fieldtype for whole number values
+- Small Text fieldtype is used for multi-line text input in child tables
+- in_list_view: 1 makes the field visible in the child table grid
+- k9_health module directory exists from initial setup
+- Redis services need to be running for bench doctor to work fully, but JSON/Python syntax validation can be done without them
 
 ---

@@ -72,7 +72,7 @@
         "Permissions configured",
         "Test by creating a provider record"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US005",

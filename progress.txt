@@ -20,7 +20,7 @@
 - [x] US001: Create K9 Breed doctype
 - [x] US002: Create K9 Specialization doctype
 - [x] US003: Create K9 Kennel Facility doctype
-- [ ] US004: Create Veterinary Provider doctype
+- [x] US004: Create Veterinary Provider doctype
 - [ ] US005: Create K9 Vaccine Type doctype
 - [ ] US006: Create K9 Specialization Item child doctype
 - [x] US007: Create K9 Training Aid Item child doctype
@@ -199,7 +199,30 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 4 (US001, US002, US003, US007)
+- Completed: 5 (US001, US002, US003, US004, US007)
 - In Progress: 0
-- Remaining: 57
-- Progress: 7%
+- Remaining: 56
+- Progress: 8%
+
+---
+
+### 2026-01-28 - US004
+- Veterinary Provider doctype created (k9sms/k9_health/doctype/veterinary_provider/)
+- All fields: provider_name, provider_type, license_number, is_approved, is_emergency, contact information, services
+- Provider type options: Veterinary Clinic, Animal Hospital, Emergency Vet, Mobile Vet, Specialist
+- Phone and Email validation on respective fields
+- Geolocation field for GPS coordinates
+- Specialties and notes fields (collapsible services section)
+- Permissions for K9 System Manager, K9 Unit Commander, K9 Veterinarian, K9 Handler
+- Files: k9sms/k9_health/doctype/veterinary_provider/
+
+**Learnings for future iterations:**
+- Module folder `k9_health` exists and was created during initial setup
+- Phone validation is set via `options: "Phone"` on Data fieldtype
+- Email validation is set via `options: "Email"` on Data fieldtype
+- Section breaks with `collapsible: 1` create collapsible sections in the form
+- Check fields can have default values using `default: 1` for checked
+- Small Text fieldtype is used for multi-line text input (not full text editor)
+- Text Editor fieldtype is for rich text content
+
+---

@@ -313,7 +313,7 @@
         "Calculated fields: weight_change_kg, weight_change_percent",
         "Permissions configured"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US020",

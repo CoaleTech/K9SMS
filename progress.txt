@@ -144,13 +144,42 @@
 
 ## Progress Log
 
-*(This section will be updated by Ralph as stories are completed)*
+### 2026-01-28 - US001
+- K9 Breed doctype created with all 13 fields
+- breed_name, breed_group, physical characteristics, health/working traits
+- Suitable specializations child table (K9 Specialization Item)
+- Files: k9sms/k9_management_system/doctype/k9_breed/
+
+**Learnings for future iterations:**
+- Doctype JSON structure: field_order array defines layout order
+- Child tables use `options: "ChildTableName"` in fieldtype: "Table"
+- Section breaks with `collapsible: 1` create collapsible sections
+- Track changes enabled for master data doctypes
+- Python .py files include type hints in auto-generated types block
+- __init__.py is empty for doctypes
+
+---
+
+### 2026-01-28 - US002 & US007
+- K9 Specialization doctype created (k9sms/k9_training/doctype/k9_specialization/)
+- K9 Training Aid Item child table created as dependency
+- All fields: specialization_name, code, category, certifying_body, validity, training requirements
+- Training aids child table linked
+- Category options: Detection, Patrol, Tracking, Search & Rescue, Protection, Other
+- Permissions for K9 System Manager, Unit Commander, Training Supervisor, Handler
+- Aid type options: Narcotic, Explosive, Currency, Scent Article, Decoy, Other
+
+**Learnings for future iterations:**
+- Child table doctypes must be created before parent doctypes that reference them
+- Module structure matters: k9_training for training-related doctypes
+- Percent fieldtype for percentage values (default can be set as e.g., "80")
+- Field options with \n separate multiple Select choices
 
 ---
 
 ## Statistics
 - Total Stories: 61
-- Completed: 0
+- Completed: 3 (US001, US002, US007)
 - In Progress: 0
-- Remaining: 61
-- Progress: 0%
+- Remaining: 58
+- Progress: 5%

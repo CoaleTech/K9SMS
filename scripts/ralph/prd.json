@@ -1,0 +1,350 @@
+{
+  "project": "K9SMS - K9 Management System",
+  "branchName": "feature/k9sms-full-implementation",
+  "userStories": [
+    {
+      "id": "US001",
+      "title": "Create K9 Breed doctype",
+      "description": "Create the K9 Breed doctype with all fields including breed_name, breed_group, physical characteristics (weight/height for male/female), health considerations, and working characteristics.",
+      "priority": 1,
+      "passes": true,
+      "notes": "Already completed - K9 Breed doctype with 17 fields created"
+    },
+    {
+      "id": "US002",
+      "title": "Create K9 Specialization doctype",
+      "description": "Create the K9 Specialization doctype for tracking K9 working specializations (e.g., Narcotics, Explosives, Search & Rescue, Patrol, Accelerant Detection).",
+      "priority": 1,
+      "passes": true,
+      "module": "K9 Training"
+    },
+    {
+      "id": "US003",
+      "title": "Create K9 Kennel Facility doctype",
+      "description": "Create the K9 Kennel Facility doctype for managing K9 housing facilities with capacity, amenities, and staff assignments.",
+      "priority": 1,
+      "passes": false,
+      "module": "K9 Management"
+    },
+    {
+      "id": "US004",
+      "title": "Create K9 Vaccine Type doctype",
+      "description": "Create the K9 Vaccine Type doctype for managing vaccination types and schedules.",
+      "priority": 1,
+      "passes": false,
+      "module": "K9 Health"
+    },
+    {
+      "id": "US005",
+      "title": "Create K9 Profile doctype",
+      "description": "Create the main K9 Profile doctype with links to breed, specializations, kennel, status tracking, and complete K9 information.",
+      "priority": 2,
+      "passes": false,
+      "module": "K9 Management"
+    },
+    {
+      "id": "US006",
+      "title": "Create K9 Profile Specialization child table",
+      "description": "Create child table doctype for K9 Profile specializations (istable: 1).",
+      "priority": 3,
+      "passes": false,
+      "module": "K9 Management"
+    },
+    {
+      "id": "US007",
+      "title": "Create K9 Handler Assignment doctype",
+      "description": "Create the K9 Handler Assignment doctype for tracking handler-K9 pairings with dates, certification status, and assignment history.",
+      "priority": 2,
+      "passes": false,
+      "module": "K9 Management"
+    },
+    {
+      "id": "US008",
+      "title": "Create K9 Medical Record doctype",
+      "description": "Create the K9 Medical Record doctype for tracking veterinary visits, diagnoses, treatments, and medications.",
+      "priority": 3,
+      "passes": false,
+      "module": "K9 Health"
+    },
+    {
+      "id": "US009",
+      "title": "Create K9 Medication Item child table",
+      "description": "Create child table doctype for medical record medications (istable: 1).",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Health"
+    },
+    {
+      "id": "US010",
+      "title": "Create K9 Medical Cost Item child table",
+      "description": "Create child table doctype for medical record costs (istable: 1).",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Health"
+    },
+    {
+      "id": "US011",
+      "title": "Create K9 Weight Log doctype",
+      "description": "Create the K9 Weight Log doctype for tracking K9 weight over time with variance calculations.",
+      "priority": 3,
+      "passes": false,
+      "module": "K9 Health"
+    },
+    {
+      "id": "US012",
+      "title": "Create K9 Medical Leave doctype",
+      "description": "Create the K9 Medical Leave doctype for tracking K9 medical leave periods with reasons and return to service status.",
+      "priority": 3,
+      "passes": false,
+      "module": "K9 Health"
+    },
+    {
+      "id": "US013",
+      "title": "Create K9 Training Log doctype",
+      "description": "Create the K9 Training Log doctype for tracking training sessions with dates, types, objectives, and results.",
+      "priority": 3,
+      "passes": false,
+      "module": "K9 Training"
+    },
+    {
+      "id": "US014",
+      "title": "Create K9 Training Aid Log Item child table",
+      "description": "Create child table doctype for training log aids used (istable: 1).",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Training"
+    },
+    {
+      "id": "US015",
+      "title": "Create K9 Specialization Item child table",
+      "description": "Create child table doctype for training specialization items (istable: 1).",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Training"
+    },
+    {
+      "id": "US016",
+      "title": "Create K9 Training Aid Item doctype",
+      "description": "Create the K9 Training Aid Item doctype for managing training equipment and supplies.",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Logistics"
+    },
+    {
+      "id": "US017",
+      "title": "Create K9 Certification doctype",
+      "description": "Create the K9 Certification doctype for tracking K9 and handler certifications with expiration dates.",
+      "priority": 3,
+      "passes": false,
+      "module": "K9 Training"
+    },
+    {
+      "id": "US018",
+      "title": "Create K9 Deployment doctype",
+      "description": "Create the K9 Deployment doctype for tracking operational deployments with dates, locations, and outcomes.",
+      "priority": 3,
+      "passes": false,
+      "module": "K9 Operations"
+    },
+    {
+      "id": "US019",
+      "title": "Create K9 Response Time Item child table",
+      "description": "Create child table doctype for deployment response time metrics (istable: 1).",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Operations"
+    },
+    {
+      "id": "US020",
+      "title": "Create K9 Detection Item child table",
+      "description": "Create child table doctype for deployment detection records (istable: 1).",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Operations"
+    },
+    {
+      "id": "US021",
+      "title": "Create K9 Incident Report doctype",
+      "description": "Create the K9 Incident Report doctype for documenting operational incidents with details and parties involved.",
+      "priority": 3,
+      "passes": false,
+      "module": "K9 Operations"
+    },
+    {
+      "id": "US022",
+      "title": "Create K9 Incident Party child table",
+      "description": "Create child table doctype for incident parties (istable: 1).",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Operations"
+    },
+    {
+      "id": "US023",
+      "title": "Create K9 Incident Injury child table",
+      "description": "Create child table doctype for incident injuries (istable: 1).",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Operations"
+    },
+    {
+      "id": "US024",
+      "title": "Create K9 Incident Witness child table",
+      "description": "Create child table doctype for incident witnesses (istable: 1).",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Operations"
+    },
+    {
+      "id": "US025",
+      "title": "Create K9 Incident Action child table",
+      "description": "Create child table doctype for incident actions taken (istable: 1).",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Operations"
+    },
+    {
+      "id": "US026",
+      "title": "Create K9 Feeding Log doctype",
+      "description": "Create the K9 Feeding Log doctype for tracking daily K9 feeding with diet plans and amounts.",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Logistics"
+    },
+    {
+      "id": "US027",
+      "title": "Create K9 Diet Supplement Item child table",
+      "description": "Create child table doctype for diet supplements (istable: 1).",
+      "priority": 5,
+      "passes": false,
+      "module": "K9 Logistics"
+    },
+    {
+      "id": "US028",
+      "title": "Create K9 Vehicle doctype",
+      "description": "Create the K9 Vehicle doctype for managing K9 unit vehicles with equipment and maintenance tracking.",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Logistics"
+    },
+    {
+      "id": "US029",
+      "title": "Create K9 Diet Plan doctype",
+      "description": "Create the K9 Diet Plan doctype for managing K9 nutrition plans with daily calories and feeding schedules.",
+      "priority": 4,
+      "passes": false,
+      "module": "K9 Logistics"
+    },
+    {
+      "id": "US030",
+      "title": "Create server scripts for calculated fields",
+      "description": "Create server scripts for: K9 Profile age calculation, K9 Weight Log variance, K9 Training Log metrics, K9 Deployment duration, K9 Certification status update, K9 Feeding Log prefill, K9 Medical Record cost calculation.",
+      "priority": 5,
+      "passes": false,
+      "module": "Server Scripts"
+    },
+    {
+      "id": "US031",
+      "title": "Create K9 Incident Report Workflow",
+      "description": "Create workflow for incident report approval process with states: Draft, Pending Review, Approved, Rejected.",
+      "priority": 5,
+      "passes": false,
+      "module": "K9 Operations"
+    },
+    {
+      "id": "US032",
+      "title": "Create K9 Medical Leave Workflow",
+      "description": "Create workflow for medical leave approval with states: Draft, Pending Approval, Approved, Active, Closed.",
+      "priority": 5,
+      "passes": false,
+      "module": "K9 Health"
+    },
+    {
+      "id": "US033",
+      "title": "Create K9 Training Compliance Report",
+      "description": "Create query report for training compliance tracking showing K9s with expiring certifications.",
+      "priority": 5,
+      "passes": false,
+      "module": "K9 Training"
+    },
+    {
+      "id": "US034",
+      "title": "Create K9 Deployment Statistics Report",
+      "description": "Create query report for deployment statistics with metrics by K9, handler, and time period.",
+      "priority": 5,
+      "passes": false,
+      "module": "K9 Operations"
+    },
+    {
+      "id": "US035",
+      "title": "Create K9 Health Summary Report",
+      "description": "Create query report for K9 health summary including medical records, vaccinations, and weight trends.",
+      "priority": 5,
+      "passes": false,
+      "module": "K9 Health"
+    },
+    {
+      "id": "US036",
+      "title": "Create K9 Unit Readiness Report",
+      "description": "Create query report for overall K9 unit readiness status.",
+      "priority": 5,
+      "passes": false,
+      "module": "K9 Management"
+    },
+    {
+      "id": "US037",
+      "title": "Create K9 Service Statistics Report",
+      "description": "Create query report for K9 service statistics and deployments.",
+      "priority": 5,
+      "passes": false,
+      "module": "K9 Operations"
+    },
+    {
+      "id": "US038",
+      "title": "Create K9 pages - Emergency Medical Card",
+      "description": "Create K9 Emergency Medical Card page for quick access to critical K9 health information.",
+      "priority": 6,
+      "passes": false,
+      "module": "Pages"
+    },
+    {
+      "id": "US039",
+      "title": "Create K9 pages - Training Certificate",
+      "description": "Create K9 Training Certificate page for generating training completion certificates.",
+      "priority": 6,
+      "passes": false,
+      "module": "Pages"
+    },
+    {
+      "id": "US040",
+      "title": "Create K9 Court Pack Generator",
+      "description": "Create K9 Court Pack generator page for compiling legal documentation for court cases.",
+      "priority": 6,
+      "passes": false,
+      "module": "Pages"
+    },
+    {
+      "id": "US041",
+      "title": "Create K9 notifications",
+      "description": "Create notifications for: Certification Expiring, Vaccination Due, Incident Report Submitted, Weight Alert, Court Case Date.",
+      "priority": 6,
+      "passes": false,
+      "module": "Notifications"
+    },
+    {
+      "id": "US042",
+      "title": "Create K9 workspaces",
+      "description": "Create all 6 workspaces: K9 Management, K9 Health, K9 Training, K9 Operations, K9 Logistics, K9 Handler App.",
+      "priority": 7,
+      "passes": false,
+      "module": "Workspaces"
+    },
+    {
+      "id": "US043",
+      "title": "Create K9 roles",
+      "description": "Create all 9 K9 roles: K9 System Manager, K9 Unit Commander, K9 Training Supervisor, K9 Veterinarian, K9 Quartermaster, K9 Handler, K9 Kennel Technician, K9 Legal, K9 Auditor.",
+      "priority": 7,
+      "passes": false,
+      "module": "Roles"
+    }
+  ]
+}

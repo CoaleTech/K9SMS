@@ -44,7 +44,7 @@
 ### Phase 6: Health Module (Priority 5)
 - [x] US018: Create K9 Medical Record doctype
 - [x] US019: Create K9 Weight Log doctype
-- [ ] US020: Create K9 Medical Leave doctype
+- [x] US020: Create K9 Medical Leave doctype
 
 ### Phase 7: Operations Module (Priority 6)
 - [ ] US021: Create K9 Deployment doctype
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 19 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019)
+- Completed: 20 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020)
 - In Progress: 0
-- Remaining: 42
-- Progress: 31%
+- Remaining: 41
+- Progress: 33%
 
 ---
 
@@ -522,4 +522,31 @@
 - For k9sms health module, the directory path is k9sms/k9sms/k9_health/ (double k9sms folder)
 - When referencing previous records in calculate_variance(), exclude the current record being saved using name comparison
 - The docstatus check (docstatus != 2) excludes cancelled records from calculations
+---
+
+### 2026-01-28 - US020
+- K9 Medical Leave doctype created (k9sms/k9_health/doctype/k9_medical_leave/)
+- All required fields: k9_profile (Link to K9 Profile), from_date (Date), reason (Text)
+- Optional fields: to_date, veterinary_provider (Link), diagnosis, return_condition, notes
+- Return condition options: Full Duty, Light Duty, Retired, Further Evaluation
+- Workflow state field enabled for workflow integration (to be configured in US046)
+- Naming series: MLV-.YYYY.-.#####
+- is_submittable: Yes for workflow support
+- Python controller includes validate() (checks to_date after from_date), on_submit() (updates K9 Profile to Medical Leave), on_cancel() (reverts K9 Profile to Active)
+- JavaScript client script calculates duration and shows color-coded indicators (red > 30 days, orange > 14 days, green <= 14 days)
+- Permissions for K9 System Manager (full), K9 Unit Commander (no delete), K9 Veterinarian (full), K9 Handler (read/write/create), K9 Kennel Technician (read/write/create)
+- Track changes enabled
+- Quick entry enabled
+- Files: k9sms/k9_health/doctype/k9_medical_leave/
+
+**Learnings for future iterations:**
+- Medical Leave doctype tracks K9s that are unable to work due to health issues
+- The on_submit() hook can update the K9 Profile status to "Medical Leave" automatically
+- The on_cancel() hook can revert the K9 Profile status when medical leave is cancelled
+- When updating K9 Profile status, also set status_reason, status_changed_on, and status_changed_by fields
+- The status_reason field has a limited length, so truncate long text with self.reason[:140]
+- Text fieldtype is used for multi-line plain text input (reason, diagnosis, notes)
+- Return condition depends_on: "eval:doc.to_date" only shows when to_date is set
+- Workflow state field is read_only and hidden, used by the workflow system
+- The directory path is k9sms/k9sms/k9_health/ (double k9sms folder structure)
 ---

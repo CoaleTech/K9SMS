@@ -330,7 +330,7 @@
         "Workflow state enabled",
         "Permissions configured"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US021",

@@ -104,7 +104,7 @@
         "Fields: specialization (Link to K9 Specialization, Required)",
         "Used in K9 Breed doctype's suitable_specializations field"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US007",

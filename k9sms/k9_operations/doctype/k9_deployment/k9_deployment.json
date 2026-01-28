@@ -1,0 +1,216 @@
+{
+  "actions": [],
+  "allow_copy": 0,
+  "creation": "2026-01-28 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Document",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "k9_profile",
+    "start_datetime",
+    "deployment_type",
+    "location",
+    "column_break_1",
+    "end_datetime",
+    "handler",
+    "duration_minutes",
+    "incident_number",
+    "section_incident_details",
+    "use_of_force",
+    "bite_incident",
+    "incident_report_required",
+    "section_outcome",
+    "outcome",
+    "positive_alerts",
+    "notes",
+    "section_detections",
+    "detections"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Naming Series",
+      "options": "DEP-.YYYY.-.#####",
+      "read_only": 1,
+      "hidden": 1
+    },
+    {
+      "fieldname": "k9_profile",
+      "fieldtype": "Link",
+      "label": "K9 Profile",
+      "options": "K9 Profile",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "start_datetime",
+      "fieldtype": "Datetime",
+      "label": "Start Date/Time",
+      "reqd": 1,
+      "in_list_view": 1,
+      "default": "now"
+    },
+    {
+      "fieldname": "deployment_type",
+      "fieldtype": "Select",
+      "label": "Deployment Type",
+      "options": "Patrol\nTraffic Stop\nBuilding Search\nArea Search\nNarcotic Detection\nExplosive Detection\nTracking\nEvidence Search\nCrowd Control\nOther",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "location",
+      "fieldtype": "Data",
+      "label": "Location",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "end_datetime",
+      "fieldtype": "Datetime",
+      "label": "End Date/Time"
+    },
+    {
+      "fieldname": "handler",
+      "fieldtype": "Link",
+      "label": "Handler",
+      "options": "Employee",
+      "reqd": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "duration_minutes",
+      "fieldtype": "Int",
+      "label": "Duration (minutes)",
+      "read_only": 1
+    },
+    {
+      "fieldname": "incident_number",
+      "fieldtype": "Data",
+      "label": "Incident Number",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "section_incident_details",
+      "fieldtype": "Section Break",
+      "label": "Incident Details"
+    },
+    {
+      "fieldname": "use_of_force",
+      "fieldtype": "Check",
+      "label": "Use of Force",
+      "default": 0
+    },
+    {
+      "fieldname": "bite_incident",
+      "fieldtype": "Check",
+      "label": "Bite Incident",
+      "default": 0
+    },
+    {
+      "fieldname": "incident_report_required",
+      "fieldtype": "Check",
+      "label": "Incident Report Required",
+      "read_only": 1,
+      "default": 0
+    },
+    {
+      "fieldname": "section_outcome",
+      "fieldtype": "Section Break",
+      "label": "Outcome"
+    },
+    {
+      "fieldname": "outcome",
+      "fieldtype": "Select",
+      "label": "Outcome",
+      "options": "Successful Detection\nNo Detection\nApprehension\nEvidence Found\nCanceled\nOther",
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "positive_alerts",
+      "fieldtype": "Int",
+      "label": "Positive Alerts",
+      "default": 0
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Text Editor",
+      "label": "Notes"
+    },
+    {
+      "fieldname": "section_detections",
+      "fieldtype": "Section Break",
+      "label": "Detections / Evidence"
+    },
+    {
+      "fieldname": "detections",
+      "fieldtype": "Table",
+      "label": "Detections",
+      "options": "K9 Detection Item"
+    }
+  ],
+  "hide_toolbar": 0,
+  "idx": 0,
+  "image_field": "",
+  "in_create": 0,
+  "in_dialog": 0,
+  "is_submittable": 1,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-01-28 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Operations",
+  "name": "K9 Deployment",
+  "naming_rule": "Expression",
+  "autoname": "naming_series:",
+  "naming_series": "DEP-.YYYY.-.#####",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "K9 System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Unit Commander",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Handler",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Auditor",
+      "read": 1
+    }
+  ],
+  "quick_entry": 1,
+  "read_only": 0,
+  "read_only_onload": 0,
+  "show_name_in_global_search": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "k9_profile"
+}

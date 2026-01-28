@@ -49,11 +49,11 @@
 ### Phase 7: Operations Module (Priority 6)
 - [x] US021: Create K9 Deployment doctype
 - [x] US022: Create K9 Detection Item child doctype
-- [ ] US023: Create K9 Incident Report doctype
-- [ ] US024: Create K9 Incident Party child doctype
-- [ ] US025: Create K9 Incident Injury child doctype
-- [ ] US026: Create K9 Incident Witness child doctype
-- [ ] US027: Create K9 Incident Action child doctype
+- [x] US023: Create K9 Incident Report doctype
+- [x] US024: Create K9 Incident Party child doctype
+- [x] US025: Create K9 Incident Injury child doctype
+- [x] US026: Create K9 Incident Witness child doctype
+- [x] US027: Create K9 Incident Action child doctype
 
 ### Phase 8: Logistics Module (Priority 7)
 - [ ] US028: Create K9 Vehicle doctype
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 22 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020, US021, US022)
+- Completed: 27 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020, US021, US022, US023, US024, US025, US026, US027)
 - In Progress: 0
-- Remaining: 39
-- Progress: 36%
+- Remaining: 34
+- Progress: 44%
 
 ---
 
@@ -589,4 +589,49 @@
 - The k9_operations module directory is at k9sms/k9sms/k9_operations/ (double k9sms folder)
 - When updating profile statistics, always check for existing values before incrementing/decrementing
 - For currency fields like estimated_value, use Currency fieldtype for proper formatting
+---
+
+### 2026-01-28 - US024, US025, US026, US027, US023
+- K9 Incident Party child doctype created (k9sms/k9_operations/doctype/k9_incident_party/)
+- K9 Incident Injury child doctype created (k9sms/k9_operations/doctype/k9_incident_injury/)
+- K9 Incident Witness child doctype created (k9sms/k9_operations/doctype/k9_incident_witness/)
+- K9 Incident Action child doctype created (k9sms/k9_operations/doctype/k9_incident_action/)
+- K9 Incident Report doctype created (k9sms/k9_operations/doctype/k9_incident_report/)
+- K9 Incident Report is the main doctype for documenting operational incidents
+- K9 Incident Party fields: party_type (Select), name, contact_info, description
+- K9 Incident Injury fields: injured_party (Select), injury_type, body_location, severity (Select), treatment_provided
+- K9 Incident Witness fields: witness_name (Required), contact_phone, contact_email, relationship, statement_obtained (Check)
+- K9 Incident Action fields: action_description (Required), assigned_to (Link to User), due_date, status (Select), completion_date
+- K9 Incident Report fields: k9_profile (Link, Required), incident_date (Date, Required), incident_type (Select, Required), location (Data, Required), incident_time, handler (Link to Employee), weather_conditions
+- K9 Incident Report additional fields: description (Text, Required), immediate_actions (Text), police_report_number, case_number, evidence_collected, notes (Text Editor)
+- K9 Incident Report child tables: parties (K9 Incident Party), injuries (K9 Incident Injury), witnesses (K9 Incident Witness), actions (K9 Incident Action)
+- Naming series: INC-.YYYY.-.#####
+- is_submittable: Yes for workflow support
+- workflow_state field enabled for workflow integration (to be configured in US045)
+- Incident type options: Use of Force, Bite Incident, K9 Injury, Handler Injury, Suspect Injury, Public Injury, Property Damage, Lost K9, K9 Death, Other
+- Permissions for K9 System Manager (full), K9 Unit Commander (full), K9 Handler (full), K9 Legal (full), K9 Auditor (read)
+- Track changes enabled
+- Python controller includes validate() (checks incident date not in future), on_submit() (sends notifications for critical incidents)
+- Critical incident types: Use of Force, Bite Incident, K9 Injury, K9 Death - automatically notify Unit Commander and Legal
+- Client-side features: dashboard indicators for workflow state and critical incidents, auto-fill handler from K9 Profile, copy summary button, auto-set completion_date
+- List view indicators for workflow states
+- Files: k9sms/k9_operations/doctype/k9_incident_*/
+- Combined commit for all 5 related doctypes
+
+**Learnings for future iterations:**
+- K9 Incident Report was referenced in K9SMS.md workflow section but not fully defined as a doctype - had to create based on PRD acceptance criteria and workflow definition
+- Child tables must be created before parent doctypes that reference them - this is especially important for complex doctypes with multiple child tables
+- workflow_state field is read_only and hidden, used by the workflow system - must be defined in the doctype JSON before workflows can be configured
+- For incident reporting doctypes, include both incident_date (Date) and incident_time (Time) fields for precise tracking
+- Critical incident detection in Python controller uses the incident_type field to determine if notifications should be sent
+- The frappe.share.add() method is used to share documents with specific users - useful for incident reports that need visibility to commanders and legal
+- Time fieldtype stores time only (not date) - use for incident_time to supplement incident_date
+- Text fieldtype is for multi-line plain text (description, immediate_actions)
+- Collapsible section breaks with collapsible: 1 can hide less critical information (Additional Information section)
+- Client script can add custom buttons via frm.add_custom_button() with label and callback function
+- List view indicators use get_indicator() function with [label, color, filter] format
+- For incident types that require special handling, define them as a list and check membership with includes()
+- When sending notifications for critical incidents, get all users with specific roles using frappe.get_all("Has Role", ...)
+- The dashboard.set_message() method displays yellow alert messages at the top of the form
+- Validation for dates should prevent future dates for incident_date using frappe.utils.today() comparison
 ---

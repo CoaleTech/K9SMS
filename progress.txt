@@ -39,7 +39,7 @@
 - [x] US014: Create K9 Training Log doctype
 - [x] US015: Create K9 Response Time Item child doctype
 - [x] US016: Create K9 Training Aid Log Item child doctype
-- [ ] US017: Create K9 Certification doctype
+- [x] US017: Create K9 Certification doctype
 
 ### Phase 6: Health Module (Priority 5)
 - [ ] US018: Create K9 Medical Record doctype
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 16 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016)
+- Completed: 17 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017)
 - In Progress: 0
-- Remaining: 45
-- Progress: 26%
+- Remaining: 44
+- Progress: 28%
 
 ---
 
@@ -427,4 +427,31 @@
 - title_field can reference a Link field to show the linked document's name in titles
 - When calculating metrics from child tables, use list comprehensions with conditional checks for safety
 
+---
+
+### 2026-01-28 - US017
+- K9 Certification doctype created (k9sms/k9_training/doctype/k9_certification/)
+- All required fields: k9_profile (Link to K9 Profile, Required), specialization (Link to K9 Specialization, Required), certification_date (Date, Required), expiry_date (Date, Required), certifying_body (Data, Required)
+- Certification details: certificate_number, instructor_name, training_hours_completed (Float), proficiency_score (Percent)
+- Calculated fields: days_until_expiry (Int, read-only), status (Select, read-only)
+- Status options: Valid, Expiring Soon, Expired (auto-calculated based on days until expiry)
+- Naming series: CERT-.YYYY.-.#####
+- is_submittable: Yes for workflow support
+- Python controller includes validate() (checks expiry date after certification date), update_status() (calculates days_until_expiry and status), on_submit() (updates K9 Profile)
+- update_profile_status() on submit updates K9 Profile certification_status and updates related specialization in profile's specializations table
+- Permissions for K9 System Manager (full), K9 Unit Commander (full), K9 Training Supervisor (full), K9 Handler (no cancel), K9 Auditor (read)
+- Quick entry enabled
+- Files: k9sms/k9_training/doctype/k9_certification/
+
+**Learnings for future iterations:**
+- The k9_training module directory is at k9sms/k9sms/k9_training/ (double k9sms folder structure)
+- Certification doctype links to both K9 Profile and K9 Specialization
+- Status is auto-calculated based on expiry_date: Expired (<0 days), Expiring Soon (≤30 days), Valid (>30 days)
+- The on_submit() hook can update related documents (like K9 Profile) when a certification is submitted
+- When updating a parent doctype's child table, iterate through the child table and match by a common field (specialization)
+- For Percent fields, precision: "0" displays as whole number percentage
+- For Float fields, precision: "1" displays with 1 decimal place
+- Date validation should throw frappe.throw() with a translated error message
+- The certifying_body field stores the organization that issued the certification
+- certification_date and expiry_date are separate Date fields (not Datetime)
 ---

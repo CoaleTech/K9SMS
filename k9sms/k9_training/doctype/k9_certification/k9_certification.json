@@ -1,0 +1,209 @@
+{
+  "actions": [],
+  "allow_copy": 0,
+  "creation": "2026-01-28 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Document",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "k9_profile",
+    "specialization",
+    "column_break_1",
+    "certification_date",
+    "expiry_date",
+    "certifying_body",
+    "section_details",
+    "certificate_number",
+    "instructor_name",
+    "column_break_2",
+    "training_hours_completed",
+    "proficiency_score",
+    "section_status",
+    "days_until_expiry",
+    "status",
+    "column_break_3",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Naming Series",
+      "options": "CERT-.YYYY.-.#####",
+      "read_only": 1,
+      "hidden": 1
+    },
+    {
+      "fieldname": "k9_profile",
+      "fieldtype": "Link",
+      "label": "K9 Profile",
+      "options": "K9 Profile",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "specialization",
+      "fieldtype": "Link",
+      "label": "Specialization",
+      "options": "K9 Specialization",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "certification_date",
+      "fieldtype": "Date",
+      "label": "Certification Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "default": "Today"
+    },
+    {
+      "fieldname": "expiry_date",
+      "fieldtype": "Date",
+      "label": "Expiry Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "certifying_body",
+      "fieldtype": "Data",
+      "label": "Certifying Body",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "section_details",
+      "fieldtype": "Section Break",
+      "label": "Certification Details"
+    },
+    {
+      "fieldname": "certificate_number",
+      "fieldtype": "Data",
+      "label": "Certificate Number"
+    },
+    {
+      "fieldname": "instructor_name",
+      "fieldtype": "Data",
+      "label": "Instructor/Examiner Name"
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "training_hours_completed",
+      "fieldtype": "Float",
+      "label": "Training Hours Completed",
+      "precision": "1"
+    },
+    {
+      "fieldname": "proficiency_score",
+      "fieldtype": "Percent",
+      "label": "Proficiency Score",
+      "precision": "0"
+    },
+    {
+      "fieldname": "section_status",
+      "fieldtype": "Section Break",
+      "label": "Status"
+    },
+    {
+      "fieldname": "days_until_expiry",
+      "fieldtype": "Int",
+      "label": "Days Until Expiry",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Valid\nExpiring Soon\nExpired",
+      "read_only": 1,
+      "default": "Valid",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "column_break_3",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Text Editor",
+      "label": "Notes"
+    }
+  ],
+  "hide_toolbar": 0,
+  "idx": 0,
+  "image_field": "",
+  "in_create": 0,
+  "in_dialog": 0,
+  "is_submittable": 1,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-01-28 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Training",
+  "name": "K9 Certification",
+  "naming_rule": "Expression",
+  "autoname": "naming_series:",
+  "naming_series": "CERT-.YYYY.-.#####",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "K9 System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Unit Commander",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Training Supervisor",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Handler",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1
+    },
+    {
+      "role": "K9 Auditor",
+      "read": 1
+    }
+  ],
+  "quick_entry": 1,
+  "read_only": 0,
+  "read_only_onload": 0,
+  "show_name_in_global_search": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "k9_profile"
+}

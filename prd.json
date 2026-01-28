@@ -280,7 +280,7 @@
         "Status options: Valid, Expiring Soon, Expired",
         "Permissions configured"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US018",

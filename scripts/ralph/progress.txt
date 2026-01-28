@@ -1,3 +1,33 @@
 # Ralph Progress Log
 Started: Wed Jan 28 14:16:07 EAT 2026
 ---
+
+## Codebase Patterns
+- **Module naming**: Python module directory names use `scrub()` function (lowercase with underscores) e.g., `k9_management` for "K9 Management" module
+- **Module registration**: Modules must be listed in `modules.txt` AND created as `Module Def` records in database
+- **Doctype structure**: Each doctype needs:
+  - `<doctype_name>.json` - Main configuration with fields, permissions, settings
+  - `__init__.py` - Empty init file
+  - `<doctype_name>.py` - Python controller class (can be minimal with just `pass`)
+- **Frappe v16 field types**: Use `Table` for child tables (not `Table MultiSelect` as mentioned in spec)
+- **Permission bits**: Set individual permission fields (read, write, create, delete, submit) in JSON
+- **Sort order**: Use `"sort_field": "creation", "sort_order": "DESC"` for list views
+- **Migration workflow**: After creating doctype files, run `bench migrate` to sync to database
+
+---
+
+## 2026-01-28 - US001
+- Implemented K9 Breed doctype with 17 fields including breed_name, breed_group,
+  physical characteristics (weight/height for male/female), health considerations,
+  and working characteristics
+- Files changed:
+  - `k9sms/k9_management/doctype/k9_breed/k9_breed.json` - Doctype configuration
+  - `k9sms/k9_management/doctype/k9_breed/k9_breed.py` - Python controller
+  - `k9sms/k9_management/doctype/k9_breed/__init__.py` - Module init
+  - `k9sms/modules.txt` - Added 5 K9SMS modules
+- **Key discovery**: Module directory naming uses `scrub()` - "K9 Management" → `k9_management`
+  - Had to rename `k9_management_system` to `k9_management` for proper imports
+- **Database sync**: Run `bench migrate` after creating doctypes to sync to database
+- **Module registration**: Had to manually insert module records into `tabModule Def` table
+  because only the first module from modules.txt was auto-registered
+---

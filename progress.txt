@@ -42,7 +42,7 @@
 - [x] US017: Create K9 Certification doctype
 
 ### Phase 6: Health Module (Priority 5)
-- [ ] US018: Create K9 Medical Record doctype
+- [x] US018: Create K9 Medical Record doctype
 - [ ] US019: Create K9 Weight Log doctype
 - [ ] US020: Create K9 Medical Leave doctype
 
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 17 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017)
+- Completed: 18 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018)
 - In Progress: 0
-- Remaining: 44
-- Progress: 28%
+- Remaining: 43
+- Progress: 30%
 
 ---
 
@@ -454,4 +454,39 @@
 - Date validation should throw frappe.throw() with a translated error message
 - The certifying_body field stores the organization that issued the certification
 - certification_date and expiry_date are separate Date fields (not Datetime)
+---
+
+### 2026-01-28 - US018
+- K9 Medical Record doctype created (k9sms/k9_health/doctype/k9_medical_record/)
+- All required fields: k9_profile (Link to K9 Profile, Required), visit_date (Date, Required), veterinary_provider (Link to Veterinary Provider, Required), visit_type (Select, Required)
+- Visit type options: Routine Checkup, Vaccination, Illness, Injury, Emergency, Surgery, Follow-up, Other
+- Vitals section: temperature (Float, °F), weight_kg (Float), heart_rate (Int), respiratory_rate (Int), body_condition_score (Int, 1-9 scale)
+- Medical notes section: chief_complaint (Text), diagnosis (Text Editor), treatment_notes (Text Editor), follow_up_date, attending_veterinarian
+- Child tables: medications (K9 Medication Item), cost_items (K9 Medical Cost Item)
+- Calculated field: total_cost (Currency, read-only, sum of cost_items)
+- Naming series: MED-.YYYY.-.#####
+- is_submittable: Yes for workflow support
+- Python controller includes calculate_costs() (calculates line item amounts and totals), on_submit() (updates K9 Profile health status and weight)
+- on_submit() updates K9 Profile's current_weight_kg if weight recorded, and health_status/health_alert_level based on visit type
+- JavaScript client script auto-fills reason_for_visit based on visit_type selection
+- Client script also calculates amount field in cost_items child table when quantity or rate changes
+- Permissions for K9 System Manager (full), K9 Unit Commander (full), K9 Veterinarian (full), K9 Handler (read/write/create), K9 Kennel Technician (read/write/create)
+- Track changes enabled
+- Quick entry enabled
+- Files: k9sms/k9_health/doctype/k9_medical_record/
+
+**Learnings for future iterations:**
+- Medical records link to Veterinary Provider doctype (already created)
+- The k9_health module directory is at k9sms/k9sms/k9_health/ (double k9sms folder structure)
+- Float fields with precision: "1" display with 1 decimal place (temperature)
+- Float fields with precision: "2" display with 2 decimal places (weight_kg)
+- Int fields are used for whole numbers like heart rate, respiratory rate, and body condition score
+- Body condition score uses a 1-9 scale where 1 = emaciated, 5 = ideal, 9 = obese
+- The on_submit() hook in a transaction doctype (like Medical Record) can update related profile documents
+- When updating health status based on visit_type, illness/injury/emergency visits set health_alert_level to "High"
+- Text fieldtype is for multi-line plain text (chief_complaint)
+- Text Editor fieldtype is for rich text content (diagnosis, treatment_notes)
+- For medical cost items, the amount field is calculated as quantity * rate via Python controller, not just client script
+- The client script provides immediate UI feedback while the Python controller ensures server-side calculation
+- Section breaks with collapsible: 1 can hide less critical information like cost details
 ---

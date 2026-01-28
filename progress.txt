@@ -58,7 +58,7 @@
 ### Phase 8: Logistics Module (Priority 7)
 - [x] US028: Create K9 Vehicle doctype
 - [x] US029: Create K9 Feeding Log doctype
-- [ ] US030: Create K9 Diet Plan doctype
+- [x] US030: Create K9 Diet Plan doctype
 
 ### Phase 9: Roles and Permissions (Priority 8)
 - [ ] US031: Create all 9 K9 roles
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 29 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020, US021, US022, US023, US024, US025, US026, US027, US028, US029)
+- Completed: 30 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020, US021, US022, US023, US024, US025, US026, US027, US028, US029, US030)
 - In Progress: 0
-- Remaining: 32
-- Progress: 48%
+- Remaining: 31
+- Progress: 49%
 
 ---
 
@@ -698,4 +698,42 @@
 - Variance calculation helps track feeding compliance and detect changes in appetite
 - Icon for feeding log is "fa fa-cutlery" (Font Awesome cutlery icon)
 - when querying active diet plans, check: docstatus=1 (submitted), start_date <= feeding_date, end_date is null or >= feeding_date
+---
+
+### 2026-01-28 - US030
+- K9 Diet Plan doctype created (k9sms/k9sms/k9_logistics/doctype/k9_diet_plan/)
+- All required fields: k9_profile (Link to K9 Profile), plan_name (Data), start_date (Date), meals_per_day (Int)
+- Optional fields: end_date, daily_calories, status
+- Meal configuration: food_item (Data), grams_per_meal (Int), special_instructions (Small Text)
+- Child table: supplements (K9 Diet Supplement Item)
+- Status options: Active, Inactive, Completed (auto-calculated, read-only)
+- Naming series: DIET-.YYYY.-.#####
+- is_submittable: Yes for workflow support
+- Python controller includes: validate_dates() (end_date after start_date), validate_overlapping_plans() (checks for overlapping active diet plans)
+- on_submit() calls update_status() to calculate status based on dates
+- on_cancel() sets status to "Cancelled"
+- get_active_diet_plan() helper method for querying active diet plans (used by K9 Feeding Log)
+- JavaScript client script: dashboard indicators for status (green=Active, blue=Completed, orange=Inactive), "View Feeding Logs" and "Create Feeding Log" custom buttons
+- List view indicators for docstatus (Draft=orange, Submitted with status colors, Cancelled=red)
+- Client-side status auto-update when start_date or end_date changes
+- Permissions for K9 System Manager (full), K9 Unit Commander (no delete), K9 Quartermaster (no delete), K9 Handler (full), K9 Veterinarian (no submit/cancel, can write), K9 Kennel Technician (read only), K9 Auditor (read only)
+- Track changes enabled
+- Quick entry enabled
+- Icon: "fa fa-heartbeat" (Font Awesome heartbeat icon)
+- Files: k9sms/k9sms/k9_logistics/doctype/k9_diet_plan/
+
+**Learnings for future iterations:**
+- K9 Diet Plan is a master/transaction hybrid doctype that defines nutrition plans for K9s
+- It's referenced by K9 Feeding Log to prefill meal information
+- status field is read-only and auto-calculated based on start_date and end_date
+- validate_overlapping_plans() prevents multiple active diet plans for the same K9 in overlapping periods
+- For status calculation: Active if start_date <= today and (no end_date or end_date >= today), Completed if end_date < today, Inactive if start_date > today
+- The status field should be read_only: 1 in JSON since it's calculated by server scripts
+- For date comparison in Python, use frappe.utils.today() for current date
+- When checking overlapping plans, exclude the current document being saved using `name: ["!=", self.name]`
+- Helper methods like get_active_diet_plan() can be called from other doctypes' controllers (static pattern)
+- The directory path is k9sms/k9sms/k9_logistics/ (double k9sms folder structure)
+- Custom buttons in client script: "View Feeding Logs" links to filtered list view, "Create Feeding Log" opens new doc form with pre-filled values
+- frappe.new_doc() can pre-populate fields by passing a dictionary as second argument
+- List view settings can use status from the document for colored indicators
 ---

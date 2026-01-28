@@ -488,7 +488,7 @@
         "Fields: end_date, daily_calories, special_instructions",
         "Permissions configured"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US031",

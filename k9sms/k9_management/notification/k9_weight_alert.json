@@ -1,0 +1,13 @@
+{
+  "name": "K9 Weight Alert",
+  "doctype": "Notification",
+  "subject": "K9 Weight Alert",
+  "enabled": 1,
+  "event": "New",
+  "document_type": "K9 Weight Log",
+  "for_doctype": 1,
+  "send_to_all_assignees": 1,
+  "condition": "abs(doc.weight_change_percent or 0) > 5",
+  "message": "K9 {{ doc.k9_profile }} has significant weight change: {{ doc.weight_change_percent }}% ({{ doc.previous_weight_kg }}kg → {{ doc.weight_kg }}kg).",
+  "subject_template": "Weight Alert: {{ doc.k9_name }} - {{ doc.weight_change_percent }}%"
+}

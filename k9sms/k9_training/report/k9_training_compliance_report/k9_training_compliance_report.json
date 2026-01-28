@@ -1,0 +1,30 @@
+{
+  "add_total_row": 0,
+  "apply_user_permissions": 1,
+  "creation": "2026-01-29 00:00:00.000000",
+  "disable_prepared_report": 0,
+  "disabled": 0,
+  "doc_type": "K9 Training Log",
+  "docstatus": 0,
+  "doctype": "Report",
+  "filters": [],
+  "idx": 0,
+  "is_standard": "Yes",
+  "letter_head": null,
+  "modified": "2026-01-29 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Training",
+  "name": "K9 Training Compliance Report",
+  "owner": "Administrator",
+  "prepared_report": 0,
+  "query": "SELECT\n    k9.k9_name as \"K9 Name:Link/K9 Profile:200\",\n    k9.status as \"Status\",\n    cert.specialization as \"Specialization:Link/K9 Specialization:150\",\n    cert.certification_date as \"Certification Date:Date:120\",\n    cert.expiry_date as \"Expiry Date:Date:120\",\n    cert.days_until_expiry as \"Days Until Expiry:Int:100\",\n    cert.status as \"Cert Status\",\n    COALESCE(\n        (SELECT COUNT(*) FROM `tabK9 Training Log` tl\n         WHERE tl.k9_profile = k9.name\n         AND tl.training_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)),\n        0\n    ) as \"Training (30d):Int:100\"\nFROM `tabK9 Profile` k9\nLEFT JOIN `tabK9 Profile Specialization` ps ON ps.parent = k9.name\nLEFT JOIN `tabK9 Certification` cert ON cert.k9_profile = k9.name\n    AND cert.specialization = ps.specialization\nWHERE k9.status NOT IN ('Deceased', 'Transferred', 'Retired')\nORDER BY cert.days_until_expiry ASC",
+  "ref_doctype": "K9 Training Log",
+  "report_name": "K9 Training Compliance Report",
+  "report_type": "Query Report",
+  "roles": [
+    "K9 System Manager",
+    "K9 Unit Commander",
+    "K9 Training Supervisor",
+    "K9 Auditor"
+  ]
+}

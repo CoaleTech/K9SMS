@@ -1,0 +1,16 @@
+{
+  "creation": "2026-01-29 00:00:00.000000",
+  "doctype": "Page",
+  "icon": "medkit",
+  "idx": 0,
+  "modified": "2026-01-29 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Management",
+  "name": "K9 Emergency Medical Card",
+  "owner": "Administrator",
+  "page_name": "k9_emergency_medical_card",
+  "roles": [],
+  "standard": "Yes",
+  "style": "card",
+  "title": "K9 Emergency Medical Card"
+}

@@ -1,0 +1,61 @@
+{
+  "actions": [],
+  "creation": "2026-01-29 00:00:00.000000",
+  "doctype": "Workflow",
+  "document_type": "K9 Medical Leave",
+  "is_active": 1,
+  "modified": "2026-01-29 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Management",
+  "name": "K9 Medical Leave Workflow",
+  "owner": "Administrator",
+  "workflow_name": "K9 Medical Leave Workflow",
+  "workflow_state_field": "workflow_state",
+  "workflow_states": [
+    {
+      "state": "Pending",
+      "doc_status": "0",
+      "allow_edit": "K9 Handler,K9 Veterinarian"
+    },
+    {
+      "state": "Approved",
+      "doc_status": "1",
+      "allow_edit": ""
+    },
+    {
+      "state": "Active",
+      "doc_status": "1",
+      "allow_edit": "K9 Veterinarian"
+    },
+    {
+      "state": "Completed",
+      "doc_status": "1",
+      "allow_edit": ""
+    },
+    {
+      "state": "Cancelled",
+      "doc_status": "2",
+      "allow_edit": ""
+    }
+  ],
+  "transitions": [
+    {
+      "state": "Pending",
+      "action": "Approve",
+      "next_state": "Approved",
+      "allowed": "K9 Veterinarian,K9 Unit Commander"
+    },
+    {
+      "state": "Pending",
+      "action": "Cancel",
+      "next_state": "Cancelled",
+      "allowed": "K9 Veterinarian,K9 Unit Commander"
+    },
+    {
+      "state": "Active",
+      "action": "Complete",
+      "next_state": "Completed",
+      "allowed": "K9 Veterinarian"
+    }
+  ]
+}

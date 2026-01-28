@@ -1,0 +1,138 @@
+{
+  "app": "k9sms",
+  "charts": [],
+  "content": "[]",
+  "creation": "2026-01-29 00:00:00.000000",
+  "custom_blocks": [],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "heart",
+  "idx": 0,
+  "indicator_color": "#2E7D32",
+  "is_hidden": 0,
+  "label": "K9 Health",
+  "links": [
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Medical Management",
+      "link_count": 0,
+      "type": "Card Break"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Medical Record",
+      "link_count": 0,
+      "link_to": "K9 Medical Record",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Weight Log",
+      "link_count": 0,
+      "link_to": "K9 Weight Log",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Medical Leave",
+      "link_count": 0,
+      "link_to": "K9 Medical Leave",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Veterinary Provider",
+      "link_count": 0,
+      "link_to": "Veterinary Provider",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Reports & Analytics",
+      "link_count": 0,
+      "type": "Card Break"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 1,
+      "label": "K9 Health Summary",
+      "link_count": 0,
+      "link_to": "K9 Health Summary",
+      "link_type": "Report",
+      "onboard": 0,
+      "type": "Link"
+    }
+  ],
+  "module": "K9 Health",
+  "modified": "2026-01-29 00:00:00.000000",
+  "modified_by": "Administrator",
+  "name": "K9 Health",
+  "owner": "Administrator",
+  "parent": null,
+  "parent_field": null,
+  "parent_type": null,
+  "restrict_to_domain": null,
+  "shortcuts": [
+    {
+      "color": "Green",
+      "doc_view": "List",
+      "format": "{} Active",
+      "is_query_report": 0,
+      "label": "Medical Records",
+      "link_count": 0,
+      "link_to": "K9 Medical Record",
+      "link_type": "DocType",
+      "onboard": 0,
+      "stats_filter": "{\"status\": \"Active\"}",
+      "type": "DocType",
+      "type_restrictions": ""
+    },
+    {
+      "color": "Blue",
+      "doc_view": "List",
+      "format": "{} Active",
+      "is_query_report": 0,
+      "label": "Weight Logs",
+      "link_count": 0,
+      "link_to": "K9 Weight Log",
+      "link_type": "DocType",
+      "onboard": 0,
+      "stats_filter": "{\"status\": \"Active\"}",
+      "type": "DocType",
+      "type_restrictions": ""
+    },
+    {
+      "color": "Orange",
+      "doc_view": "List",
+      "is_query_report": 1,
+      "label": "Health Summary",
+      "link_count": 0,
+      "link_to": "K9 Health Summary",
+      "link_type": "Report",
+      "onboard": 0,
+      "type": "Report",
+      "type_restrictions": ""
+    }
+  ]
+}

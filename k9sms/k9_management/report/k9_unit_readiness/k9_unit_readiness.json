@@ -1,0 +1,30 @@
+{
+  "add_total_row": 0,
+  "apply_user_permissions": 1,
+  "creation": "2026-01-29 00:00:00.000000",
+  "disable_prepared_report": 0,
+  "disabled": 0,
+  "doc_type": "K9 Profile",
+  "docstatus": 0,
+  "doctype": "Report",
+  "filters": [],
+  "idx": 0,
+  "is_standard": "Yes",
+  "letter_head": null,
+  "modified": "2026-01-29 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Management",
+  "name": "K9 Unit Readiness",
+  "owner": "Administrator",
+  "prepared_report": 0,
+  "query": "SELECT\n    k9.k9_name as \"K9:Link/K9 Profile:150\",\n    k9.status as \"Status\",\n    ha.handler_name as \"Current Handler\",\n    COALESCE((SELECT COUNT(*) FROM `tabK9 Certification` cert\n              WHERE cert.k9_profile = k9.name\n              AND cert.status = 'Valid'), 0) as \"Valid Certs:Int:80\",\n    COALESCE((SELECT COUNT(*) FROM `tabK9 Certification` cert\n              WHERE cert.k9_profile = k9.name\n              AND cert.status = 'Expiring Soon'), 0) as \"Expiring:Int:80\",\n    COALESCE((SELECT COUNT(*) FROM `tabK9 Training Log` tl\n              WHERE tl.k9_profile = k9.name\n              AND tl.training_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)), 0) as \"Training (30d):Int:80\",\n    COALESCE((SELECT COUNT(*) FROM `tabK9 Deployment` d\n              WHERE d.k9_profile = k9.name\n              AND d.docstatus = 1\n              AND d.deployment_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)), 0) as \"Deployments (30d):Int:80\",\n    k9.health_status as \"Health Status\"\nFROM `tabK9 Profile` k9\nLEFT JOIN `tabK9 Handler Assignment` ha ON ha.k9_profile = k9.name\n    AND ha.status = 'Active'\n    AND ha.docstatus = 1\nWHERE k9.status NOT IN ('Deceased', 'Transferred')\nORDER BY k9.status, k9.k9_name",
+  "ref_doctype": "K9 Profile",
+  "report_name": "K9 Unit Readiness",
+  "report_type": "Query Report",
+  "roles": [
+    "K9 System Manager",
+    "K9 Unit Commander",
+    "K9 Training Supervisor",
+    "K9 Auditor"
+  ]
+}

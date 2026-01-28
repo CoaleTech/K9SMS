@@ -1,0 +1,13 @@
+{
+  "name": "K9 Vaccination Due",
+  "doctype": "Notification",
+  "subject": "K9 Vaccination Due",
+  "enabled": 1,
+  "event": "Days Before",
+  "days_in_advance": 7,
+  "document_type": "K9 Profile",
+  "for_doctype": 1,
+  "send_to_all_assignees": 0,
+  "message": "K9 {{ doc.k9_name }} is due for vaccination on {{ doc.next_vaccination_due }}.",
+  "subject_template": "Vaccination Due: {{ doc.k9_name }}"
+}

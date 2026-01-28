@@ -1,0 +1,96 @@
+{
+  "app": "k9sms",
+  "charts": [],
+  "content": "[]",
+  "creation": "2026-01-29 00:00:00.000000",
+  "custom_blocks": [],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "map-pin",
+  "idx": 0,
+  "indicator_color": "#C62828",
+  "is_hidden": 0,
+  "label": "K9 Operations",
+  "links": [
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Operations",
+      "link_count": 0,
+      "type": "Card Break"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Deployment",
+      "link_count": 0,
+      "link_to": "K9 Deployment",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Incident Report",
+      "link_count": 0,
+      "link_to": "K9 Incident Report",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    }
+  ],
+  "module": "K9 Operations",
+  "modified": "2026-01-29 00:00:00.000000",
+  "modified_by": "Administrator",
+  "name": "K9 Operations",
+  "owner": "Administrator",
+  "parent": null,
+  "parent_field": null,
+  "parent_type": null,
+  "restrict_to_domain": null,
+  "shortcuts": [
+    {
+      "color": "Red",
+      "doc_view": "List",
+      "format": "{}",
+      "is_query_report": 0,
+      "label": "Deployments",
+      "link_count": 0,
+      "link_to": "K9 Deployment",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "DocType",
+      "type_restrictions": ""
+    },
+    {
+      "color": "Purple",
+      "doc_view": "List",
+      "format": "{}",
+      "is_query_report": 0,
+      "label": "Incidents",
+      "link_count": 0,
+      "link_to": "K9 Incident Report",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "DocType",
+      "type_restrictions": ""
+    },
+    {
+      "color": "Blue",
+      "doc_view": "List",
+      "is_query_report": 1,
+      "label": "Statistics",
+      "link_count": 0,
+      "link_to": "K9 Deployment Statistics",
+      "link_type": "Report",
+      "onboard": 0,
+      "type": "Report",
+      "type_restrictions": ""
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "app": "k9sms",
+  "charts": [],
+  "content": "[]",
+  "creation": "2026-01-29 00:00:00.000000",
+  "custom_blocks": [],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "graduation-cap",
+  "idx": 0,
+  "indicator_color": "#F57C00",
+  "is_hidden": 0,
+  "label": "K9 Training",
+  "links": [
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Training Records",
+      "link_count": 0,
+      "type": "Card Break"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Training Log",
+      "link_count": 0,
+      "link_to": "K9 Training Log",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Certification",
+      "link_count": 0,
+      "link_to": "K9 Certification",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Configuration",
+      "link_count": 0,
+      "type": "Card Break"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Specialization",
+      "link_count": 0,
+      "link_to": "K9 Specialization",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    }
+  ],
+  "module": "K9 Training",
+  "modified": "2026-01-29 00:00:00.000000",
+  "modified_by": "Administrator",
+  "name": "K9 Training",
+  "owner": "Administrator",
+  "parent": null,
+  "parent_field": null,
+  "parent_type": null,
+  "restrict_to_domain": null,
+  "shortcuts": [
+    {
+      "color": "Orange",
+      "doc_view": "List",
+      "format": "{}",
+      "is_query_report": 0,
+      "label": "Training Logs",
+      "link_count": 0,
+      "link_to": "K9 Training Log",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "DocType",
+      "type_restrictions": ""
+    },
+    {
+      "color": "Green",
+      "doc_view": "List",
+      "format": "{}",
+      "is_query_report": 0,
+      "label": "Certifications",
+      "link_count": 0,
+      "link_to": "K9 Certification",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "DocType",
+      "type_restrictions": ""
+    },
+    {
+      "color": "Blue",
+      "doc_view": "List",
+      "is_query_report": 1,
+      "label": "Compliance Report",
+      "link_count": 0,
+      "link_to": "K9 Training Compliance Report",
+      "link_type": "Report",
+      "onboard": 0,
+      "type": "Report",
+      "type_restrictions": ""
+    }
+  ]
+}

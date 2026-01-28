@@ -1,0 +1,108 @@
+{
+  "app": "k9sms",
+  "charts": [],
+  "content": "[]",
+  "creation": "2026-01-29 00:00:00.000000",
+  "custom_blocks": [],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "package",
+  "idx": 0,
+  "indicator_color": "#6A1B9A",
+  "is_hidden": 0,
+  "label": "K9 Logistics",
+  "links": [
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Logistics",
+      "link_count": 0,
+      "type": "Card Break"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Feeding Log",
+      "link_count": 0,
+      "link_to": "K9 Feeding Log",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Diet Plan",
+      "link_count": 0,
+      "link_to": "K9 Diet Plan",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Vehicle",
+      "link_count": 0,
+      "link_to": "K9 Vehicle",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
+    }
+  ],
+  "module": "K9 Logistics",
+  "modified": "2026-01-29 00:00:00.000000",
+  "modified_by": "Administrator",
+  "name": "K9 Logistics",
+  "owner": "Administrator",
+  "parent": null,
+  "parent_field": null,
+  "parent_type": null,
+  "restrict_to_domain": null,
+  "shortcuts": [
+    {
+      "color": "Purple",
+      "doc_view": "List",
+      "format": "{}",
+      "is_query_report": 0,
+      "label": "Feeding Logs",
+      "link_count": 0,
+      "link_to": "K9 Feeding Log",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "DocType",
+      "type_restrictions": ""
+    },
+    {
+      "color": "Green",
+      "doc_view": "List",
+      "format": "{}",
+      "is_query_report": 0,
+      "label": "Diet Plans",
+      "link_count": 0,
+      "link_to": "K9 Diet Plan",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "DocType",
+      "type_restrictions": ""
+    },
+    {
+      "color": "Blue",
+      "doc_view": "List",
+      "format": "{}",
+      "is_query_report": 0,
+      "label": "Vehicles",
+      "link_count": 0,
+      "link_to": "K9 Vehicle",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "DocType",
+      "type_restrictions": ""
+    }
+  ]
+}

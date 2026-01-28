@@ -1,0 +1,30 @@
+{
+  "add_total_row": 1,
+  "apply_user_permissions": 1,
+  "creation": "2026-01-29 00:00:00.000000",
+  "disable_prepared_report": 0,
+  "disabled": 0,
+  "doc_type": "K9 Deployment",
+  "docstatus": 0,
+  "doctype": "Report",
+  "filters": [],
+  "idx": 0,
+  "is_standard": "Yes",
+  "letter_head": null,
+  "modified": "2026-01-29 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Operations",
+  "name": "K9 Service Statistics",
+  "owner": "Administrator",
+  "prepared_report": 0,
+  "query": "SELECT\n    k9.k9_name as \"K9:Link/K9 Profile:150\",\n    k9.breed as \"Breed:Link/K9 Breed:120\",\n    COUNT(d.name) as \"Total Deployments:Int:80\",\n    SUM(d.positive_alerts) as \"Positive Alerts:Int:80\",\n    SUM(CASE WHEN d.deployment_type = 'Patrol' THEN 1 ELSE 0 END) as \"Patrol:Int:80\",\n    SUM(CASE WHEN d.deployment_type = 'Narcotics' THEN 1 ELSE 0 END) as \"Narcotics:Int:80\",\n    SUM(CASE WHEN d.deployment_type = 'Explosives' THEN 1 ELSE 0 END) as \"Explosives:Int:80\",\n    SUM(CASE WHEN d.deployment_type = 'Search & Rescue' THEN 1 ELSE 0 END) as \"SAR:Int:80\",\n    SUM(CASE WHEN d.use_of_force = 1 THEN 1 ELSE 0 END) as \"Use of Force:Int:80\",\n    SUM(CASE WHEN d.bite_incident = 1 THEN 1 ELSE 0 END) as \"Bite Incident:Int:80\"\nFROM `tabK9 Profile` k9\nLEFT JOIN `tabK9 Deployment` d ON d.k9_profile = k9.name AND d.docstatus = 1\nWHERE k9.status NOT IN ('Deceased', 'Transferred')\nGROUP BY k9.name\nORDER BY COUNT(d.name) DESC",
+  "ref_doctype": "K9 Deployment",
+  "report_name": "K9 Service Statistics",
+  "report_type": "Query Report",
+  "roles": [
+    "K9 System Manager",
+    "K9 Unit Commander",
+    "K9 Training Supervisor",
+    "K9 Auditor"
+  ]
+}

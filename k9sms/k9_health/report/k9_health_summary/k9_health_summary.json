@@ -1,0 +1,30 @@
+{
+  "add_total_row": 0,
+  "apply_user_permissions": 1,
+  "creation": "2026-01-29 00:00:00.000000",
+  "disable_prepared_report": 0,
+  "disabled": 0,
+  "doc_type": "K9 Profile",
+  "docstatus": 0,
+  "doctype": "Report",
+  "filters": [],
+  "idx": 0,
+  "is_standard": "Yes",
+  "letter_head": null,
+  "modified": "2026-01-29 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Health",
+  "name": "K9 Health Summary",
+  "owner": "Administrator",
+  "prepared_report": 0,
+  "query": "SELECT\n    k9.k9_name as \"K9:Link/K9 Profile:150\",\n    k9.status as \"Status\",\n    k9.health_status as \"Health Status\",\n    k9.current_weight_kg as \"Weight (kg):Float:80\",\n    k9.weight_status as \"Weight Status\",\n    COALESCE(mr.total_visits, 0) as \"Med Visits:Int:80\",\n    COALESCE(med.total_medical_leave, 0) as \"Med Leave Days:Int:80\",\n    k9.last_veterinary_visit as \"Last Vet Visit:Date:100\",\n    v.next_vaccination_date as \"Next Vax:Date:100\"\nFROM `tabK9 Profile` k9\nLEFT JOIN (\n    SELECT k9_profile, COUNT(*) as total_visits,\n           MAX(visit_date) as last_visit\n    FROM `tabK9 Medical Record`\n    WHERE docstatus = 1\n    GROUP BY k9_profile\n) mr ON mr.k9_profile = k9.name\nLEFT JOIN (\n    SELECT k9_profile, SUM(DATEDIFF(COALESCE(return_date, CURDATE()), start_date)) as total_medical_leave\n    FROM `tabK9 Medical Leave`\n    WHERE docstatus = 1\n    GROUP BY k9_profile\n) med ON med.k9_profile = k9.name\nLEFT JOIN (\n    SELECT k9_profile, MAX(next_vaccination_date) as next_vaccination_date\n    FROM `tabK9 Weight Log`\n    WHERE next_vaccination_date >= CURDATE()\n    GROUP BY k9_profile\n) v ON v.k9_profile = k9.name\nWHERE k9.status NOT IN ('Deceased', 'Transferred')\nORDER BY k9.status, k9.health_status",
+  "ref_doctype": "K9 Profile",
+  "report_name": "K9 Health Summary",
+  "report_type": "Query Report",
+  "roles": [
+    "K9 System Manager",
+    "K9 Unit Commander",
+    "K9 Veterinarian",
+    "K9 Auditor"
+  ]
+}

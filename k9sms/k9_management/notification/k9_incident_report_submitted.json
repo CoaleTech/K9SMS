@@ -1,0 +1,12 @@
+{
+  "name": "K9 Incident Report Submitted",
+  "doctype": "Notification",
+  "subject": "K9 Incident Report Submitted",
+  "enabled": 1,
+  "event": "New",
+  "document_type": "K9 Incident Report",
+  "for_doctype": 1,
+  "send_to_all_assignees": 1,
+  "message": "A new incident report has been submitted for K9 {{ doc.k9_profile }}. Incident Type: {{ doc.incident_type }}.",
+  "subject_template": "New Incident Report: {{ doc.k9_name }} - {{ doc.incident_type }}"
+}

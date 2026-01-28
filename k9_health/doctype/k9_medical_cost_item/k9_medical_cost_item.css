@@ -1,0 +1,6 @@
+/* K9 Medical Cost Item Styles */
+
+/* Amount field styling */
+[data-fieldname="amount"] {
+	font-weight: 600;
+}

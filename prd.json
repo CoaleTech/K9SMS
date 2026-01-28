@@ -525,7 +525,7 @@
         "Number cards: Active K9s, On Medical Leave",
         "Links to doctypes: K9 Profile, K9 Breed, K9 Kennel Facility, K9 Handler Assignment"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US033",

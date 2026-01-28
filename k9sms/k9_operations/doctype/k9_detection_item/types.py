@@ -12,9 +12,11 @@ if TYPE_CHECKING:
 
 		DocType = K9DetectionItem
 	else:
+		from frappe.model.document import BaseDocument
 		DocType = BaseDocument
 
 else:
+	from frappe.model.document import BaseDocument
 	DocType = BaseDocument  # type: ignore
 
 

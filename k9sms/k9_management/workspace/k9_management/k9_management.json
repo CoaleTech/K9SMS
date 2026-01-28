@@ -1,0 +1,164 @@
+{
+  "app": "k9sms",
+  "charts": [
+    {
+      "chart_name": "K9 Status Distribution",
+      "label": "K9 Status Distribution"
+    }
+  ],
+  "content": "[{\"id\":\"k9_status_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"K9 Status Distribution\",\"col\":12}},{\"id\":\"active_k9s_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active K9s\",\"col\":6}},{\"id\":\"medical_leave_card\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"On Medical Leave\",\"col\":6}},{\"id\":\"spacer1\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"header1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Master Data</b></span>\",\"col\":12}},{\"id\":\"master_data_card\",\"type\":\"card\",\"data\":{\"card_name\":\"Master Data\",\"col\":12}}]",
+  "creation": "2026-01-29 00:00:00.000000",
+  "custom_blocks": [],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "for_user": "",
+  "hide_custom": 0,
+  "icon": "shield",
+  "idx": 0,
+  "indicator_color": "#1E3A5F",
+  "is_hidden": 0,
+  "label": "K9 Management",
+  "links": [
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Master Data",
+      "link_count": 0,
+      "type": "Card Break"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Profile",
+      "link_count": 0,
+      "link_to": "K9 Profile",
+      "link_type": "DocType",
+      "onboard": 1,
+      "type": "Link"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Breed",
+      "link_count": 0,
+      "link_to": "K9 Breed",
+      "link_type": "DocType",
+      "onboard": 1,
+      "type": "Link"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Kennel Facility",
+      "link_count": 0,
+      "link_to": "K9 Kennel Facility",
+      "link_type": "DocType",
+      "onboard": 1,
+      "type": "Link"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Handler Assignment",
+      "link_count": 0,
+      "link_to": "K9 Handler Assignment",
+      "link_type": "DocType",
+      "onboard": 1,
+      "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Reports & Analytics",
+      "link_count": 0,
+      "type": "Card Break"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 1,
+      "label": "K9 Unit Readiness",
+      "link_count": 0,
+      "link_to": "K9 Unit Readiness",
+      "link_type": "Report",
+      "onboard": 1,
+      "type": "Link"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 1,
+      "label": "K9 Service Statistics",
+      "link_count": 0,
+      "link_to": "K9 Service Statistics",
+      "link_type": "Report",
+      "onboard": 1,
+      "type": "Link"
+    }
+  ],
+  "modified": "2026-01-29 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Management",
+  "name": "K9 Management",
+  "number_cards": [
+    {
+      "label": "Active K9s",
+      "number_card_name": "Active K9s"
+    },
+    {
+      "label": "On Medical Leave",
+      "number_card_name": "On Medical Leave"
+    }
+  ],
+  "owner": "Administrator",
+  "parent_page": "",
+  "public": 1,
+  "quick_lists": [],
+  "restrict_to_domain": "",
+  "roles": [],
+  "sequence_id": 1.0,
+  "shortcuts": [
+    {
+      "color": "green",
+      "description": "",
+      "format": "{}",
+      "hidden": 0,
+      "label": "K9 Profiles",
+      "link_count": 0,
+      "link_to": "K9 Profile",
+      "link_type": "DocType",
+      "type": "DocType",
+      "type_name": "K9 Profile"
+    },
+    {
+      "color": "blue",
+      "description": "",
+      "format": "{}",
+      "hidden": 0,
+      "label": "Assignments",
+      "link_count": 0,
+      "link_to": "K9 Handler Assignment",
+      "link_type": "DocType",
+      "type": "DocType",
+      "type_name": "K9 Handler Assignment"
+    },
+    {
+      "color": "orange",
+      "description": "",
+      "format": "{}",
+      "hidden": 0,
+      "label": "Unit Readiness",
+      "link_count": 0,
+      "link_to": "K9 Unit Readiness",
+      "link_type": "Report",
+      "type": "Report",
+      "type_name": "K9 Unit Readiness"
+    }
+  ],
+  "title": "K9 Management",
+  "type": "Workspace"
+}

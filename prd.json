@@ -508,7 +508,7 @@
         "All roles have desk_access: true",
         "V16 features applied (can_clone_roles, data_masking, etc.)"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US032",

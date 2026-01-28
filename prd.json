@@ -204,7 +204,7 @@
         "Fields: description, quantity (default: 1), rate, amount (read-only calculated)",
         "amount calculation: quantity * rate"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US013",

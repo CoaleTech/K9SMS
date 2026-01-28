@@ -1,1 +1,5 @@
-K9 management system
+K9 Management
+K9 Health
+K9 Training
+K9 Operations
+K9 Logistics

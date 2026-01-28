@@ -18,7 +18,7 @@
         "Sort field: 'creation desc'",
         "Test by creating a breed record via desk"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US002",

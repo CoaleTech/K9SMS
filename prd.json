@@ -190,7 +190,7 @@
         "Module set to 'K9 Health'",
         "Fields: medication_name, dosage, frequency, duration_days, instructions"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US012",

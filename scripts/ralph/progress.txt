@@ -31,3 +31,21 @@ Started: Wed Jan 28 14:16:07 EAT 2026
 - **Module registration**: Had to manually insert module records into `tabModule Def` table
   because only the first module from modules.txt was auto-registered
 ---
+
+## 2026-01-28 - US002
+- K9 Specialization doctype files already existed from previous iteration (were committed
+  but PRD was not updated to mark story as passing)
+- Files existing:
+  - `k9sms/k9_training/doctype/k9_specialization/k9_specialization.json` - Doctype config with 14 fields
+  - `k9sms/k9_training/doctype/k9_specialization/k9_specialization.py` - Python controller
+  - `k9sms/k9_training/doctype/k9_specialization/__init__.py` - Module init
+- Fields include: specialization_name, specialization_code, category (Select with Detection/Patrol/Tracking/Search & Rescue/Protection/Other),
+  certifying_body, certification_validity_months, training requirements section (initial_training_hours, monthly_maintenance_hours,
+  minimum_proficiency_score, recertification_requirements), training_aids (child table to K9 Training Aid Item), and description
+- **Note**: The doctype was already created in the k9_training module (correct per spec)
+- Services were not running - migrated files to database will be done in next bench start
+- **Learnings for future iterations:**
+  - PRD updates must be committed separately if doctype files were already committed previously
+  - Check `git ls-files` to verify if files are already tracked before creating them
+  - The k9_training module directory structure is already in place
+---

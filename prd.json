@@ -379,7 +379,7 @@
         "Workflow state field enabled",
         "Permissions configured"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US024",
@@ -393,7 +393,7 @@
         "Fields: party_type, name, contact_info, description",
         "Party type options: Suspect, Victim, Witness, Officer, Other"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US025",
@@ -408,7 +408,7 @@
         "Injured party options: Suspect, Handler, K9, Public, Other",
         "Severity options: Minor, Moderate, Serious, Critical"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US026",
@@ -421,7 +421,7 @@
         "Module set to 'K9 Operations'",
         "Fields: witness_name (Required), contact_phone, contact_email, relationship, statement_obtained"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US027",
@@ -435,7 +435,7 @@
         "Fields: action_description (Required), assigned_to, due_date, status, completion_date",
         "Status options: Pending, In Progress, Completed"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US028",

@@ -57,7 +57,7 @@
 
 ### Phase 8: Logistics Module (Priority 7)
 - [x] US028: Create K9 Vehicle doctype
-- [ ] US029: Create K9 Feeding Log doctype
+- [x] US029: Create K9 Feeding Log doctype
 - [ ] US030: Create K9 Diet Plan doctype
 
 ### Phase 9: Roles and Permissions (Priority 8)
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 28 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020, US021, US022, US023, US024, US025, US026, US027, US028)
+- Completed: 29 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020, US021, US022, US023, US024, US025, US026, US027, US028, US029)
 - In Progress: 0
-- Remaining: 33
-- Progress: 46%
+- Remaining: 32
+- Progress: 48%
 
 ---
 
@@ -667,4 +667,35 @@
 - For vehicle_type logic, use frm.set_value() in client script to auto-set related fields
 - List view status indicators help quickly identify vehicle availability
 - Motorcycle vehicle type auto-sets has_k9_compartment to 0 since they can't transport K9s
+---
+
+### 2026-01-28 - US029
+- K9 Feeding Log doctype created (k9sms/k9_logistics/doctype/k9_feeding_log/)
+- Required fields: k9_profile (Link), feeding_date (Date), meal_time (Time)
+- Fields: diet_plan (Link, read-only, auto-populated), food_item, planned_amount_grams, actual_amount_grams, notes
+- Inventory section: warehouse (Link to Warehouse), stock_entry (Link, read-only, auto-created)
+- Naming series: FEED-.YYYY.-.#####
+- is_submittable: Yes for workflow support
+- Python controller includes: validate() (date not in future, amount positive), before_insert() (prefill from diet plan), before_save() (calculate variance), on_submit() (create stock entry)
+- prefill_from_diet_plan() fetches active K9 Diet Plan and auto-populates diet_plan, food_item, planned_amount_grams based on meals_per_day
+- calculate_variance() computes variance_grams and variance_percent between planned and actual amounts
+- create_stock_entry() creates Material Consumption stock entry if warehouse is specified and food_item exists as Item
+- JavaScript client script: dashboard indicators for variance (red >20%, orange >10%, green ≤10%), stock entry status indicator, "View Diet Plan" custom button
+- List view indicators for docstatus (Draft=orange, Submitted=green, Cancelled=red)
+- Permissions for K9 System Manager (full), K9 Unit Commander (no delete), K9 Quartermaster (no delete), K9 Handler (full), K9 Kennel Technician (full), K9 Auditor (read only)
+- Track changes enabled
+- Quick entry enabled
+- Files: k9sms/k9_logistics/doctype/k9_feeding_log/
+
+**Learnings for future iterations:**
+- Feeding Log is a transaction doctype that tracks individual meals for K9s
+- Time fieldtype is used for meal_time to capture the time of day (separate from feeding_date)
+- before_insert() hook is used to prefill data from the active diet plan before the user saves
+- diet_plan is set to read_only since it's auto-populated from the active K9 Diet Plan for the K9
+- Stock integration: if warehouse and food_item (that exists as ERPNext Item) are specified, a Material Consumption stock entry is created on submit
+- For stock entries, quantity must be in the Item's UOM (kg for dog food), so convert grams to kg (/ 1000)
+- The k9_feeding_log field is added to the stock_entry doc to link back to the feeding log
+- Variance calculation helps track feeding compliance and detect changes in appetite
+- Icon for feeding log is "fa fa-cutlery" (Font Awesome cutlery icon)
+- when querying active diet plans, check: docstatus=1 (submitted), start_date <= feeding_date, end_date is null or >= feeding_date
 ---

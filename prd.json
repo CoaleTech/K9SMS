@@ -471,7 +471,7 @@
         "Inventory fields: warehouse (Link to Warehouse), stock_entry (Link, read-only)",
         "Permissions configured for K9 Handler, Kennel Technician"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US030",

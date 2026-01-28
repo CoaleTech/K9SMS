@@ -1,0 +1,241 @@
+{
+  "actions": [],
+  "allow_copy": 0,
+  "autoname": "naming_series:",
+  "creation": "2026-01-28 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Document",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "k9_profile",
+    "feeding_date",
+    "meal_time",
+    "column_break_1",
+    "diet_plan",
+    "food_item",
+    "planned_amount_grams",
+    "actual_amount_grams",
+    "section_notes",
+    "notes",
+    "section_inventory",
+    "warehouse",
+    "stock_entry",
+    "amended_from"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Naming Series",
+      "options": "FEED-.YYYY.-.#####",
+      "read_only": 1,
+      "hidden": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "k9_profile",
+      "fieldtype": "Link",
+      "label": "K9 Profile",
+      "options": "K9 Profile",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "feeding_date",
+      "fieldtype": "Date",
+      "label": "Feeding Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "default": "Today"
+    },
+    {
+      "fieldname": "meal_time",
+      "fieldtype": "Time",
+      "label": "Meal Time",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "diet_plan",
+      "fieldtype": "Link",
+      "label": "Diet Plan",
+      "options": "K9 Diet Plan",
+      "in_standard_filter": 1,
+      "read_only": 1,
+      "description": "Auto-populated from active diet plan"
+    },
+    {
+      "fieldname": "food_item",
+      "fieldtype": "Data",
+      "label": "Food Item",
+      "in_list_view": 1,
+      "description": "Type of food given"
+    },
+    {
+      "fieldname": "planned_amount_grams",
+      "fieldtype": "Int",
+      "label": "Planned Amount (grams)",
+      "description": "Calculated based on diet plan"
+    },
+    {
+      "fieldname": "actual_amount_grams",
+      "fieldtype": "Int",
+      "label": "Actual Amount (grams)",
+      "reqd": 1,
+      "in_list_view": 1,
+      "description": "Actual amount given to K9"
+    },
+    {
+      "fieldname": "section_notes",
+      "fieldtype": "Section Break",
+      "label": "Additional Information"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Small Text",
+      "label": "Notes",
+      "description": "Any observations or special notes"
+    },
+    {
+      "fieldname": "section_inventory",
+      "fieldtype": "Section Break",
+      "label": "Inventory",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "warehouse",
+      "fieldtype": "Link",
+      "label": "Warehouse",
+      "options": "Warehouse",
+      "description": "Warehouse to consume stock from"
+    },
+    {
+      "fieldname": "stock_entry",
+      "fieldtype": "Link",
+      "label": "Stock Entry",
+      "options": "Stock Entry",
+      "read_only": 1,
+      "description": "Auto-generated stock entry"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "options": "K9 Feeding Log",
+      "print_hide": 1,
+      "hidden": 1
+    }
+  ],
+  "has_web_view": 0,
+  "hide_toolbar": 0,
+  "icon": "fa fa-cutlery",
+  "is_submittable": 1,
+  "issingle": 0,
+  "links": [],
+  "modified": "2026-01-28 00:00:00.000000",
+  "module": "K9 Logistics",
+  "name": "K9 Feeding Log",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 System Manager",
+      "share": 1,
+      "submit": 1,
+      "cancel": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 0,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Unit Commander",
+      "share": 1,
+      "submit": 1,
+      "cancel": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 0,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Quartermaster",
+      "share": 1,
+      "submit": 1,
+      "cancel": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 0,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Handler",
+      "share": 0,
+      "submit": 1,
+      "cancel": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 0,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Kennel Technician",
+      "share": 0,
+      "submit": 1,
+      "cancel": 1,
+      "write": 1
+    },
+    {
+      "create": 0,
+      "delete": 0,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Auditor",
+      "share": 0,
+      "submit": 0,
+      "cancel": 0,
+      "write": 0
+    }
+  ],
+  "quick_entry": 1,
+  "read_only": 0,
+  "read_only_onload": 0,
+  "show_name_in_global_search": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "track_changes": 1,
+  "title_field": "feeding_date"
+}

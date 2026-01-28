@@ -43,7 +43,7 @@
 
 ### Phase 6: Health Module (Priority 5)
 - [x] US018: Create K9 Medical Record doctype
-- [ ] US019: Create K9 Weight Log doctype
+- [x] US019: Create K9 Weight Log doctype
 - [ ] US020: Create K9 Medical Leave doctype
 
 ### Phase 7: Operations Module (Priority 6)
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 18 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018)
+- Completed: 19 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019)
 - In Progress: 0
-- Remaining: 43
-- Progress: 30%
+- Remaining: 42
+- Progress: 31%
 
 ---
 
@@ -489,4 +489,37 @@
 - For medical cost items, the amount field is calculated as quantity * rate via Python controller, not just client script
 - The client script provides immediate UI feedback while the Python controller ensures server-side calculation
 - Section breaks with collapsible: 1 can hide less critical information like cost details
+---
+
+### 2026-01-28 - US019
+- K9 Weight Log doctype created (k9sms/k9_health/doctype/k9_weight_log/)
+- All required fields: k9_profile (Link), log_date (Date), weight_kg (Float)
+- Calculated fields: weight_change_kg, weight_change_percent, previous_weight_kg (all read-only)
+- Body condition score field (Int, 1-9 scale: 1=Emaciated, 5=Ideal, 9=Obese)
+- Notes and recorded_by fields for additional context
+- Naming series: WGHT-.YYYY.-.#####
+- is_submittable: Yes for workflow support
+- Python controller includes calculate_variance() and on_submit() methods
+- calculate_variance() fetches previous weight log entry and calculates change
+- on_submit() updates K9 Profile's current_weight_kg and weight_status based on body condition score
+- weight_status logic: Underweight (score < 4), Normal (4-6), Overweight (> 6), Alert (change > 5%)
+- JavaScript client script displays weight change indicator in dashboard (color-coded: red for >5%, orange for >2%, green otherwise)
+- Auto-fills previous_weight_kg when k9_profile is selected
+- Permissions for K9 System Manager (full), K9 Unit Commander (full), K9 Veterinarian (full), K9 Handler (read/write/create/submit), K9 Kennel Technician (read/write/create/submit)
+- Track changes enabled
+- Quick entry enabled
+- Files: k9sms/k9_health/doctype/k9_weight_log/
+
+**Learnings for future iterations:**
+- Weight Log doctype calculates variance by fetching the most recent previous entry for the same K9
+- The frappe.db.get_value() with order_by parameter is used to get the latest record
+- When calculating percentage change, always check for division by zero (previous_weight_kg != 0)
+- The on_submit() hook updates the parent K9 Profile with the latest weight
+- Body condition score is a standard 1-9 scale used in veterinary medicine for assessing weight
+- For dashboard indicators in Frappe, use frm.dashboard.add_indicator(text, color) method
+- The recorded_by field uses default: "__user" to automatically capture the current user
+- Float fields with different precision: precision: "2" for kg values, precision: "1" for percentages
+- For k9sms health module, the directory path is k9sms/k9sms/k9_health/ (double k9sms folder)
+- When referencing previous records in calculate_variance(), exclude the current record being saved using name comparison
+- The docstatus check (docstatus != 2) excludes cancelled records from calculations
 ---

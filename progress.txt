@@ -32,7 +32,7 @@
 
 ### Phase 4: Child Tables (Priority 3)
 - [x] US011: Create K9 Medication Item child doctype
-- [ ] US012: Create K9 Medical Cost Item child doctype
+- [x] US012: Create K9 Medical Cost Item child doctype
 - [ ] US013: Create K9 Diet Supplement Item child doctype
 
 ### Phase 5: Training Module (Priority 4)
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 11 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011)
+- Completed: 12 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012)
 - In Progress: 0
-- Remaining: 50
-- Progress: 18%
+- Remaining: 49
+- Progress: 20%
 
 ---
 
@@ -350,5 +350,24 @@
 - in_list_view: 1 makes the field visible in the child table grid
 - k9_health module directory exists from initial setup
 - Redis services need to be running for bench doctor to work fully, but JSON/Python syntax validation can be done without them
+
+---
+
+### 2026-01-28 - US012
+- K9 Medical Cost Item child doctype created (k9sms/k9_health/doctype/k9_medical_cost_item/)
+- All fields: description (Data, Required), quantity (Float, default: 1), rate (Currency), amount (Currency, read-only)
+- amount auto-calculated as quantity * rate via client script (k9_medical_cost_item.js)
+- Module: K9 Health
+- istable: 1
+- Used in K9 Medical Record's cost_items child table
+- Files: k9sms/k9_health/doctype/k9_medical_cost_item/
+
+**Learnings for future iterations:**
+- Currency fieldtype is used for monetary values (rate, amount)
+- Float fieldtype is used for quantity (can support decimal quantities)
+- Child table calculations can be done via client scripts in the .js file
+- The frappe.ui.form.on() pattern is used for client-side field change handlers
+- For child tables, the parent doctype needs to be created before the child table can be used
+- The amount field is read_only: 1 since it's calculated, not user-entered
 
 ---

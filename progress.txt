@@ -26,8 +26,8 @@
 - [x] US007: Create K9 Training Aid Item child doctype
 
 ### Phase 3: Core Doctypes (Priority 2)
-- [ ] US008: Create K9 Profile doctype (CORE - 600+ lines)
-- [ ] US009: Create K9 Profile Specialization child doctype
+- [x] US008: Create K9 Profile doctype (CORE - 600+ lines)
+- [x] US009: Create K9 Profile Specialization child doctype
 - [ ] US010: Create K9 Handler Assignment doctype
 
 ### Phase 4: Child Tables (Priority 3)
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 7 (US001, US002, US003, US004, US005, US006, US007)
+- Completed: 9 (US001, US002, US003, US004, US005, US006, US007, US008, US009)
 - In Progress: 0
-- Remaining: 54
-- Progress: 11%
+- Remaining: 52
+- Progress: 15%
 
 ---
 
@@ -266,5 +266,45 @@
 - Child tables must be created before parent doctypes that reference them
 - For Link fields in child tables, set options to the target doctype name exactly
 - Module folder is `k9_management` (not `k9_management_system`) for K9 Management module
+
+---
+
+### 2026-01-28 - US009 & US008
+- K9 Profile Specialization child doctype created (k9sms/k9_management/doctype/k9_profile_specialization/)
+- K9 Profile doctype created - the central entity of the system (k9sms/k9_management/doctype/k9_profile/)
+- K9 Profile Specialization fields: specialization (Link), proficiency_level (Select), certified (Check), certification_date, certification_expiry
+- K9 Profile has 7 tabs: Identity, Lifecycle, Assignment, Health, Training, Documents, Statistics
+- Key identity fields: k9_photo, k9_name, call_name, breed, sex, microchip_id (unique, 15-digit ISO)
+- Lifecycle fields: date_of_birth, current_age (read-only), date_acquired, status with tracking (status_changed_on, status_changed_by)
+- Retirement planning section with projected/actual retirement dates, reason, adoption status
+- Assignment fields: current_handler, backup_handler, department, home_kennel, assigned_vehicle
+- Specializations section with primary_specialization and specializations child table
+- Health section: current_weight_kg, ideal_weight_kg, weight_status, health_status, health_alert_level (all read-only)
+- Training section: html_training_summary, total_training_hours, training_hours_this_month
+- Documents: pedigree_papers, dna_profile, paw_prints, additional_photos, qr_code, emergency_card_url
+- Statistics: total_service_days, total_deployments, total_positive_alerts, total_apprehensions, success_rate
+- V16 features: v16_form_config with sidebar_position: right, enable_tab_urls: true
+- V16 data masking: microchip_id masked except for System Manager, Unit Commander, Veterinarian
+- Naming series: K9-.YYYY.-.#####
+- Links configured: Training, Health, Operations, Logistics
+- Files: k9sms/k9_management/doctype/k9_profile/ and k9_profile_specialization/
+
+**Learnings for future iterations:**
+- K9 Profile is the central doctype - it must be created before other doctypes that link to it (Handler Assignment, Training Log, etc.)
+- The image_field property points to the Attach Image field (k9_photo)
+- Title field (call_name) is what shows in links and references
+- Search fields enable quick search from the global search bar
+- Tab Break fields organize the form into tabs - fieldname doesn't show in UI, just the label
+- Data masking in v16: v16_data_masking object with masked_fields array and exempt_roles array
+- v16_form_config: sidebar_position and enable_tab_urls are v16-specific features
+- Links array creates related documents section on the doctype form
+- depends_on uses eval: expression to conditionally show fields based on other field values
+- Read-only fields are typically calculated by server scripts (to be implemented in US038-US044)
+- Attach fieldtype is for files, Attach Image is for images
+- Currency fieldtype is for money values
+- Percent fieldtype is for percentages
+- Float fieldtype with precision controls decimal places (precision: "2" for 2 decimals)
+- Rating fieldtype is for star ratings (temperament_score)
+- HTML fieldtype can contain custom HTML (training_summary_chart)
 
 ---

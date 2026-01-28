@@ -143,7 +143,7 @@
         "Permissions configured for all 9 roles",
         "Test by creating a K9 profile record"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US009",
@@ -158,7 +158,7 @@
         "Proficiency level options: Beginner, Intermediate, Advanced, Expert",
         "Used in K9 Profile's specializations table field"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US010",

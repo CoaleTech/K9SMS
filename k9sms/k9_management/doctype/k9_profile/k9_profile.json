@@ -1,0 +1,714 @@
+{
+  "actions": [],
+  "allow_copy": 0,
+  "autoname": "naming_series:",
+  "creation": "2026-01-28 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "tab_identity",
+    "k9_photo",
+    "k9_name",
+    "call_name",
+    "column_break_identity",
+    "breed",
+    "sex",
+    "color_markings",
+    "section_identification",
+    "microchip_id",
+    "tattoo_brand",
+    "column_break_id",
+    "registration_number",
+    "badge_number",
+    "tab_lifecycle",
+    "date_of_birth",
+    "current_age",
+    "date_acquired",
+    "column_break_lifecycle",
+    "acquisition_source",
+    "acquisition_cost",
+    "section_status",
+    "status",
+    "status_reason",
+    "column_break_status",
+    "status_changed_on",
+    "status_changed_by",
+    "section_retirement",
+    "projected_retirement_date",
+    "actual_retirement_date",
+    "retirement_reason",
+    "column_break_retire",
+    "adoption_status",
+    "adopter_info",
+    "tab_assignment",
+    "current_handler",
+    "backup_handler",
+    "column_break_assignment",
+    "department",
+    "home_kennel",
+    "assigned_vehicle",
+    "section_specializations",
+    "primary_specialization",
+    "certification_status",
+    "specializations",
+    "tab_health",
+    "current_weight_kg",
+    "ideal_weight_kg",
+    "weight_status",
+    "column_break_physical",
+    "height_at_withers_cm",
+    "temperament_score",
+    "temperament_notes",
+    "section_health_summary",
+    "health_status",
+    "health_alert_level",
+    "last_vet_visit",
+    "column_break_health",
+    "next_vaccination_due",
+    "dietary_restrictions",
+    "medical_notes",
+    "tab_training",
+    "html_training_summary",
+    "total_training_hours",
+    "training_hours_this_month",
+    "tab_documents",
+    "pedigree_papers",
+    "dna_profile",
+    "column_break_bio",
+    "paw_prints",
+    "additional_photos",
+    "section_qr",
+    "qr_code",
+    "emergency_card_url",
+    "tab_statistics",
+    "total_service_days",
+    "total_deployments",
+    "column_break_stats",
+    "total_positive_alerts",
+    "total_apprehensions",
+    "success_rate"
+  ],
+  "fields": [
+    {
+      "fieldname": "tab_identity",
+      "fieldtype": "Tab Break",
+      "label": "Identity"
+    },
+    {
+      "fieldname": "k9_photo",
+      "fieldtype": "Attach Image",
+      "label": "Photo"
+    },
+    {
+      "bold": 1,
+      "fieldname": "k9_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Registered Name",
+      "reqd": 1
+    },
+    {
+      "bold": 1,
+      "fieldname": "call_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Call Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_identity",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "breed",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Breed",
+      "options": "K9 Breed",
+      "reqd": 1
+    },
+    {
+      "fieldname": "sex",
+      "fieldtype": "Select",
+      "in_standard_filter": 1,
+      "label": "Sex",
+      "options": "Male\nFemale\nNeutered Male\nSpayed Female",
+      "reqd": 1
+    },
+    {
+      "fieldname": "color_markings",
+      "fieldtype": "Small Text",
+      "label": "Color & Markings"
+    },
+    {
+      "fieldname": "section_identification",
+      "fieldtype": "Section Break",
+      "label": "Identification"
+    },
+    {
+      "description": "15-digit ISO microchip number",
+      "fieldname": "microchip_id",
+      "fieldtype": "Data",
+      "label": "Microchip ID",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "tattoo_brand",
+      "fieldtype": "Data",
+      "label": "Tattoo/Brand ID"
+    },
+    {
+      "fieldname": "column_break_id",
+      "fieldtype": "Column Break"
+    },
+    {
+      "description": "AKC/UKC/Agency registration",
+      "fieldname": "registration_number",
+      "fieldtype": "Data",
+      "label": "Registration Number"
+    },
+    {
+      "fieldname": "badge_number",
+      "fieldtype": "Data",
+      "label": "Badge/Service Number"
+    },
+    {
+      "fieldname": "tab_lifecycle",
+      "fieldtype": "Tab Break",
+      "label": "Lifecycle"
+    },
+    {
+      "fieldname": "date_of_birth",
+      "fieldtype": "Date",
+      "label": "Date of Birth",
+      "reqd": 1
+    },
+    {
+      "description": "Calculated automatically",
+      "fieldname": "current_age",
+      "fieldtype": "Data",
+      "label": "Current Age",
+      "read_only": 1
+    },
+    {
+      "fieldname": "date_acquired",
+      "fieldtype": "Date",
+      "label": "Date Acquired",
+      "reqd": 1
+    },
+    {
+      "fieldname": "column_break_lifecycle",
+      "fieldtype": "Column Break"
+    },
+    {
+      "description": "Breeder, donor, transfer source",
+      "fieldname": "acquisition_source",
+      "fieldtype": "Data",
+      "label": "Acquisition Source"
+    },
+    {
+      "fieldname": "acquisition_cost",
+      "fieldtype": "Currency",
+      "label": "Acquisition Cost"
+    },
+    {
+      "fieldname": "section_status",
+      "fieldtype": "Section Break",
+      "label": "Current Status"
+    },
+    {
+      "default": "Active",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Status",
+      "options": "Active\nIn Training\nMedical Leave\nLight Duty\nRetired\nDeceased\nTransferred",
+      "reqd": 1
+    },
+    {
+      "depends_on": "eval:['Medical Leave', 'Light Duty', 'Retired', 'Deceased', 'Transferred'].includes(doc.status)",
+      "fieldname": "status_reason",
+      "fieldtype": "Small Text",
+      "label": "Status Reason"
+    },
+    {
+      "fieldname": "column_break_status",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "status_changed_on",
+      "fieldtype": "Date",
+      "label": "Status Changed On",
+      "read_only": 1
+    },
+    {
+      "fieldname": "status_changed_by",
+      "fieldtype": "Link",
+      "label": "Status Changed By",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "collapsible": 1,
+      "fieldname": "section_retirement",
+      "fieldtype": "Section Break",
+      "label": "Retirement Planning"
+    },
+    {
+      "fieldname": "projected_retirement_date",
+      "fieldtype": "Date",
+      "label": "Projected Retirement Date"
+    },
+    {
+      "depends_on": "eval:doc.status == 'Retired'",
+      "fieldname": "actual_retirement_date",
+      "fieldtype": "Date",
+      "label": "Actual Retirement Date"
+    },
+    {
+      "depends_on": "eval:doc.status == 'Retired'",
+      "fieldname": "retirement_reason",
+      "fieldtype": "Select",
+      "label": "Retirement Reason",
+      "options": "\nAge\nHealth\nPerformance\nHandler Retirement\nOther"
+    },
+    {
+      "fieldname": "column_break_retire",
+      "fieldtype": "Column Break"
+    },
+    {
+      "depends_on": "eval:doc.status == 'Retired'",
+      "fieldname": "adoption_status",
+      "fieldtype": "Select",
+      "label": "Adoption Status",
+      "options": "\nWith Handler\nWith Family\nWith Organization\nDeceased"
+    },
+    {
+      "depends_on": "eval:doc.status == 'Retired'",
+      "fieldname": "adopter_info",
+      "fieldtype": "Small Text",
+      "label": "Adopter Information"
+    },
+    {
+      "fieldname": "tab_assignment",
+      "fieldtype": "Tab Break",
+      "label": "Assignment"
+    },
+    {
+      "fieldname": "current_handler",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "label": "Primary Handler",
+      "options": "Employee"
+    },
+    {
+      "fieldname": "backup_handler",
+      "fieldtype": "Link",
+      "label": "Backup Handler",
+      "options": "Employee"
+    },
+    {
+      "fieldname": "column_break_assignment",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "department",
+      "fieldtype": "Link",
+      "in_standard_filter": 1,
+      "label": "Unit/Department",
+      "options": "Department",
+      "reqd": 1
+    },
+    {
+      "fieldname": "home_kennel",
+      "fieldtype": "Link",
+      "label": "Home Kennel",
+      "options": "K9 Kennel Facility"
+    },
+    {
+      "fieldname": "assigned_vehicle",
+      "fieldtype": "Link",
+      "label": "Assigned Vehicle",
+      "options": "K9 Vehicle"
+    },
+    {
+      "fieldname": "section_specializations",
+      "fieldtype": "Section Break",
+      "label": "Specializations"
+    },
+    {
+      "fieldname": "primary_specialization",
+      "fieldtype": "Link",
+      "in_standard_filter": 1,
+      "label": "Primary Specialization",
+      "options": "K9 Specialization"
+    },
+    {
+      "fieldname": "certification_status",
+      "fieldtype": "Select",
+      "label": "Certification Status",
+      "options": "Valid\nExpiring Soon\nExpired\nNone",
+      "read_only": 1
+    },
+    {
+      "fieldname": "specializations",
+      "fieldtype": "Table",
+      "label": "All Specializations",
+      "options": "K9 Profile Specialization"
+    },
+    {
+      "fieldname": "tab_health",
+      "fieldtype": "Tab Break",
+      "label": "Health"
+    },
+    {
+      "description": "Updated from latest weight log",
+      "fieldname": "current_weight_kg",
+      "fieldtype": "Float",
+      "label": "Current Weight (kg)",
+      "precision": "2",
+      "read_only": 1
+    },
+    {
+      "fieldname": "ideal_weight_kg",
+      "fieldtype": "Float",
+      "label": "Ideal Weight (kg)",
+      "precision": "2"
+    },
+    {
+      "fieldname": "weight_status",
+      "fieldtype": "Select",
+      "label": "Weight Status",
+      "options": "Normal\nUnderweight\nOverweight\nAlert",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_physical",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "height_at_withers_cm",
+      "fieldtype": "Float",
+      "label": "Height at Withers (cm)",
+      "precision": "1"
+    },
+    {
+      "fieldname": "temperament_score",
+      "fieldtype": "Rating",
+      "label": "Temperament Score"
+    },
+    {
+      "fieldname": "temperament_notes",
+      "fieldtype": "Small Text",
+      "label": "Temperament Notes"
+    },
+    {
+      "fieldname": "section_health_summary",
+      "fieldtype": "Section Break",
+      "label": "Health Summary"
+    },
+    {
+      "default": "Healthy",
+      "fieldname": "health_status",
+      "fieldtype": "Select",
+      "label": "Health Status",
+      "options": "Healthy\nMonitoring\nTreatment\nCritical",
+      "read_only": 1
+    },
+    {
+      "default": "None",
+      "fieldname": "health_alert_level",
+      "fieldtype": "Select",
+      "label": "Health Alert Level",
+      "options": "None\nLow\nMedium\nHigh",
+      "read_only": 1
+    },
+    {
+      "fieldname": "last_vet_visit",
+      "fieldtype": "Date",
+      "label": "Last Vet Visit",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_health",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "next_vaccination_due",
+      "fieldtype": "Date",
+      "label": "Next Vaccination Due",
+      "read_only": 1
+    },
+    {
+      "fieldname": "dietary_restrictions",
+      "fieldtype": "Small Text",
+      "label": "Dietary Restrictions/Allergies"
+    },
+    {
+      "fieldname": "medical_notes",
+      "fieldtype": "Small Text",
+      "label": "Medical Notes"
+    },
+    {
+      "fieldname": "tab_training",
+      "fieldtype": "Tab Break",
+      "label": "Training"
+    },
+    {
+      "fieldname": "html_training_summary",
+      "fieldtype": "HTML",
+      "label": "Training Summary",
+      "options": "<div id='training-summary-chart'></div>"
+    },
+    {
+      "fieldname": "total_training_hours",
+      "fieldtype": "Float",
+      "label": "Total Training Hours",
+      "read_only": 1
+    },
+    {
+      "fieldname": "training_hours_this_month",
+      "fieldtype": "Float",
+      "label": "Training Hours (This Month)",
+      "read_only": 1
+    },
+    {
+      "fieldname": "tab_documents",
+      "fieldtype": "Tab Break",
+      "label": "Documents"
+    },
+    {
+      "fieldname": "pedigree_papers",
+      "fieldtype": "Attach",
+      "label": "Pedigree Papers"
+    },
+    {
+      "fieldname": "dna_profile",
+      "fieldtype": "Attach",
+      "label": "DNA Profile"
+    },
+    {
+      "fieldname": "column_break_bio",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "paw_prints",
+      "fieldtype": "Attach",
+      "label": "Paw Prints"
+    },
+    {
+      "fieldname": "additional_photos",
+      "fieldtype": "Attach",
+      "label": "Additional Photos"
+    },
+    {
+      "fieldname": "section_qr",
+      "fieldtype": "Section Break",
+      "label": "Quick Access"
+    },
+    {
+      "description": "Scan for emergency medical info",
+      "fieldname": "qr_code",
+      "fieldtype": "Attach Image",
+      "label": "Emergency QR Code",
+      "read_only": 1
+    },
+    {
+      "fieldname": "emergency_card_url",
+      "fieldtype": "Data",
+      "label": "Emergency Card URL",
+      "read_only": 1
+    },
+    {
+      "fieldname": "tab_statistics",
+      "fieldtype": "Tab Break",
+      "label": "Statistics"
+    },
+    {
+      "fieldname": "total_service_days",
+      "fieldtype": "Int",
+      "label": "Total Service Days",
+      "read_only": 1
+    },
+    {
+      "fieldname": "total_deployments",
+      "fieldtype": "Int",
+      "label": "Total Deployments",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_stats",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "total_positive_alerts",
+      "fieldtype": "Int",
+      "label": "Total Positive Alerts",
+      "read_only": 1
+    },
+    {
+      "fieldname": "total_apprehensions",
+      "fieldtype": "Int",
+      "label": "Total Apprehensions",
+      "read_only": 1
+    },
+    {
+      "fieldname": "success_rate",
+      "fieldtype": "Percent",
+      "label": "Career Success Rate (%)",
+      "read_only": 1
+    }
+  ],
+  "hide_toolbar": 0,
+  "image_field": "k9_photo",
+  "idx": 0,
+  "in_create": 0,
+  "in_dialog": 0,
+  "is_submittable": 0,
+  "links": [
+    {
+      "group": "Training",
+      "link_doctype": "K9 Training Log",
+      "link_fieldname": "k9_profile"
+    },
+    {
+      "group": "Training",
+      "link_doctype": "K9 Certification",
+      "link_fieldname": "k9_profile"
+    },
+    {
+      "group": "Health",
+      "link_doctype": "K9 Medical Record",
+      "link_fieldname": "k9_profile"
+    },
+    {
+      "group": "Health",
+      "link_doctype": "K9 Weight Log",
+      "link_fieldname": "k9_profile"
+    },
+    {
+      "group": "Operations",
+      "link_doctype": "K9 Deployment",
+      "link_fieldname": "k9_profile"
+    },
+    {
+      "group": "Operations",
+      "link_doctype": "K9 Incident Report",
+      "link_fieldname": "k9_profile"
+    },
+    {
+      "group": "Logistics",
+      "link_doctype": "K9 Feeding Log",
+      "link_fieldname": "k9_profile"
+    },
+    {
+      "group": "Logistics",
+      "link_doctype": "K9 Diet Plan",
+      "link_fieldname": "k9_profile"
+    }
+  ],
+  "modified": "2026-01-28 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Management",
+  "name": "K9 Profile",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "import": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 System Manager",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Unit Commander",
+      "share": 1,
+      "write": 1
+    },
+    {
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Training Supervisor",
+      "write": 1
+    },
+    {
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Veterinarian",
+      "write": 1
+    },
+    {
+      "email": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Quartermaster",
+      "share": 1
+    },
+    {
+      "if_owner": 0,
+      "read": 1,
+      "role": "K9 Handler"
+    }
+  ],
+  "quick_entry": 1,
+  "read_only": 0,
+  "read_only_onload": 0,
+  "search_fields": "k9_name, call_name, microchip_id",
+  "show_name_in_global_search": 1,
+  "show_title_field_in_link": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "title_field": "call_name",
+  "track_changes": 1,
+  "naming_series": "K9-.YYYY.-.#####",
+  "v16_data_masking": {
+    "enabled": true,
+    "exempt_roles": [
+      "K9 System Manager",
+      "K9 Unit Commander",
+      "K9 Veterinarian"
+    ],
+    "masked_fields": [
+      "microchip_id"
+    ]
+  },
+  "v16_form_config": {
+    "enable_tab_urls": true,
+    "sidebar_position": "right",
+    "tabs": [
+      "identity",
+      "lifecycle",
+      "assignment",
+      "health",
+      "training",
+      "documents",
+      "statistics"
+    ]
+  }
+}

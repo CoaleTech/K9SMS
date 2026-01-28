@@ -56,7 +56,7 @@
 - [x] US027: Create K9 Incident Action child doctype
 
 ### Phase 8: Logistics Module (Priority 7)
-- [ ] US028: Create K9 Vehicle doctype
+- [x] US028: Create K9 Vehicle doctype
 - [ ] US029: Create K9 Feeding Log doctype
 - [ ] US030: Create K9 Diet Plan doctype
 
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 27 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020, US021, US022, US023, US024, US025, US026, US027)
+- Completed: 28 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020, US021, US022, US023, US024, US025, US026, US027, US028)
 - In Progress: 0
-- Remaining: 34
-- Progress: 44%
+- Remaining: 33
+- Progress: 46%
 
 ---
 
@@ -634,4 +634,37 @@
 - When sending notifications for critical incidents, get all users with specific roles using frappe.get_all("Has Role", ...)
 - The dashboard.set_message() method displays yellow alert messages at the top of the form
 - Validation for dates should prevent future dates for incident_date using frappe.utils.today() comparison
+
+---
+
+### 2026-01-28 - US028
+- K9 Vehicle doctype created (k9sms/k9_logistics/doctype/k9_vehicle/)
+- All fields: vehicle_id (unique, required), vehicle_type, make, model, year (Int), license_plate, vin, status, assigned_handler (Link to Employee)
+- Vehicle type options: SUV, Sedan, Van, Truck, Motorcycle, Other
+- Status options: Active, Maintenance, Retired (default: Active)
+- K9 Compartment section: has_k9_compartment (default: 1), heat_alarm_installed, remote_door_release
+- Maintenance fields: last_sanitization, next_maintenance_due
+- Telematics section (collapsible): gps_tracker_id, temp_sensor_id, current_temperature (read-only), last_location (read-only)
+- Python controller: check_maintenance_due() function returns overdue and due_soon vehicles
+- JavaScript client script: dashboard indicators for maintenance status (red=overdue, orange=due_soon, green=normal) and temperature alerts
+- Client script auto-sets has_k9_compartment based on vehicle_type (Motorcycle=no, SUV/Van=yes)
+- List view indicators for status (green=Active, orange=Maintenance, grey=Retired)
+- Naming rule: By fieldname with autoname field:vehicle_id
+- Permissions for K9 System Manager (full), K9 Unit Commander (no delete), K9 Quartermaster (no delete), K9 Handler (read only)
+- Track changes enabled
+- Quick entry enabled
+- Files: k9sms/k9_logistics/doctype/k9_vehicle/
+
+**Learnings for future iterations:**
+- K9 Logistics module manages fleet, feeding, and diet - this is the first vehicle doctype
+- When using autoname "field:fieldname", the field becomes the document name (must be unique)
+- Geolocation fieldtype is read-only when used for tracking (last_location)
+- Float fieldtype for temperature readings with automatic decimal precision
+- Telematics data (GPS tracker, temperature sensor IDs) stored for integration with external monitoring systems
+- Maintenance tracking uses Date fields for last_sanitization and next_maintenance_due
+- Dashboard indicators can use frm.dashboard.set_message() for alerts (yellow warning messages)
+- The check_maintenance_due() function can be called from scheduled jobs or API endpoints
+- For vehicle_type logic, use frm.set_value() in client script to auto-set related fields
+- List view status indicators help quickly identify vehicle availability
+- Motorcycle vehicle type auto-sets has_k9_compartment to 0 since they can't transport K9s
 ---

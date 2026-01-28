@@ -36,9 +36,9 @@
 - [x] US013: Create K9 Diet Supplement Item child doctype
 
 ### Phase 5: Training Module (Priority 4)
-- [ ] US014: Create K9 Training Log doctype
-- [ ] US015: Create K9 Response Time Item child doctype
-- [ ] US016: Create K9 Training Aid Log Item child doctype
+- [x] US014: Create K9 Training Log doctype
+- [x] US015: Create K9 Response Time Item child doctype
+- [x] US016: Create K9 Training Aid Log Item child doctype
 - [ ] US017: Create K9 Certification doctype
 
 ### Phase 6: Health Module (Priority 5)
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 13 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013)
+- Completed: 16 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016)
 - In Progress: 0
-- Remaining: 48
-- Progress: 21%
+- Remaining: 45
+- Progress: 26%
 
 ---
 
@@ -388,5 +388,43 @@
 - This is the first doctype created in the K9 Logistics module
 - Child tables for diet supplements link to ERPNext Item doctype for inventory tracking
 - Module directory naming: k9_logistics (not k9sms/k9sms/k9_logistics) for new doctypes
+
+---
+
+### 2026-01-28 - US015, US016, US014
+- K9 Response Time Item child doctype created (k9sms/k9_training/doctype/k9_response_time_item/)
+- K9 Training Aid Log Item child doctype created (k9sms/k9_training/doctype/k9_training_aid_log_item/)
+- K9 Training Log doctype created (k9sms/k9_training/doctype/k9_training_log/)
+- K9 Response Time Item fields: trial_number (Int, Required), response_time_seconds (Float, Required), result (Select), notes
+- K9 Training Aid Log Item fields: aid_type (Select, Required), aid_description, quantity_weight, placement, hide_time_minutes (Int)
+- K9 Training Log is the main doctype for tracking training sessions
+- K9 Training Log fields: k9_profile (Link, Required), training_date, training_type, specialization, start_time, end_time, duration_minutes (calculated), location, weather_conditions, trainer, assistant_trainers
+- K9 Training Log calculated metrics: performance_score (Percent), average_response_time (Float), trials_conducted (Int), trials_successful (Int)
+- Training type options: Obedience, Agility, Detection, Tracking, Patrol, Search & Rescue, Protection, Physical Conditioning, Other
+- Result options for response times: Success, Fail, False Alert
+- Aid type options: Narcotic, Explosive, Currency, Article, Decoy, Other
+- Naming series: TRN-.YYYY.-.#####
+- is_submittable: Yes for workflow support
+- Python controller includes calculate_duration() and calculate_metrics() methods
+- calculate_metrics() computes trials from response_times child table, performance score (successful/total), and average response time
+- Permissions for K9 System Manager (full), K9 Unit Commander (full), K9 Training Supervisor (full), K9 Handler (full), K9 Auditor (read)
+- Files: k9sms/k9_training/doctype/k9_response_time_item/, k9_training_aid_log_item/, k9_training_log/
+
+**Learnings for future iterations:**
+- Child tables must be created before parent doctypes that reference them (response_times and training_aids before k9_training_log)
+- The k9_training module directory already exists from previous setup (k9sms/k9sms/k9_training/)
+- Training log calculations can be done in the parent doctype's Python controller using before_save()
+- When accessing child table rows in Python, use doc.child_table_name which is a list of child documents
+- Float fieldtype with precision: "2" for 2 decimal places in average_response_time
+- Percent fieldtype for percentage values like performance_score (automatically formatted as % in UI)
+- Int fieldtype can be used for trial counts and duration in minutes
+- Datetime fieldtype for start_time and end_time (combined date and time)
+- naming_series field should be hidden and read_only, with autoname set to "naming_series:"
+- For Select options, each option is separated by \n newline characters
+- is_submittable: 1 enables submit/cancel workflow states
+- track_changes: 1 for audit trail on transaction documents
+- show_name_in_global_search: 1 makes documents searchable from global search
+- title_field can reference a Link field to show the linked document's name in titles
+- When calculating metrics from child tables, use list comprehensions with conditional checks for safety
 
 ---

@@ -235,7 +235,7 @@
         "Calculated fields: duration_minutes, performance_score, average_response_time",
         "Permissions configured for K9 Handler, Training Supervisor"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US015",
@@ -249,7 +249,7 @@
         "Fields: trial_number (Int, Required), response_time_seconds (Float, Required), result, notes",
         "Result options: Success, Fail, False Alert"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US016",
@@ -263,7 +263,7 @@
         "Fields: aid_type, aid_description, quantity_weight, placement, hide_time_minutes",
         "Aid type options: Narcotic, Explosive, Currency, Article, Decoy, Other"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US017",

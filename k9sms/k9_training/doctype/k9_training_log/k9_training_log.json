@@ -1,0 +1,257 @@
+{
+  "actions": [],
+  "allow_copy": 0,
+  "creation": "2026-01-28 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Document",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "k9_profile",
+    "training_date",
+    "training_type",
+    "specialization",
+    "column_break_1",
+    "start_time",
+    "end_time",
+    "duration_minutes",
+    "section_location",
+    "location",
+    "weather_conditions",
+    "column_break_2",
+    "trainer",
+    "assistant_trainers",
+    "section_results",
+    "performance_score",
+    "average_response_time",
+    "trials_conducted",
+    "trials_successful",
+    "column_break_3",
+    "notes",
+    "section_response_times",
+    "response_times",
+    "section_training_aids",
+    "training_aids"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Naming Series",
+      "options": "TRN-.YYYY.-.#####",
+      "read_only": 1,
+      "hidden": 1
+    },
+    {
+      "fieldname": "k9_profile",
+      "fieldtype": "Link",
+      "label": "K9 Profile",
+      "options": "K9 Profile",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "training_date",
+      "fieldtype": "Date",
+      "label": "Training Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "default": "Today"
+    },
+    {
+      "fieldname": "training_type",
+      "fieldtype": "Select",
+      "label": "Training Type",
+      "options": "Obedience\nAgility\nDetection\nTracking\nPatrol\nSearch & Rescue\nProtection\nPhysical Conditioning\nOther",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "specialization",
+      "fieldtype": "Link",
+      "label": "Specialization",
+      "options": "K9 Specialization"
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "start_time",
+      "fieldtype": "Datetime",
+      "label": "Start Time",
+      "reqd": 1
+    },
+    {
+      "fieldname": "end_time",
+      "fieldtype": "Datetime",
+      "label": "End Time",
+      "reqd": 1
+    },
+    {
+      "fieldname": "duration_minutes",
+      "fieldtype": "Int",
+      "label": "Duration (minutes)",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_location",
+      "fieldtype": "Section Break",
+      "label": "Location & Conditions"
+    },
+    {
+      "fieldname": "location",
+      "fieldtype": "Data",
+      "label": "Location"
+    },
+    {
+      "fieldname": "weather_conditions",
+      "fieldtype": "Data",
+      "label": "Weather Conditions"
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "trainer",
+      "fieldtype": "Link",
+      "label": "Primary Trainer",
+      "options": "Employee"
+    },
+    {
+      "fieldname": "assistant_trainers",
+      "fieldtype": "Text",
+      "label": "Assistant Trainers"
+    },
+    {
+      "fieldname": "section_results",
+      "fieldtype": "Section Break",
+      "label": "Performance Results"
+    },
+    {
+      "fieldname": "performance_score",
+      "fieldtype": "Percent",
+      "label": "Performance Score",
+      "read_only": 1,
+      "precision": "0"
+    },
+    {
+      "fieldname": "average_response_time",
+      "fieldtype": "Float",
+      "label": "Average Response Time (sec)",
+      "read_only": 1,
+      "precision": "2"
+    },
+    {
+      "fieldname": "trials_conducted",
+      "fieldtype": "Int",
+      "label": "Trials Conducted",
+      "read_only": 1
+    },
+    {
+      "fieldname": "trials_successful",
+      "fieldtype": "Int",
+      "label": "Trials Successful",
+      "read_only": 1
+    },
+    {
+      "fieldname": "column_break_3",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Text Editor",
+      "label": "Training Notes"
+    },
+    {
+      "fieldname": "section_response_times",
+      "fieldtype": "Section Break",
+      "label": "Response Times"
+    },
+    {
+      "fieldname": "response_times",
+      "fieldtype": "Table",
+      "label": "Response Times",
+      "options": "K9 Response Time Item"
+    },
+    {
+      "fieldname": "section_training_aids",
+      "fieldtype": "Section Break",
+      "label": "Training Aids Used"
+    },
+    {
+      "fieldname": "training_aids",
+      "fieldtype": "Table",
+      "label": "Training Aids",
+      "options": "K9 Training Aid Log Item"
+    }
+  ],
+  "hide_toolbar": 0,
+  "idx": 0,
+  "image_field": "",
+  "in_create": 0,
+  "in_dialog": 0,
+  "is_submittable": 1,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-01-28 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Training",
+  "name": "K9 Training Log",
+  "naming_rule": "Expression",
+  "autoname": "naming_series:",
+  "naming_series": "TRN-.YYYY.-.#####",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "K9 System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Unit Commander",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Training Supervisor",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Handler",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Auditor",
+      "read": 1
+    }
+  ],
+  "quick_entry": 1,
+  "read_only": 0,
+  "read_only_onload": 0,
+  "show_name_in_global_search": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "k9_profile"
+}

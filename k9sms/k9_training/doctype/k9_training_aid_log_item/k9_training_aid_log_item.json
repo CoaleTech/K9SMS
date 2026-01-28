@@ -1,0 +1,70 @@
+{
+  "actions": [],
+  "allow_copy": 0,
+  "creation": "2026-01-28 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "aid_type",
+    "aid_description",
+    "quantity_weight",
+    "placement",
+    "hide_time_minutes"
+  ],
+  "fields": [
+    {
+      "fieldname": "aid_type",
+      "fieldtype": "Select",
+      "label": "Aid Type",
+      "options": "Narcotic\nExplosive\nCurrency\nArticle\nDecoy\nOther",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "aid_description",
+      "fieldtype": "Data",
+      "label": "Description",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "quantity_weight",
+      "fieldtype": "Data",
+      "label": "Quantity/Weight",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "placement",
+      "fieldtype": "Data",
+      "label": "Placement"
+    },
+    {
+      "fieldname": "hide_time_minutes",
+      "fieldtype": "Int",
+      "label": "Hide Time (min)"
+    }
+  ],
+  "hide_toolbar": 0,
+  "idx": 0,
+  "image_field": "",
+  "in_create": 0,
+  "in_dialog": 0,
+  "is_submittable": 0,
+  "istable": 1,
+  "links": [],
+  "modified": "2026-01-28 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Training",
+  "name": "K9 Training Aid Log Item",
+  "naming_rule": "",
+  "owner": "Administrator",
+  "permissions": [],
+  "quick_entry": 1,
+  "read_only": 0,
+  "read_only_onload": 0,
+  "show_name_in_global_search": 0,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 0
+}

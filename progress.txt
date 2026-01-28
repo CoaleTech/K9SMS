@@ -61,7 +61,7 @@
 - [x] US030: Create K9 Diet Plan doctype
 
 ### Phase 9: Roles and Permissions (Priority 8)
-- [ ] US031: Create all 9 K9 roles
+- [x] US031: Create all 9 K9 roles
 
 ### Phase 10: Workspaces (Priority 9)
 - [ ] US032: Create K9 Management workspace
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 30 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020, US021, US022, US023, US024, US025, US026, US027, US028, US029, US030)
+- Completed: 31 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020, US021, US022, US023, US024, US025, US026, US027, US028, US029, US030, US031)
 - In Progress: 0
-- Remaining: 31
-- Progress: 49%
+- Remaining: 30
+- Progress: 51%
 
 ---
 
@@ -736,4 +736,34 @@
 - Custom buttons in client script: "View Feeding Logs" links to filtered list view, "Create Feeding Log" opens new doc form with pre-filled values
 - frappe.new_doc() can pre-populate fields by passing a dictionary as second argument
 - List view settings can use status from the document for colored indicators
+---
+
+### 2026-01-28 - US031
+- All 9 K9 roles created via migration script (k9sms/patches/create_k9_roles.py)
+- K9 System Manager role with full system administration access
+- K9 Unit Commander role with approval authority
+- K9 Training Supervisor role for training management
+- K9 Veterinarian role with health management access
+- K9 Quartermaster role for logistics management
+- K9 Handler role for field handlers
+- K9 Kennel Technician role for facility management
+- K9 Legal role for incident review
+- K9 Auditor role with read-only access
+- All roles have desk_access: true and is_custom: 1
+- Migration script registered in patches.txt under [pre_model_sync]
+- Roles verified in database: K9 Auditor, K9 Handler, K9 Kennel Technician, K9 Legal, K9 Quartermaster, K9 System Manager, K9 Training Supervisor, K9 Unit Commander, K9 Veterinarian
+- Files: k9sms/patches/__init__.py, k9sms/patches/create_k9_roles.py, k9sms/patches.txt
+
+**Learnings for future iterations:**
+- In Frappe v16, roles can be created via migration scripts in the patches directory
+- The patch format in patches.txt is: app_name.patches.module_name (e.g., k9sms.patches.create_k9_roles)
+- Patches are executed in the order they appear in patches.txt, in the [pre_model_sync] or [post_model_sync] sections
+- [pre_model_sync] patches run before doctypes are migrated, [post_model_sync] runs after
+- The Role doctype has fields: role_name (unique), desk_access, restrict_to_domain, disabled, is_custom, two_factor_auth, home_page
+- When creating roles via migration, check if the role already exists using frappe.db.exists("Role", role_name) to avoid duplicates
+- Role doctype uses autoname: "field:role_name" so the role_name becomes the document name
+- is_custom: 1 marks the role as custom (not part of Frappe core)
+- desk_access: 1 enables access to the desk interface for users with this role
+- Migration scripts can be run manually via bench execute or automatically via bench migrate
+- The patches directory needs an __init__.py file to be a proper Python module
 ---

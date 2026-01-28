@@ -35,7 +35,7 @@
         "Permissions configured for K9 System Manager, K9 Unit Commander, K9 Training Supervisor, K9 Handler",
         "Test by creating a specialization record"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US003",
@@ -118,7 +118,7 @@
         "Fields: aid_name (Data, Required), aid_type, description",
         "Aid type options: Narcotic, Explosive, Currency, Scent Article, Decoy, Other"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US008",

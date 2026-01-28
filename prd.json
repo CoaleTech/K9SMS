@@ -53,7 +53,7 @@
         "Permissions configured",
         "Test by creating a facility record"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US004",

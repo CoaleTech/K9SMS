@@ -17,13 +17,13 @@
 - Implementation checklist created (K9SMS_IMPLEMENTATION_CHECKLIST.md)
 
 ### Phase 2: Master Data Doctypes (Priority 1-2)
-- [ ] US001: Create K9 Breed doctype
-- [ ] US002: Create K9 Specialization doctype
-- [ ] US003: Create K9 Kennel Facility doctype
+- [x] US001: Create K9 Breed doctype
+- [x] US002: Create K9 Specialization doctype
+- [x] US003: Create K9 Kennel Facility doctype
 - [ ] US004: Create Veterinary Provider doctype
 - [ ] US005: Create K9 Vaccine Type doctype
 - [ ] US006: Create K9 Specialization Item child doctype
-- [ ] US007: Create K9 Training Aid Item child doctype
+- [x] US007: Create K9 Training Aid Item child doctype
 
 ### Phase 3: Core Doctypes (Priority 2)
 - [ ] US008: Create K9 Profile doctype (CORE - 600+ lines)
@@ -177,9 +177,29 @@
 
 ---
 
+### 2026-01-28 - US003
+- K9 Kennel Facility doctype created (k9sms/k9_management/doctype/k9_kennel_facility/)
+- All fields: facility_name, facility_type, capacity, status, warehouse, address, geolocation, contact_person, contact_phone
+- Facility type options: Primary Kennel, Field Kennel, Veterinary Facility, Training Center, Temporary Housing
+- Status options: Active, Inactive, Under Maintenance (default: Active)
+- Warehouse link to ERPNext Warehouse doctype for inventory tracking
+- Geolocation field for GPS coordinates
+- Contact phone with Phone validation
+- Permissions for K9 System Manager, Unit Commander, Quartermaster, Handler
+
+**Learnings for future iterations:**
+- Module folder is `k9_management` not `k9_management_system` - this is the actual module directory name
+- The field_order array must match the order of fields definition in the JSON
+- capacity is an Int fieldtype (not Float) for whole number values
+- Geolocation fieldtype is used for GPS coordinates
+- Phone validation on Data fieldtype is set via `options: "Phone"`
+- Link fieldtype to "Warehouse" connects to ERPNext's Warehouse doctype
+
+---
+
 ## Statistics
 - Total Stories: 61
-- Completed: 3 (US001, US002, US007)
+- Completed: 4 (US001, US002, US003, US007)
 - In Progress: 0
-- Remaining: 58
-- Progress: 5%
+- Remaining: 57
+- Progress: 7%

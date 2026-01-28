@@ -1,0 +1,975 @@
+{
+  "projectName": "K9 Management System",
+  "branchName": "feature/k9sms-full-implementation",
+  "userStories": [
+    {
+      "id": "US001",
+      "priority": 1,
+      "title": "Create K9 Breed doctype",
+      "description": "Implement the K9 Breed master data doctype with fields for breed characteristics, health considerations, and working characteristics as specified in K9SMS.md lines 521-652",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_management_system/doctype/k9_breed/",
+        "Module set to 'K9 Management'",
+        "Naming rule: 'By fieldname' with autoname 'field:breed_name'",
+        "All 13 fields implemented: breed_name, breed_group, average_lifespan_years, typical_service_years, physical characteristics, health considerations, working characteristics",
+        "Breed group options: Herding, Working, Sporting, Hound, Terrier, Toy, Non-Sporting, Mixed",
+        "Permissions configured for K9 System Manager, K9 Unit Commander, K9 Veterinarian, K9 Handler",
+        "Track changes enabled",
+        "Sort field: 'creation desc'",
+        "Test by creating a breed record via desk"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US002",
+      "priority": 1,
+      "title": "Create K9 Specialization doctype",
+      "description": "Implement the K9 Specialization master data doctype for K9 training specialties as specified in K9SMS.md lines 655-775",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_training/doctype/k9_specialization/",
+        "Module set to 'K9 Training'",
+        "Naming rule: 'By fieldname' with autoname 'field:specialization_name'",
+        "Fields: specialization_name, specialization_code, category, certifying_body, certification_validity_months, training requirements, training_aids table",
+        "Category options: Detection, Patrol, Tracking, Search & Rescue, Protection, Other",
+        "Child table K9 Training Aid Item linked",
+        "Permissions configured for K9 System Manager, K9 Unit Commander, K9 Training Supervisor, K9 Handler",
+        "Test by creating a specialization record"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US003",
+      "priority": 1,
+      "title": "Create K9 Kennel Facility doctype",
+      "description": "Implement the K9 Kennel Facility doctype for housing facility management as specified in K9SMS.md lines 778-888",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_management_system/doctype/k9_kennel_facility/",
+        "Module set to 'K9 Management'",
+        "Naming rule: 'By fieldname' with autoname 'field:facility_name'",
+        "Fields: facility_name, facility_type, capacity, status, warehouse link, address, geolocation, contact_person, contact_phone",
+        "Facility type options: Primary Kennel, Field Kennel, Veterinary Facility, Training Center, Temporary Housing",
+        "Status options: Active, Inactive, Under Maintenance",
+        "Warehouse link to ERPNext Warehouse doctype",
+        "Permissions configured",
+        "Test by creating a facility record"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US004",
+      "priority": 1,
+      "title": "Create Veterinary Provider doctype",
+      "description": "Implement the Veterinary Provider doctype for veterinary service management as specified in K9SMS.md lines 891-1015",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_health/doctype/veterinary_provider/",
+        "Module set to 'K9 Health'",
+        "Naming rule: 'By fieldname' with autoname 'field:provider_name'",
+        "Fields: provider_name, provider_type, license_number, is_approved, is_emergency, contact information, services",
+        "Provider type options: Veterinary Clinic, Animal Hospital, Emergency Vet, Mobile Vet, Specialist",
+        "Phone fields use Phone validation",
+        "Email field uses Email validation",
+        "Geolocation field for GPS coordinates",
+        "Permissions configured",
+        "Test by creating a provider record"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US005",
+      "priority": 1,
+      "title": "Create K9 Vaccine Type doctype",
+      "description": "Implement the K9 Vaccine Type master data doctype as specified in K9SMS.md lines 1018-1091",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_health/doctype/k9_vaccine_type/",
+        "Module set to 'K9 Health'",
+        "Naming rule: 'By fieldname' with autoname 'field:vaccine_name'",
+        "Fields: vaccine_name, vaccine_code, category, validity_months, reminder_days_before, description",
+        "Category options: Core, Non-Core, Required by Law",
+        "validity_months default: 12",
+        "reminder_days_before default: 30",
+        "Permissions configured",
+        "Test by creating a vaccine type record"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US006",
+      "priority": 2,
+      "title": "Create K9 Specialization Item child doctype",
+      "description": "Implement the K9 Specialization Item child table doctype for multi-select specializations as specified in K9SMS.md lines 2392-2404",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_management_system/doctype/k9_specialization_item/",
+        "istable: 1",
+        "Module set to 'K9 Management'",
+        "Fields: specialization (Link to K9 Specialization, Required)",
+        "Used in K9 Breed doctype's suitable_specializations field"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US007",
+      "priority": 2,
+      "title": "Create K9 Training Aid Item child doctype",
+      "description": "Implement the K9 Training Aid Item child table doctype as specified in K9SMS.md lines 2407-2430",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_training/doctype/k9_training_aid_item/",
+        "istable: 1",
+        "Module set to 'K9 Training'",
+        "Fields: aid_name (Data, Required), aid_type, description",
+        "Aid type options: Narcotic, Explosive, Currency, Scent Article, Decoy, Other"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US008",
+      "priority": 2,
+      "title": "Create K9 Profile doctype (Core)",
+      "description": "Implement the K9 Profile doctype - the central entity of the system with 600+ lines of specification as specified in K9SMS.md lines 1096-1694",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_management_system/doctype/k9_profile/",
+        "Module set to 'K9 Management'",
+        "Naming rule: Expression 'K9-.YYYY.-.#####'",
+        "Image field: k9_photo",
+        "Title field: call_name",
+        "Search fields: k9_name, call_name, microchip_id",
+        "All tabs implemented: Identity, Lifecycle, Assignment, Health, Training, Documents, Statistics",
+        "Key identity fields: k9_name, call_name, breed, sex, microchip_id (15-digit ISO, unique)",
+        "Lifecycle fields: date_of_birth, current_age (read-only calculated), status (with tracking),
+        "Assignment fields: current_handler, backup_handler, department, home_kennel, primary_specialization",
+        "Health fields: current_weight_kg, health_status, health_alert_level (all read-only)",
+        "Training fields: html_training_summary, total_training_hours (read-only)",
+        "V16 features: sidebar_position: right, enable_tab_urls: true",
+        "Data masking: microchip_id (exempt: System Manager, Unit Commander, Veterinarian)",
+        "Permissions configured for all 9 roles",
+        "Test by creating a K9 profile record"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US009",
+      "priority": 2,
+      "title": "Create K9 Profile Specialization child doctype",
+      "description": "Implement the K9 Profile Specialization child table doctype as specified in K9SMS.md lines 1995-2030",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_management_system/doctype/k9_profile_specialization/",
+        "istable: 1",
+        "Module set to 'K9 Management'",
+        "Fields: specialization (Link to K9 Specialization, Required), proficiency_level, certified, certification_date, certification_expiry",
+        "Proficiency level options: Beginner, Intermediate, Advanced, Expert",
+        "Used in K9 Profile's specializations table field"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US010",
+      "priority": 2,
+      "title": "Create K9 Handler Assignment doctype",
+      "description": "Implement the K9 Handler Assignment doctype for tracking K9-handler assignments as specified in K9SMS.md lines 1697-1803",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_management_system/doctype/k9_handler_assignment/",
+        "Module set to 'K9 Management'",
+        "Naming rule: Expression 'ASSIGN-.YYYY.-.#####'",
+        "is_submittable: Yes",
+        "Fields: k9_profile (Link, Required), handler (Link to Employee, Required), assignment_type, from_date, to_date, is_active (read-only), reason, approved_by, notes",
+        "Assignment type options: Primary, Backup, Temporary, Training",
+        "from_date default: Today",
+        "is_active default: 1",
+        "Permissions configured",
+        "Test by creating an assignment record"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US011",
+      "priority": 3,
+      "title": "Create K9 Medication Item child doctype",
+      "description": "Implement the K9 Medication Item child table doctype as specified in K9SMS.md lines 2033-2067",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_health/doctype/k9_medication_item/",
+        "istable: 1",
+        "Module set to 'K9 Health'",
+        "Fields: medication_name, dosage, frequency, duration_days, instructions"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US012",
+      "priority": 3,
+      "title": "Create K9 Medical Cost Item child doctype",
+      "description": "Implement the K9 Medical Cost Item child table doctype as specified in K9SMS.md lines 2070-2101",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_health/doctype/k9_medical_cost_item/",
+        "istable: 1",
+        "Module set to 'K9 Health'",
+        "Fields: description, quantity (default: 1), rate, amount (read-only calculated)",
+        "amount calculation: quantity * rate"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US013",
+      "priority": 3,
+      "title": "Create K9 Diet Supplement Item child doctype",
+      "description": "Implement the K9 Diet Supplement Item child table doctype as specified in K9SMS.md lines 2359-2389",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_logistics/doctype/k9_diet_supplement_item/",
+        "istable: 1",
+        "Module set to 'K9 Logistics'",
+        "Fields: supplement_item (Link to Item, Required), daily_amount, frequency, notes",
+        "Frequency options: Daily, Twice Daily, Weekly, As Needed"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US014",
+      "priority": 4,
+      "title": "Create K9 Training Log doctype",
+      "description": "Implement the K9 Training Log doctype for tracking training sessions (referenced but not fully defined in K9SMS.md)",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_training/doctype/k9_training_log/",
+        "Module set to 'K9 Training'",
+        "Naming rule: Expression 'TRN-.YYYY.-.#####'",
+        "is_submittable: Yes",
+        "Required fields: k9_profile (Link), training_date, training_type, start_time, end_time",
+        "Child tables: response_times (K9 Response Time Item), training_aids (K9 Training Aid Log Item)",
+        "Calculated fields: duration_minutes, performance_score, average_response_time",
+        "Permissions configured for K9 Handler, Training Supervisor"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US015",
+      "priority": 4,
+      "title": "Create K9 Response Time Item child doctype",
+      "description": "Implement the K9 Response Time Item child table doctype as specified in K9SMS.md lines 2141-2171",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_training/doctype/k9_response_time_item/",
+        "istable: 1",
+        "Module set to 'K9 Training'",
+        "Fields: trial_number (Int, Required), response_time_seconds (Float, Required), result, notes",
+        "Result options: Success, Fail, False Alert"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US016",
+      "priority": 4,
+      "title": "Create K9 Training Aid Log Item child doctype",
+      "description": "Implement the K9 Training Aid Log Item child table doctype as specified in K9SMS.md lines 2104-2138",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_training/doctype/k9_training_aid_log_item/",
+        "istable: 1",
+        "Module set to 'K9 Training'",
+        "Fields: aid_type, aid_description, quantity_weight, placement, hide_time_minutes",
+        "Aid type options: Narcotic, Explosive, Currency, Article, Decoy, Other"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US017",
+      "priority": 4,
+      "title": "Create K9 Certification doctype",
+      "description": "Implement the K9 Certification doctype for tracking K9 certifications (referenced but not fully defined in K9SMS.md)",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_training/doctype/k9_certification/",
+        "Module set to 'K9 Training'",
+        "Naming rule: Expression 'CERT-.YYYY.-.#####'",
+        "is_submittable: Yes",
+        "Required fields: k9_profile (Link), specialization (Link), certification_date, expiry_date, certifying_body",
+        "Calculated fields: days_until_expiry, status",
+        "Status options: Valid, Expiring Soon, Expired",
+        "Permissions configured"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US018",
+      "priority": 5,
+      "title": "Create K9 Medical Record doctype",
+      "description": "Implement the K9 Medical Record doctype for veterinary visits (referenced but not fully defined in K9SMS.md)",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_health/doctype/k9_medical_record/",
+        "Module set to 'K9 Health'",
+        "Naming rule: Expression 'MED-.YYYY.-.#####'",
+        "is_submittable: Yes",
+        "Required fields: k9_profile (Link), visit_date, veterinary_provider (Link), visit_type",
+        "Child tables: medications (K9 Medication Item), cost_items (K9 Medical Cost Item)",
+        "Calculated field: total_cost",
+        "Permissions configured for K9 Handler, Veterinarian"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US019",
+      "priority": 5,
+      "title": "Create K9 Weight Log doctype",
+      "description": "Implement the K9 Weight Log doctype for tracking K9 weight (referenced but not fully defined in K9SMS.md)",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_health/doctype/k9_weight_log/",
+        "Module set to 'K9 Health'",
+        "Naming rule: Expression 'WGHT-.YYYY.-.#####'",
+        "is_submittable: Yes",
+        "Required fields: k9_profile (Link), log_date, weight_kg",
+        "Calculated fields: weight_change_kg, weight_change_percent",
+        "Permissions configured"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US020",
+      "priority": 5,
+      "title": "Create K9 Medical Leave doctype",
+      "description": "Implement the K9 Medical Leave doctype for tracking medical leave periods (referenced in workflow at K9SMS.md lines 2623-2724)",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_health/doctype/k9_medical_leave/",
+        "Module set to 'K9 Health'",
+        "Naming rule: Expression 'MLV-.YYYY.-.#####'",
+        "is_submittable: Yes",
+        "Required fields: k9_profile (Link), from_date, reason",
+        "Fields: to_date, veterinary_provider (Link), return_condition, notes",
+        "Workflow state enabled",
+        "Permissions configured"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US021",
+      "priority": 6,
+      "title": "Create K9 Deployment doctype",
+      "description": "Implement the K9 Deployment doctype for tracking operational deployments (referenced but not fully defined in K9SMS.md)",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_operations/doctype/k9_deployment/",
+        "Module set to 'K9 Operations'",
+        "Naming rule: Expression 'DEP-.YYYY.-.#####'",
+        "is_submittable: Yes",
+        "Required fields: k9_profile (Link), start_datetime, deployment_type, location",
+        "Fields: end_datetime, handler (Link to Employee), incident_number, use_of_force, bite_incident",
+        "Calculated field: duration_minutes",
+        "Child table: detections (K9 Detection Item)",
+        "Permissions configured for K9 Handler"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US022",
+      "priority": 6,
+      "title": "Create K9 Detection Item child doctype",
+      "description": "Implement the K9 Detection Item child table doctype as specified in K9SMS.md lines 2174-2209",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_operations/doctype/k9_detection_item/",
+        "istable: 1",
+        "Module set to 'K9 Operations'",
+        "Fields: item_type, item_description, quantity, estimated_value, location_found",
+        "Item type options: Narcotic, Explosive, Currency, Firearm, Contraband, Article, Other"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US023",
+      "priority": 6,
+      "title": "Create K9 Incident Report doctype",
+      "description": "Implement the K9 Incident Report doctype for documenting incidents (workflow defined at K9SMS.md lines 2545-2621)",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_operations/doctype/k9_incident_report/",
+        "Module set to 'K9 Operations'",
+        "Naming rule: Expression 'INC-.YYYY.-.#####'",
+        "is_submittable: Yes",
+        "Required fields: k9_profile (Link), incident_date, incident_type, location",
+        "Child tables: parties (K9 Incident Party), injuries (K9 Incident Injury), witnesses (K9 Incident Witness), actions (K9 Incident Action)",
+        "Workflow state field enabled",
+        "Permissions configured"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US024",
+      "priority": 6,
+      "title": "Create K9 Incident Party child doctype",
+      "description": "Implement the K9 Incident Party child table doctype as specified in K9SMS.md lines 2212-2240",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_operations/doctype/k9_incident_party/",
+        "istable: 1",
+        "Module set to 'K9 Operations'",
+        "Fields: party_type, name, contact_info, description",
+        "Party type options: Suspect, Victim, Witness, Officer, Other"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US025",
+      "priority": 6,
+      "title": "Create K9 Incident Injury child doctype",
+      "description": "Implement the K9 Incident Injury child table doctype as specified in K9SMS.md lines 2243-2280",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_operations/doctype/k9_incident_injury/",
+        "istable: 1",
+        "Module set to 'K9 Operations'",
+        "Fields: injured_party, injury_type, body_location, severity, treatment_provided",
+        "Injured party options: Suspect, Handler, K9, Public, Other",
+        "Severity options: Minor, Moderate, Serious, Critical"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US026",
+      "priority": 6,
+      "title": "Create K9 Incident Witness child doctype",
+      "description": "Implement the K9 Incident Witness child table doctype as specified in K9SMS.md lines 2283-2316",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_operations/doctype/k9_incident_witness/",
+        "istable: 1",
+        "Module set to 'K9 Operations'",
+        "Fields: witness_name (Required), contact_phone, contact_email, relationship, statement_obtained"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US027",
+      "priority": 6,
+      "title": "Create K9 Incident Action child doctype",
+      "description": "Implement the K9 Incident Action child table doctype as specified in K9SMS.md lines 2319-2356",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_operations/doctype/k9_incident_action/",
+        "istable: 1",
+        "Module set to 'K9 Operations'",
+        "Fields: action_description (Required), assigned_to, due_date, status, completion_date",
+        "Status options: Pending, In Progress, Completed"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US028",
+      "priority": 7,
+      "title": "Create K9 Vehicle doctype",
+      "description": "Implement the K9 Vehicle doctype for fleet management as specified in K9SMS.md lines 1832-1990",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_logistics/doctype/k9_vehicle/",
+        "Module set to 'K9 Logistics'",
+        "Naming rule: 'By fieldname' with autoname 'field:vehicle_id'",
+        "Fields: vehicle_id (Required, Unique), vehicle_type, make, model, year, license_plate, vin, status",
+        "Vehicle type options: SUV, Sedan, Van, Truck, Motorcycle, Other",
+        "K9-specific fields: has_k9_compartment (default: 1), heat_alarm_installed, remote_door_release",
+        "Assigned to: assigned_handler (Link to Employee)",
+        "Monitoring fields: gps_tracker_id, temp_sensor_id, current_temperature (read-only), last_location (read-only)",
+        "Maintenance fields: last_sanitization, next_maintenance_due",
+        "Permissions configured"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US029",
+      "priority": 7,
+      "title": "Create K9 Feeding Log doctype",
+      "description": "Implement the K9 Feeding Log doctype for tracking meals (partial definition at K9SMS.md lines 1808-1829)",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_logistics/doctype/k9_feeding_log/",
+        "Module set to 'K9 Logistics'",
+        "Naming rule: Expression 'FEED-.YYYY.-.#####'",
+        "is_submittable: Yes",
+        "Required fields: k9_profile (Link), feeding_date, meal_time",
+        "Fields: diet_plan (Link), food_item, planned_amount_grams, actual_amount_grams, notes",
+        "Inventory fields: warehouse (Link to Warehouse), stock_entry (Link, read-only)",
+        "Permissions configured for K9 Handler, Kennel Technician"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US030",
+      "priority": 7,
+      "title": "Create K9 Diet Plan doctype",
+      "description": "Implement the K9 Diet Plan doctype for nutrition management (referenced but not fully defined in K9SMS.md)",
+      "acceptanceCriteria": [
+        "Doctype created at k9sms/k9_logistics/doctype/k9_diet_plan/",
+        "Module set to 'K9 Logistics'",
+        "Naming rule: Expression 'DIET-.YYYY.-.#####'",
+        "is_submittable: Yes",
+        "Required fields: k9_profile (Link), plan_name, start_date, meals_per_day",
+        "Child table: supplements (K9 Diet Supplement Item)",
+        "Fields: end_date, daily_calories, special_instructions",
+        "Permissions configured"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US031",
+      "priority": 8,
+      "title": "Create all 9 K9 roles",
+      "description": "Create all 9 K9 roles with proper permissions as specified in K9SMS.md lines 78-218",
+      "acceptanceCriteria": [
+        "K9 System Manager role with all permissions",
+        "K9 Unit Commander role with approval authority",
+        "K9 Training Supervisor role for training management",
+        "K9 Veterinarian role with data masking for medical notes",
+        "K9 Quartermaster role for logistics",
+        "K9 Handler role with mobile optimization",
+        "K9 Kennel Technician role",
+        "K9 Legal role for incident review",
+        "K9 Auditor role with read-only access",
+        "All roles have desk_access: true",
+        "V16 features applied (can_clone_roles, data_masking, etc.)"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US032",
+      "priority": 9,
+      "title": "Create K9 Management workspace",
+      "description": "Create the K9 Management workspace as specified in K9SMS.md lines 234-322",
+      "acceptanceCriteria": [
+        "Workspace created with icon: shield, color: #1E3A5F",
+        "Module: K9 Management",
+        "Public: Yes",
+        "Shortcuts: K9 Profiles, Assignments, Unit Readiness report",
+        "Links organized in cards: Master Data, Reports & Analytics",
+        "Chart: K9 Status Distribution (Donut)",
+        "Number cards: Active K9s, On Medical Leave",
+        "Links to doctypes: K9 Profile, K9 Breed, K9 Kennel Facility, K9 Handler Assignment"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US033",
+      "priority": 9,
+      "title": "Create K9 Health workspace",
+      "description": "Create the K9 Health workspace as specified in K9SMS.md lines 324-379",
+      "acceptanceCriteria": [
+        "Workspace created with icon: heart, color: #2E7D32",
+        "Module: K9 Health",
+        "Public: Yes",
+        "Shortcuts: Medical Records, Weight Logs, Health Summary report",
+        "Links: Medical Management (K9 Medical Record, Weight Log, Medical Leave, Veterinary Provider), Configuration (K9 Vaccine Type)"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US034",
+      "priority": 9,
+      "title": "Create K9 Training workspace",
+      "description": "Create the K9 Training workspace as specified in K9SMS.md lines 382-429",
+      "acceptanceCriteria": [
+        "Workspace created with icon: graduation-cap, color: #F57C00",
+        "Module: K9 Training",
+        "Public: Yes",
+        "Shortcuts: Training Logs, Certifications, Compliance Report",
+        "Links: Training Records (K9 Training Log, K9 Certification), Configuration (K9 Specialization)"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US035",
+      "priority": 9,
+      "title": "Create K9 Operations workspace",
+      "description": "Create the K9 Operations workspace as specified in K9SMS.md lines 432-453",
+      "acceptanceCriteria": [
+        "Workspace created with icon: map-pin, color: #C62828",
+        "Module: K9 Operations",
+        "Public: Yes",
+        "Shortcuts: Deployments, Incidents, Statistics report"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US036",
+      "priority": 9,
+      "title": "Create K9 Logistics workspace",
+      "description": "Create the K9 Logistics workspace as specified in K9SMS.md lines 456-477",
+      "acceptanceCriteria": [
+        "Workspace created with icon: package, color: #6A1B9A",
+        "Module: K9 Logistics",
+        "Public: Yes",
+        "Shortcuts: Feeding Logs, Diet Plans, Vehicles"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US037",
+      "priority": 9,
+      "title": "Create K9 Handler App workspace (private)",
+      "description": "Create the private K9 Handler App workspace as specified in K9SMS.md lines 480-491",
+      "acceptanceCriteria": [
+        "Workspace created with icon: user",
+        "Module: K9 Management",
+        "Public: No, is_private: Yes",
+        "Restrict to role: K9 Handler",
+        "V16 config: mobile_optimized: true",
+        "For user: Yes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US038",
+      "priority": 10,
+      "title": "Add K9 Profile - Calculate Age server script",
+      "description": "Implement the K9 Profile age calculation server script as specified in K9SMS.md lines 2449-2454",
+      "acceptanceCriteria": [
+        "Server script created in k9sms/k9_management_system/server_script/",
+        "Event: Before Save on K9 Profile",
+        "Calculates current_age from date_of_birth (years and months)",
+        "Calculates total_service_days from date_acquired",
+        "Tracks status changes (status_changed_on, status_changed_by)",
+        "Updates K9 Profile fields accordingly"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US039",
+      "priority": 10,
+      "title": "Add K9 Weight Log - Calculate Variance server script",
+      "description": "Implement the K9 Weight Log variance calculation server script as specified in K9SMS.md lines 2457-2462",
+      "acceptanceCriteria": [
+        "Server script created",
+        "Event: Before Save on K9 Weight Log",
+        "Fetches previous weight log entry",
+        "Calculates weight_change_kg",
+        "Calculates weight_change_percent",
+        "Updates K9 Weight Log fields",
+        "Updates K9 Profile current_weight_kg field"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US040",
+      "priority": 10,
+      "title": "Add K9 Training Log - Calculate Metrics server script",
+      "description": "Implement the K9 Training Log metrics calculation server script as specified in K9SMS.md lines 2465-2470",
+      "acceptanceCriteria": [
+        "Server script created",
+        "Event: Before Save on K9 Training Log",
+        "Calculates duration_minutes from start_time and end_time",
+        "Calculates performance_score (trials_successful / trials_conducted)",
+        "Calculates average_response_time from response_times child table",
+        "Updates K9 Training Log fields"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US041",
+      "priority": 10,
+      "title": "Add K9 Deployment - Calculate Duration server script",
+      "description": "Implement the K9 Deployment duration calculation server script as specified in K9SMS.md lines 2473-2478",
+      "acceptanceCriteria": [
+        "Server script created",
+        "Event: Before Save on K9 Deployment",
+        "Calculates duration_minutes from start_datetime and end_datetime",
+        "Sets incident_report_required if use_of_force or bite_incident",
+        "Updates K9 Deployment fields"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US042",
+      "priority": 10,
+      "title": "Add K9 Certification - Update Status server script",
+      "description": "Implement the K9 Certification status update server script as specified in K9SMS.md lines 2481-2486",
+      "acceptanceCriteria": [
+        "Server script created",
+        "Event: Before Save on K9 Certification",
+        "Calculates days_until_expiry from expiry_date",
+        "Updates status: Expired (< 0 days), Expiring Soon (≤ 30 days), Valid (> 30 days)",
+        "Updates K9 Profile certification_status field"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US043",
+      "priority": 10,
+      "title": "Add K9 Feeding Log - Prefill Diet server script",
+      "description": "Implement the K9 Feeding Log diet prefill server script as specified in K9SMS.md lines 2489-2494",
+      "acceptanceCriteria": [
+        "Server script created",
+        "Event: Before Insert on K9 Feeding Log",
+        "Fetches active diet plan for K9",
+        "Prefills diet_plan, food_item, planned_amount_grams",
+        "Calculates meal portion based on meals_per_day",
+        "Updates K9 Feeding Log fields"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US044",
+      "priority": 10,
+      "title": "Add K9 Medical Record - Calculate Costs server script",
+      "description": "Implement the K9 Medical Record cost calculation server script as specified in K9SMS.md lines 2497-2502",
+      "acceptanceCriteria": [
+        "Server script created",
+        "Event: Before Save on K9 Medical Record",
+        "Calculates line item amounts (quantity * rate)",
+        "Sums total_cost from cost_items child table",
+        "Updates K9 Medical Record total_cost field"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US045",
+      "priority": 11,
+      "title": "Configure K9 Incident Report Workflow",
+      "description": "Implement the K9 Incident Report workflow as specified in K9SMS.md lines 2545-2621",
+      "acceptanceCriteria": [
+        "Workflow created for K9 Incident Report doctype",
+        "Active: Yes",
+        "Workflow state field: workflow_state",
+        "States: Draft, Pending Commander Review, Pending Legal Review, Closed, Rejected",
+        "Transitions configured with proper role permissions",
+        "Document status transitions properly",
+        "Submit for Review: Draft → Pending Commander Review (K9 Handler)",
+        "Approve: Pending Commander Review → Pending Legal Review (K9 Unit Commander)",
+        "Approve and Close: Pending Commander Review → Closed (K9 Unit Commander)",
+        "Reject: Pending Commander Review → Rejected (K9 Unit Commander)",
+        "Approve and Close: Pending Legal Review → Closed (K9 Legal)",
+        "Reject: Pending Legal Review → Rejected (K9 Legal)",
+        "Resubmit: Rejected → Pending Commander Review (K9 Handler)"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US046",
+      "priority": 11,
+      "title": "Configure K9 Medical Leave Workflow",
+      "description": "Implement the K9 Medical Leave workflow as specified in K9SMS.md lines 2623-2724",
+      "acceptanceCriteria": [
+        "Workflow created for K9 Medical Leave doctype",
+        "Active: Yes",
+        "Workflow state field: workflow_state",
+        "States: Pending, Approved, Active, Completed, Cancelled",
+        "Transitions configured with proper role permissions",
+        "K9 Handler and K9 Veterinarian can edit in Pending and Cancelled states",
+        "K9 Veterinarian can edit in Active state",
+        "No edits allowed in Approved and Completed states"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US047",
+      "priority": 12,
+      "title": "Create K9 Training Compliance Report",
+      "description": "Implement the K9 Training Compliance Report as specified in K9SMS.md lines 2728-2732",
+      "acceptanceCriteria": [
+        "Script report created",
+        "Ref DocType: K9 Training Log",
+        "Module: K9 Training",
+        "Report shows training hours by K9 and specialization",
+        "Shows compliance status vs required monthly hours",
+        "Filters: K9, date range, specialization",
+        "Added to K9 Training workspace"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US048",
+      "priority": 12,
+      "title": "Create K9 Deployment Statistics Report",
+      "description": "Implement the K9 Deployment Statistics Report as specified in K9SMS.md lines 2734-2738",
+      "acceptanceCriteria": [
+        "Script report created",
+        "Ref DocType: K9 Deployment",
+        "Module: K9 Operations",
+        "Report shows deployment statistics by K9",
+        "Shows total deployments, total hours, success rate",
+        "Filters: K9, date range, deployment type",
+        "Added to K9 Operations workspace"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US049",
+      "priority": 12,
+      "title": "Create K9 Health Summary Report",
+      "description": "Implement the K9 Health Summary Report as specified in K9SMS.md lines 2740-2744",
+      "acceptanceCriteria": [
+        "Script report created",
+        "Ref DocType: K9 Profile",
+        "Module: K9 Health",
+        "Report shows health overview of all K9s",
+        "Shows weight trends, vaccination status, health alerts",
+        "Filters: K9, health status, date range",
+        "Added to K9 Health workspace"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US050",
+      "priority": 12,
+      "title": "Create K9 Certification Status Report",
+      "description": "Implement the K9 Certification Status Report as specified in K9SMS.md lines 2746-2750",
+      "acceptanceCriteria": [
+        "Script report created",
+        "Ref DocType: K9 Certification",
+        "Module: K9 Training",
+        "Report shows all certifications with expiry status",
+        "Highlights expiring and expired certifications",
+        "Filters: K9, specialization, certification status",
+        "Added to K9 Training workspace"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US051",
+      "priority": 12,
+      "title": "Create K9 Unit Readiness Report",
+      "description": "Implement the K9 Unit Readiness Report as referenced in K9SMS.md workspace specifications",
+      "acceptanceCriteria": [
+        "Query report created",
+        "Module: K9 Management",
+        "Report shows overall unit readiness",
+        "Shows active K9 count, on medical leave, available for deployment",
+        "Drill-down to individual K9 status",
+        "Added to K9 Management workspace"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US052",
+      "priority": 12,
+      "title": "Create K9 Service Statistics Report",
+      "description": "Implement the K9 Service Statistics Report as referenced in K9SMS.md workspace specifications",
+      "acceptanceCriteria": [
+        "Query report created",
+        "Module: K9 Management",
+        "Report shows service statistics by K9",
+        "Shows total deployments, positive alerts, apprehensions, success rate",
+        "Filters: K9, date range",
+        "Added to K9 Management workspace"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US053",
+      "priority": 12,
+      "title": "Create K9 Court Pack Generator Print Format",
+      "description": "Implement the K9 Court Pack print format as specified in K9SMS.md lines 2779-2783",
+      "acceptanceCriteria": [
+        "Print format created for K9 Profile",
+        "Standard: Yes",
+        "Description: Court testimony documentation package",
+        "V16 Chrome PDF rendering enabled",
+        "Includes K9 profile information, training records, certifications",
+        "Available from K9 Profile form"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US054",
+      "priority": 12,
+      "title": "Create K9 Emergency Medical Card Print Format",
+      "description": "Implement the K9 Emergency Medical Card print format as specified in K9SMS.md lines 2786-2789",
+      "acceptanceCriteria": [
+        "Print format created for K9 Profile",
+        "Standard: Yes",
+        "Description: Emergency medical info card",
+        "Compact format suitable for printing/laminating",
+        "Includes K9 name, microchip ID, medical alerts, emergency contacts",
+        "Available from K9 Profile form"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US055",
+      "priority": 12,
+      "title": "Create K9 Training Certificate Print Format",
+      "description": "Implement the K9 Training Certificate print format as specified in K9SMS.md lines 2792-2795",
+      "acceptanceCriteria": [
+        "Print format created for K9 Certification",
+        "Standard: Yes",
+        "Description: Formal certification document",
+        "Professional certificate layout",
+        "Includes K9 info, specialization, certification details, signatures",
+        "Available from K9 Certification form"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US056",
+      "priority": 13,
+      "title": "Configure K9 Certification Expiring Notification",
+      "description": "Implement the K9 Certification Expiring notification as specified in K9SMS.md lines 2800-2803",
+      "acceptanceCriteria": [
+        "Notification created for K9 Certification doctype",
+        "Event: Days Before",
+        "Days in Advance: 30",
+        "Sends notification to handler and training supervisor",
+        "Message includes K9 name, certification, expiry date",
+        "Test notification triggers"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US057",
+      "priority": 13,
+      "title": "Configure K9 Vaccination Due Notification",
+      "description": "Implement the K9 Vaccination Due notification as specified in K9SMS.md lines 2806-2810",
+      "acceptanceCriteria": [
+        "Notification created for K9 Profile doctype",
+        "Event: Days Before",
+        "Date Field: next_vaccination_due",
+        "Days in Advance: 7",
+        "Sends notification to handler and kennel technician",
+        "Message includes K9 name, vaccination due date",
+        "Test notification triggers"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US058",
+      "priority": 13,
+      "title": "Configure K9 Incident Report Submitted Notification",
+      "description": "Implement the K9 Incident Report Submitted notification as specified in K9SMS.md lines 2813-2815",
+      "acceptanceCriteria": [
+        "Notification created for K9 Incident Report doctype",
+        "Event: New",
+        "Sends notification to K9 Unit Commander and K9 Legal",
+        "Message includes K9 name, incident type, date",
+        "Test notification triggers"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US059",
+      "priority": 13,
+      "title": "Configure K9 Weight Alert Notification",
+      "description": "Implement the K9 Weight Alert notification as specified in K9SMS.md lines 2818-2822",
+      "acceptanceCriteria": [
+        "Notification created for K9 Weight Log doctype",
+        "Event: New",
+        "Condition: abs(doc.weight_change_percent or 0) > 5",
+        "Sends notification to handler and veterinarian",
+        "Message includes K9 name, weight change percentage",
+        "Test notification triggers"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US060",
+      "priority": 14,
+      "title": "Create K9 SMS API endpoints",
+      "description": "Implement the K9 SMS API endpoints as specified in K9SMS.md lines 2758-2723",
+      "acceptanceCriteria": [
+        "API endpoint: get_k9_dashboard_data (GET) - returns dashboard statistics",
+        "API endpoint: log_feeding (POST) - mobile handler app feeding log",
+        "API endpoint: start_deployment (POST) - start a deployment",
+        "API endpoint: end_deployment (POST) - end a deployment",
+        "API endpoint: get_k9_emergency_card (GET, Allow Guest) - emergency card for first responders",
+        "API endpoint: get_unit_readiness_dashboard (GET) - unit readiness statistics",
+        "All endpoints in k9sms/k9_management_system/api/",
+        "Proper authentication and permissions"
+      ],
+      "passes": false
+    },
+    {
+      "id": "US061",
+      "priority": 15,
+      "title": "Create K9 SMS scheduled jobs",
+      "description": "Implement the K9 SMS scheduled jobs as specified in K9SMS.md lines 2507-2540",
+      "acceptanceCriteria": [
+        "Scheduled job: k9_certification_expiry_check - Daily at 6:00 AM",
+        "Scheduled job: k9_vaccination_reminder - Daily at 7:00 AM",
+        "Scheduled job: k9_stock_level_monitor - Daily at 8:00 AM",
+        "Scheduled job: k9_medical_leave_status_update - Daily at 1:00 AM",
+        "Scheduled job: k9_weekly_weight_trend_analysis - Weekly on Monday at 6:00 AM",
+        "Scheduled job: k9_monthly_training_compliance_report - Monthly on 1st at 6:00 AM",
+        "All job methods in k9sms/k9_management_system/tasks.py",
+        "Jobs registered in hooks.py"
+      ],
+      "passes": false
+    }
+  ]
+}

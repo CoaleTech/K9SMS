@@ -297,7 +297,7 @@
         "Calculated field: total_cost",
         "Permissions configured for K9 Handler, Veterinarian"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US019",

@@ -1,0 +1,263 @@
+{
+  "actions": [],
+  "allow_copy": 0,
+  "creation": "2026-01-28 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Document",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "k9_profile",
+    "visit_date",
+    "veterinary_provider",
+    "visit_type",
+    "column_break_1",
+    "reason_for_visit",
+    "vitals_section",
+    "temperature",
+    "weight_kg",
+    "heart_rate",
+    "respiratory_rate",
+    "column_break_2",
+    "body_condition_score",
+    "notes_section",
+    "chief_complaint",
+    "diagnosis",
+    "treatment_notes",
+    "follow_up_date",
+    "column_break_3",
+    "attending_veterinarian",
+    "section_medications",
+    "medications",
+    "section_costs",
+    "cost_items",
+    "section_totals",
+    "total_cost"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Naming Series",
+      "options": "MED-.YYYY.-.#####",
+      "read_only": 1,
+      "hidden": 1
+    },
+    {
+      "fieldname": "k9_profile",
+      "fieldtype": "Link",
+      "label": "K9 Profile",
+      "options": "K9 Profile",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "visit_date",
+      "fieldtype": "Date",
+      "label": "Visit Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "default": "Today"
+    },
+    {
+      "fieldname": "veterinary_provider",
+      "fieldtype": "Link",
+      "label": "Veterinary Provider",
+      "options": "Veterinary Provider",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "visit_type",
+      "fieldtype": "Select",
+      "label": "Visit Type",
+      "options": "Routine Checkup\nVaccination\nIllness\nInjury\nEmergency\nSurgery\nFollow-up\nOther",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "reason_for_visit",
+      "fieldtype": "Data",
+      "label": "Reason for Visit",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "vitals_section",
+      "fieldtype": "Section Break",
+      "label": "Vitals"
+    },
+    {
+      "fieldname": "temperature",
+      "fieldtype": "Float",
+      "label": "Temperature (°F)",
+      "precision": "1"
+    },
+    {
+      "fieldname": "weight_kg",
+      "fieldtype": "Float",
+      "label": "Weight (kg)",
+      "precision": "2"
+    },
+    {
+      "fieldname": "heart_rate",
+      "fieldtype": "Int",
+      "label": "Heart Rate (bpm)"
+    },
+    {
+      "fieldname": "respiratory_rate",
+      "fieldtype": "Int",
+      "label": "Respiratory Rate (bpm)"
+    },
+    {
+      "fieldname": "column_break_2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "body_condition_score",
+      "fieldtype": "Int",
+      "label": "Body Condition Score (1-9)",
+      "description": "1 = Emaciated, 5 = Ideal, 9 = Obese"
+    },
+    {
+      "fieldname": "notes_section",
+      "fieldtype": "Section Break",
+      "label": "Medical Notes"
+    },
+    {
+      "fieldname": "chief_complaint",
+      "fieldtype": "Text",
+      "label": "Chief Complaint"
+    },
+    {
+      "fieldname": "diagnosis",
+      "fieldtype": "Text Editor",
+      "label": "Diagnosis"
+    },
+    {
+      "fieldname": "treatment_notes",
+      "fieldtype": "Text Editor",
+      "label": "Treatment Notes"
+    },
+    {
+      "fieldname": "follow_up_date",
+      "fieldtype": "Date",
+      "label": "Follow-up Date"
+    },
+    {
+      "fieldname": "column_break_3",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "attending_veterinarian",
+      "fieldtype": "Data",
+      "label": "Attending Veterinarian"
+    },
+    {
+      "fieldname": "section_medications",
+      "fieldtype": "Section Break",
+      "label": "Medications Prescribed"
+    },
+    {
+      "fieldname": "medications",
+      "fieldtype": "Table",
+      "label": "Medications",
+      "options": "K9 Medication Item"
+    },
+    {
+      "fieldname": "section_costs",
+      "fieldtype": "Section Break",
+      "label": "Costs",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "cost_items",
+      "fieldtype": "Table",
+      "label": "Cost Items",
+      "options": "K9 Medical Cost Item"
+    },
+    {
+      "fieldname": "section_totals",
+      "fieldtype": "Section Break",
+      "label": "Totals"
+    },
+    {
+      "fieldname": "total_cost",
+      "fieldtype": "Currency",
+      "label": "Total Cost",
+      "read_only": 1,
+      "in_list_view": 1
+    }
+  ],
+  "hide_toolbar": 0,
+  "idx": 0,
+  "image_field": "",
+  "in_create": 0,
+  "in_dialog": 0,
+  "is_submittable": 1,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-01-28 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Health",
+  "name": "K9 Medical Record",
+  "naming_rule": "Expression",
+  "autoname": "naming_series:",
+  "naming_series": "MED-.YYYY.-.#####",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "K9 System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Unit Commander",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Veterinarian",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Handler",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "K9 Kennel Technician",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    }
+  ],
+  "quick_entry": 1,
+  "read_only": 0,
+  "read_only_onload": 0,
+  "show_name_in_global_search": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "k9_profile"
+}

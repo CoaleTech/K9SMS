@@ -177,7 +177,7 @@
         "Permissions configured",
         "Test by creating an assignment record"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US011",

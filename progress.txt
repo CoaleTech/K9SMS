@@ -28,7 +28,7 @@
 ### Phase 3: Core Doctypes (Priority 2)
 - [x] US008: Create K9 Profile doctype (CORE - 600+ lines)
 - [x] US009: Create K9 Profile Specialization child doctype
-- [ ] US010: Create K9 Handler Assignment doctype
+- [x] US010: Create K9 Handler Assignment doctype
 
 ### Phase 4: Child Tables (Priority 3)
 - [ ] US011: Create K9 Medication Item child doctype
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 9 (US001, US002, US003, US004, US005, US006, US007, US008, US009)
+- Completed: 10 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010)
 - In Progress: 0
-- Remaining: 52
-- Progress: 15%
+- Remaining: 51
+- Progress: 16%
 
 ---
 
@@ -306,5 +306,30 @@
 - Float fieldtype with precision controls decimal places (precision: "2" for 2 decimals)
 - Rating fieldtype is for star ratings (temperament_score)
 - HTML fieldtype can contain custom HTML (training_summary_chart)
+
+---
+
+### 2026-01-28 - US010
+- K9 Handler Assignment doctype created (k9sms/k9_management/doctype/k9_handler_assignment/)
+- All fields: k9_profile (Link to K9 Profile), handler (Link to Employee), assignment_type, from_date, to_date, is_active, reason, approved_by, notes
+- Assignment type options: Primary, Backup, Temporary, Training
+- Naming series: ASSIGN-.YYYY.-.#####
+- is_submittable: Yes for workflow support
+- from_date default: Today
+- is_active is read-only with default: 1
+- to_date has description "Leave blank for ongoing assignment"
+- Permissions for K9 System Manager (full), K9 Unit Commander (no delete), K9 Handler (read only)
+- Track changes enabled
+- Files: k9sms/k9_management/doctype/k9_handler_assignment/
+
+**Learnings for future iterations:**
+- is_submittable: 1 enables the submit/cancel workflow on the doctype
+- Submittable doctypes use naming_series for autoname, not field: or expression directly
+- The autoname format "naming_series:" tells Frappe to use the naming_series field value
+- When is_submittable is enabled, additional workflow states (Draft, Submitted, Cancelled) are available
+- For handler field, Link to "Employee" doctype connects to ERPNext's Employee master
+- The "User" doctype is for Frappe system users (used in approved_by field)
+- Assignment tracking doctypes typically link K9 Profile to Employee (handler)
+- Module directory is k9_management (not k9_management_system)
 
 ---

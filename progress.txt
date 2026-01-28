@@ -47,8 +47,8 @@
 - [x] US020: Create K9 Medical Leave doctype
 
 ### Phase 7: Operations Module (Priority 6)
-- [ ] US021: Create K9 Deployment doctype
-- [ ] US022: Create K9 Detection Item child doctype
+- [x] US021: Create K9 Deployment doctype
+- [x] US022: Create K9 Detection Item child doctype
 - [ ] US023: Create K9 Incident Report doctype
 - [ ] US024: Create K9 Incident Party child doctype
 - [ ] US025: Create K9 Incident Injury child doctype
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 20 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020)
+- Completed: 22 (US001, US002, US003, US004, US005, US006, US007, US008, US009, US010, US011, US012, US013, US014, US015, US016, US017, US018, US019, US020, US021, US022)
 - In Progress: 0
-- Remaining: 41
-- Progress: 33%
+- Remaining: 39
+- Progress: 36%
 
 ---
 
@@ -549,4 +549,44 @@
 - Return condition depends_on: "eval:doc.to_date" only shows when to_date is set
 - Workflow state field is read_only and hidden, used by the workflow system
 - The directory path is k9sms/k9sms/k9_health/ (double k9sms folder structure)
+---
+
+### 2026-01-28 - US022 & US021
+- K9 Detection Item child doctype created (k9sms/k9_operations/doctype/k9_detection_item/)
+- K9 Deployment doctype created (k9sms/k9_operations/doctype/k9_deployment/)
+- K9 Detection Item fields: item_type (Select, Required), item_description (Data, Required), quantity, estimated_value (Currency), location_found
+- Item type options: Narcotic, Explosive, Currency, Firearm, Contraband, Article, Other
+- K9 Deployment required fields: k9_profile (Link to K9 Profile), start_datetime (Datetime), deployment_type (Select), location (Data)
+- Deployment type options: Patrol, Traffic Stop, Building Search, Area Search, Narcotic Detection, Explosive Detection, Tracking, Evidence Search, Crowd Control, Other
+- K9 Deployment fields: end_datetime, handler (Link to Employee), incident_number, duration_minutes (calculated)
+- Incident tracking: use_of_force (Check), bite_incident (Check), incident_report_required (Check, auto-set)
+- Outcome section: outcome (Select), positive_alerts (Int)
+- Child table: detections (K9 Detection Item)
+- Naming series: DEP-.YYYY.-.#####
+- is_submittable: Yes for workflow support
+- Python controller includes validate_k9_availability() (checks K9 status - blocks Medical Leave, Retired, Deceased)
+- calculate_duration() computes duration_minutes from start_datetime and end_datetime
+- check_incident_report_requirement() sets incident_report_required flag based on use_of_force or bite_incident
+- on_submit() updates K9 Profile deployment statistics (total_deployments, total_positive_alerts)
+- on_cancel() reverts K9 Profile deployment statistics
+- JavaScript client script shows dashboard indicators for incident report requirement
+- Auto-calculates duration when end_datetime is set
+- Adds "Create Incident Report" button if incident_report_required and document is submitted
+- Permissions for K9 System Manager (full), K9 Unit Commander (full), K9 Handler (full), K9 Auditor (read)
+- Track changes enabled
+- Quick entry enabled
+- Files: k9sms/k9_operations/doctype/k9_detection_item/ and k9_deployment/
+
+**Learnings for future iterations:**
+- K9 Operations module tracks deployments and incidents - first operational doctype created
+- Deployment doctype validates K9 availability before allowing deployment (blocks Medical Leave, Retired, Deceased statuses)
+- Datetime fieldtype combines date and time (start_datetime, end_datetime) for precise time tracking
+- Duration calculation uses time_diff_in_seconds() from frappe.utils, converts to minutes
+- Incident-related flags (use_of_force, bite_incident) automatically trigger incident_report_required
+- The on_submit() and on_cancel() hooks maintain statistics on the parent K9 Profile
+- Dashboard indicators provide visual feedback: red for incident report required, orange for warnings, green for normal
+- Client scripts can add custom buttons via frm.add_custom_button() to create related documents
+- The k9_operations module directory is at k9sms/k9sms/k9_operations/ (double k9sms folder)
+- When updating profile statistics, always check for existing values before incrementing/decrementing
+- For currency fields like estimated_value, use Currency fieldtype for proper formatting
 ---

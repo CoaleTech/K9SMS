@@ -348,7 +348,7 @@
         "Child table: detections (K9 Detection Item)",
         "Permissions configured for K9 Handler"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US022",
@@ -362,7 +362,7 @@
         "Fields: item_type, item_description, quantity, estimated_value, location_found",
         "Item type options: Narcotic, Explosive, Currency, Firearm, Contraband, Article, Other"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US023",

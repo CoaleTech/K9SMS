@@ -1,0 +1,11 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "K9 Medication Item",
+  "medication_name": "Carprofen",
+  "dosage": "75mg twice daily",
+  "frequency": "Twice daily with food",
+  "duration_days": 7,
+  "instructions": "Give with food to avoid stomach upset"
+ }
+]

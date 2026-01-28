@@ -1,0 +1,33 @@
+{
+  "add_total_row": 0,
+  "creation": "2026-01-28 00:00:00.000000",
+  "disabled": 0,
+  "doc_type": "K9 Weight Log",
+  "document_type": "Report",
+  "idx": 0,
+  "is_standard": "Yes",
+  "modified": "2026-01-28 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Health",
+  "name": "K9 Weight Log List",
+  "owner": "Administrator",
+  "report_name": "K9 Weight Log List",
+  "report_type": "Report Builder",
+  "roles": [
+    {
+      "role": "K9 System Manager"
+    },
+    {
+      "role": "K9 Unit Commander"
+    },
+    {
+      "role": "K9 Veterinarian"
+    },
+    {
+      "role": "K9 Handler"
+    },
+    {
+      "role": "K9 Kennel Technician"
+    }
+  ]
+}

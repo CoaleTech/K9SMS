@@ -218,7 +218,7 @@
         "Fields: supplement_item (Link to Item, Required), daily_amount, frequency, notes",
         "Frequency options: Daily, Twice Daily, Weekly, As Needed"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "US014",

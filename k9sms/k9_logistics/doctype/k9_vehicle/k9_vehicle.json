@@ -1,0 +1,242 @@
+{
+  "actions": [],
+  "allow_copy": 0,
+  "autoname": "field:vehicle_id",
+  "creation": "2026-01-28 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Document",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "vehicle_id",
+    "vehicle_type",
+    "make",
+    "model",
+    "year",
+    "column_break_1",
+    "license_plate",
+    "vin",
+    "status",
+    "assigned_handler",
+    "section_k9",
+    "has_k9_compartment",
+    "heat_alarm_installed",
+    "remote_door_release",
+    "column_break_k9",
+    "last_sanitization",
+    "next_maintenance_due",
+    "section_telematics",
+    "gps_tracker_id",
+    "temp_sensor_id",
+    "current_temperature",
+    "last_location",
+    "amended_from"
+  ],
+  "fields": [
+    {
+      "fieldname": "vehicle_id",
+      "fieldtype": "Data",
+      "label": "Vehicle ID",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "vehicle_type",
+      "fieldtype": "Select",
+      "label": "Vehicle Type",
+      "options": "SUV\nSedan\nVan\nTruck\nMotorcycle\nOther",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "make",
+      "fieldtype": "Data",
+      "label": "Make"
+    },
+    {
+      "fieldname": "model",
+      "fieldtype": "Data",
+      "label": "Model"
+    },
+    {
+      "fieldname": "year",
+      "fieldtype": "Int",
+      "label": "Year"
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "license_plate",
+      "fieldtype": "Data",
+      "label": "License Plate"
+    },
+    {
+      "fieldname": "vin",
+      "fieldtype": "Data",
+      "label": "VIN"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Active\nMaintenance\nRetired",
+      "default": "Active",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "assigned_handler",
+      "fieldtype": "Link",
+      "label": "Assigned Handler",
+      "options": "Employee"
+    },
+    {
+      "fieldname": "section_k9",
+      "fieldtype": "Section Break",
+      "label": "K9 Compartment"
+    },
+    {
+      "fieldname": "has_k9_compartment",
+      "fieldtype": "Check",
+      "label": "Has K9 Compartment",
+      "default": 1
+    },
+    {
+      "fieldname": "heat_alarm_installed",
+      "fieldtype": "Check",
+      "label": "Heat Alarm Installed"
+    },
+    {
+      "fieldname": "remote_door_release",
+      "fieldtype": "Check",
+      "label": "Remote Door Release"
+    },
+    {
+      "fieldname": "column_break_k9",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "last_sanitization",
+      "fieldtype": "Date",
+      "label": "Last Sanitization"
+    },
+    {
+      "fieldname": "next_maintenance_due",
+      "fieldtype": "Date",
+      "label": "Next Maintenance Due"
+    },
+    {
+      "fieldname": "section_telematics",
+      "fieldtype": "Section Break",
+      "label": "Telematics",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "gps_tracker_id",
+      "fieldtype": "Data",
+      "label": "GPS Tracker ID"
+    },
+    {
+      "fieldname": "temp_sensor_id",
+      "fieldtype": "Data",
+      "label": "Temperature Sensor ID"
+    },
+    {
+      "fieldname": "current_temperature",
+      "fieldtype": "Float",
+      "label": "Current Temperature (°C)",
+      "read_only": 1
+    },
+    {
+      "fieldname": "last_location",
+      "fieldtype": "Geolocation",
+      "label": "Last Known Location",
+      "read_only": 1
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "options": "K9 Vehicle",
+      "print_hide": 1,
+      "hidden": 1
+    }
+  ],
+  "has_web_view": 0,
+  "hide_toolbar": 0,
+  "icon": "fa fa-car",
+  "is_submittable": 0,
+  "issingle": 0,
+  "links": [],
+  "modified": "2026-01-28 00:00:00.000000",
+  "module": "K9 Logistics",
+  "name": "K9 Vehicle",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 1,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 System Manager",
+      "share": 1,
+      "submit": 0,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 0,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Unit Commander",
+      "share": 0,
+      "submit": 0,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 0,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Quartermaster",
+      "share": 0,
+      "submit": 0,
+      "write": 1
+    },
+    {
+      "create": 0,
+      "delete": 0,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "K9 Handler",
+      "share": 0,
+      "submit": 0,
+      "write": 0
+    }
+  ],
+  "quick_entry": 1,
+  "read_only": 0,
+  "read_only_onload": 0,
+  "show_name_in_global_search": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "track_changes": 1,
+  "title_field": "vehicle_id"
+}

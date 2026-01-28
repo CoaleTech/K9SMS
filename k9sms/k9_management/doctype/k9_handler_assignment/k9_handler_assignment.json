@@ -1,0 +1,134 @@
+{
+  "actions": [],
+  "allow_copy": 0,
+  "autoname": "naming_series:",
+  "creation": "2026-01-28 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "k9_profile",
+    "handler",
+    "assignment_type",
+    "column_break_1",
+    "from_date",
+    "to_date",
+    "is_active",
+    "section_details",
+    "reason",
+    "approved_by",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "k9_profile",
+      "label": "K9 Profile",
+      "fieldtype": "Link",
+      "options": "K9 Profile",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "handler",
+      "label": "Handler",
+      "fieldtype": "Link",
+      "options": "Employee",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "assignment_type",
+      "label": "Assignment Type",
+      "fieldtype": "Select",
+      "options": "Primary\nBackup\nTemporary\nTraining",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "from_date",
+      "label": "From Date",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "default": "Today",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "to_date",
+      "label": "To Date",
+      "fieldtype": "Date",
+      "description": "Leave blank for ongoing assignment"
+    },
+    {
+      "fieldname": "is_active",
+      "label": "Is Active",
+      "fieldtype": "Check",
+      "default": "1",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_details",
+      "label": "Assignment Details",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "reason",
+      "label": "Reason for Assignment",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "approved_by",
+      "label": "Approved By",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "notes",
+      "label": "Notes",
+      "fieldtype": "Text Editor"
+    }
+  ],
+  "has_web_view": 0,
+  "index_web_pages_for_search": 0,
+  "is_submittable": 1,
+  "links": [],
+  "modified": "2026-01-28 00:00:00.000000",
+  "module": "K9 Management",
+  "name": "K9 Handler Assignment",
+  "naming_rule": "Expression",
+  "naming_series": "ASSIGN-.YYYY.-.#####",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "K9 System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Unit Commander",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Handler",
+      "read": 1
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "desc",
+  "states": [],
+  "track_changes": 1
+}

@@ -1,0 +1,254 @@
+{
+  "actions": [],
+  "allow_copy": 0,
+  "creation": "2026-01-28 00:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Document",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series",
+    "k9_profile",
+    "incident_date",
+    "incident_type",
+    "location",
+    "column_break_1",
+    "incident_time",
+    "handler",
+    "weather_conditions",
+    "section_details",
+    "description",
+    "immediate_actions",
+    "section_parties",
+    "parties",
+    "section_injuries",
+    "injuries",
+    "section_witnesses",
+    "witnesses",
+    "section_actions",
+    "actions",
+    "section_additional",
+    "police_report_number",
+    "case_number",
+    "evidence_collected",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Naming Series",
+      "options": "INC-.YYYY.-.#####",
+      "read_only": 1,
+      "hidden": 1
+    },
+    {
+      "fieldname": "k9_profile",
+      "fieldtype": "Link",
+      "label": "K9 Profile",
+      "options": "K9 Profile",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "incident_date",
+      "fieldtype": "Date",
+      "label": "Incident Date",
+      "reqd": 1,
+      "in_list_view": 1,
+      "default": "Today"
+    },
+    {
+      "fieldname": "incident_type",
+      "fieldtype": "Select",
+      "label": "Incident Type",
+      "options": "Use of Force\nBite Incident\nK9 Injury\nHandler Injury\nSuspect Injury\nPublic Injury\nProperty Damage\nLost K9\nK9 Death\nOther",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "location",
+      "fieldtype": "Data",
+      "label": "Location",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "column_break_1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "incident_time",
+      "fieldtype": "Time",
+      "label": "Incident Time",
+      "reqd": 1,
+      "default": "now"
+    },
+    {
+      "fieldname": "handler",
+      "fieldtype": "Link",
+      "label": "Handler",
+      "options": "Employee",
+      "reqd": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "weather_conditions",
+      "fieldtype": "Data",
+      "label": "Weather Conditions"
+    },
+    {
+      "fieldname": "section_details",
+      "fieldtype": "Section Break",
+      "label": "Incident Details"
+    },
+    {
+      "fieldname": "description",
+      "fieldtype": "Text",
+      "label": "Description",
+      "reqd": 1
+    },
+    {
+      "fieldname": "immediate_actions",
+      "fieldtype": "Text",
+      "label": "Immediate Actions Taken"
+    },
+    {
+      "fieldname": "section_parties",
+      "fieldtype": "Section Break",
+      "label": "Parties Involved"
+    },
+    {
+      "fieldname": "parties",
+      "fieldtype": "Table",
+      "label": "Parties",
+      "options": "K9 Incident Party"
+    },
+    {
+      "fieldname": "section_injuries",
+      "fieldtype": "Section Break",
+      "label": "Injuries"
+    },
+    {
+      "fieldname": "injuries",
+      "fieldtype": "Table",
+      "label": "Injuries",
+      "options": "K9 Incident Injury"
+    },
+    {
+      "fieldname": "section_witnesses",
+      "fieldtype": "Section Break",
+      "label": "Witnesses"
+    },
+    {
+      "fieldname": "witnesses",
+      "fieldtype": "Table",
+      "label": "Witnesses",
+      "options": "K9 Incident Witness"
+    },
+    {
+      "fieldname": "section_actions",
+      "fieldtype": "Section Break",
+      "label": "Follow-up Actions"
+    },
+    {
+      "fieldname": "actions",
+      "fieldtype": "Table",
+      "label": "Actions",
+      "options": "K9 Incident Action"
+    },
+    {
+      "fieldname": "section_additional",
+      "fieldtype": "Section Break",
+      "label": "Additional Information",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "police_report_number",
+      "fieldtype": "Data",
+      "label": "Police Report Number"
+    },
+    {
+      "fieldname": "case_number",
+      "fieldtype": "Data",
+      "label": "Case Number"
+    },
+    {
+      "fieldname": "evidence_collected",
+      "fieldtype": "Small Text",
+      "label": "Evidence Collected"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Text Editor",
+      "label": "Notes"
+    }
+  ],
+  "hide_toolbar": 0,
+  "idx": 0,
+  "image_field": "",
+  "in_create": 0,
+  "in_dialog": 0,
+  "is_submittable": 1,
+  "istable": 0,
+  "links": [],
+  "modified": "2026-01-28 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "K9 Operations",
+  "name": "K9 Incident Report",
+  "naming_rule": "Expression",
+  "autoname": "naming_series:",
+  "naming_series": "INC-.YYYY.-.#####",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "role": "K9 System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Unit Commander",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Handler",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Legal",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "K9 Auditor",
+      "read": 1
+    }
+  ],
+  "quick_entry": 1,
+  "read_only": 0,
+  "read_only_onload": 0,
+  "show_name_in_global_search": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1,
+  "title_field": "k9_profile",
+  "workflow_state_field": "workflow_state"
+}

@@ -22,7 +22,7 @@
 - [x] US003: Create K9 Kennel Facility doctype
 - [x] US004: Create Veterinary Provider doctype
 - [x] US005: Create K9 Vaccine Type doctype
-- [ ] US006: Create K9 Specialization Item child doctype
+- [x] US006: Create K9 Specialization Item child doctype
 - [x] US007: Create K9 Training Aid Item child doctype
 
 ### Phase 3: Core Doctypes (Priority 2)
@@ -199,10 +199,10 @@
 
 ## Statistics
 - Total Stories: 61
-- Completed: 6 (US001, US002, US003, US004, US005, US007)
+- Completed: 7 (US001, US002, US003, US004, US005, US006, US007)
 - In Progress: 0
-- Remaining: 55
-- Progress: 10%
+- Remaining: 54
+- Progress: 11%
 
 ---
 
@@ -248,5 +248,23 @@
 - in_list_view: 1 shows the field in the list view
 - Quick entry can be enabled with quick_entry: 1
 - Vaccine types are master data used in other doctypes (e.g., Medical Records)
+
+---
+
+### 2026-01-28 - US006
+- K9 Specialization Item child doctype created (k9sms/k9_management/doctype/k9_specialization_item/)
+- Simple child table with single field: specialization (Link to K9 Specialization, Required)
+- Module: K9 Management
+- istable: 1
+- Used in K9 Breed doctype's suitable_specializations field
+- This enables multi-select specializations for breed records
+- Files: k9sms/k9_management/doctype/k9_specialization_item/
+
+**Learnings for future iterations:**
+- Child tables for simple multi-select references only need a Link field
+- The fieldname in the child table should match the relationship name (e.g., "specialization")
+- Child tables must be created before parent doctypes that reference them
+- For Link fields in child tables, set options to the target doctype name exactly
+- Module folder is `k9_management` (not `k9_management_system`) for K9 Management module
 
 ---

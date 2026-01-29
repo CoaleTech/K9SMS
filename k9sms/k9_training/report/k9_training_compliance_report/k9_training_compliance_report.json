@@ -22,9 +22,9 @@
   "report_name": "K9 Training Compliance Report",
   "report_type": "Query Report",
   "roles": [
-    "K9 System Manager",
-    "K9 Unit Commander",
-    "K9 Training Supervisor",
-    "K9 Auditor"
+    {"role": "K9 System Manager"},
+    {"role": "K9 Unit Commander"},
+    {"role": "K9 Training Supervisor"},
+    {"role": "K9 Auditor"}
   ]
 }

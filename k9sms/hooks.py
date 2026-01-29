@@ -1,25 +1,24 @@
 app_name = "k9sms"
-app_title = "K9 management system"
+app_title = "K9 Management System"
 app_publisher = "CoaleTech"
-app_description = "K9 Management System"
-app_email = "info@coale.tech"
-app_license = "mit"
+app_description = "Enterprise Resource Planning for K9 Units - Police, Military, Security, Search & Rescue"
+app_email = "support@coalescesolutions.com"
+app_license = "MIT"
 
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["frappe", "erpnext", "hrms"]
 
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "k9sms",
-# 		"logo": "/assets/k9sms/logo.png",
-# 		"title": "K9 management system",
-# 		"route": "/k9sms",
-# 		"has_permission": "k9sms.api.permission.has_app_permission"
-# 	}
-# ]
+# Add to Apps Screen (Desktop)
+add_to_apps_screen = [
+	{
+		"name": "k9sms",
+		"logo": "/assets/frappe/images/app-icon.svg",
+		"title": "K9 Management System",
+		"route": "/app/k9_operations"
+	}
+]
 
 # Includes in <head>
 # ------------------
@@ -132,24 +131,59 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+    "K9 Weight Log": {
+        "before_save": "k9sms.events.weight_log.calculate_variance",
+        "after_insert": "k9sms.events.weight_log.update_profile_and_alert"
+    },
+    "K9 Training Log": {
+        "validate": "k9sms.events.training_log.validate_k9_availability",
+        "before_save": "k9sms.events.training_log.calculate_metrics",
+        "on_submit": "k9sms.events.training_log.update_profile_stats"
+    },
+    "K9 Deployment": {
+        "validate": "k9sms.events.deployment.validate_k9_availability",
+        "before_save": "k9sms.events.deployment.calculate_duration",
+        "on_submit": "k9sms.events.deployment.update_profile_stats"
+    },
+    "K9 Certification": {
+        "before_save": "k9sms.events.certification.update_status",
+        "on_submit": "k9sms.events.certification.update_profile_status"
+    },
+    "K9 Feeding Log": {
+        "before_insert": "k9sms.events.feeding_log.prefill_from_diet_plan",
+        "before_save": "k9sms.events.feeding_log.calculate_variance",
+        "on_submit": "k9sms.events.feeding_log.create_stock_entry"
+    },
+    "K9 Medical Record": {
+        "before_save": "k9sms.events.medical_record.calculate_costs",
+        "on_submit": "k9sms.events.medical_record.update_profile"
+    },
+    "K9 Medical Leave": {
+        "on_submit": "k9sms.events.medical_leave.update_k9_status"
+    },
+    "K9 Profile": {
+        "before_save": "k9sms.events.k9_profile.calculate_age"
+    }
+}
 
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"k9sms.tasks.all"
-# 	],
-# 	"daily": [
-# 		"k9sms.tasks.daily"
-# 	],
+scheduler_events = {
+    "daily": [
+        "k9sms.tasks.check_certification_expiry",
+        "k9sms.tasks.send_vaccination_reminders",
+        "k9sms.tasks.check_stock_levels",
+        "k9sms.tasks.update_medical_leave_status"
+    ],
+    "weekly": [
+        "k9sms.tasks.analyze_weight_trends"
+    ],
+    "monthly": [
+        "k9sms.tasks.generate_training_compliance_report"
+    ]
+}
 # 	"hourly": [
 # 		"k9sms.tasks.hourly"
 # 	],
@@ -249,4 +283,42 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
+
+# Fixtures
+# --------
+
+fixtures = [
+    {
+        "dt": "Role",
+        "filters": [
+            [
+                "name",
+                "like",
+                "K9%"
+            ]
+        ]
+    },
+    {
+        "dt": "Workflow"
+    },
+    {
+        "dt": "K9 Vaccine Type"
+    },
+    {
+        "dt": "K9 Specialization"
+    },
+    {
+        "dt": "K9 Breed"
+    },
+    {
+        "dt": "Workspace",
+        "filters": [
+            [
+                "module",
+                "like",
+                "K9%"
+            ]
+        ]
+    }
+]
 

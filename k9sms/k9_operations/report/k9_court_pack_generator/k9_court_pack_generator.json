@@ -1,0 +1,8 @@
+{
+  "name": "K9 Court Pack Generator",
+  "doctype": "Report",
+  "is_standard": "Yes",
+  "module": "K9 Operations",
+  "ref_doctype": "K9 Profile",
+  "report_type": "Script Report"
+}

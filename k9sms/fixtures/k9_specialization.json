@@ -1,0 +1,67 @@
+[
+  {
+    "doctype": "K9 Specialization",
+    "name": "Narcotics Detection",
+    "specialization_name": "Narcotics Detection",
+    "specialization_code": "NAR",
+    "category": "Detection",
+    "certifying_body": "Law Enforcement Training Institute",
+    "certification_validity_months": 12,
+    "initial_training_hours": 240,
+    "monthly_maintenance_hours": 16,
+    "minimum_proficiency_score": 80,
+    "recertification_requirements": "Annual proficiency testing and 16 hours maintenance training"
+  },
+  {
+    "doctype": "K9 Specialization",
+    "name": "Explosives Detection",
+    "specialization_name": "Explosives Detection",
+    "specialization_code": "EXP",
+    "category": "Detection",
+    "certifying_body": "Federal Law Enforcement Training Center",
+    "certification_validity_months": 12,
+    "initial_training_hours": 320,
+    "monthly_maintenance_hours": 20,
+    "minimum_proficiency_score": 85,
+    "recertification_requirements": "Annual certification testing and 20 hours maintenance training"
+  },
+  {
+    "doctype": "K9 Specialization",
+    "name": "Patrol / Apprehension",
+    "specialization_name": "Patrol / Apprehension",
+    "specialization_code": "PAT",
+    "category": "Patrol",
+    "certifying_body": "International Police K9 Association",
+    "certification_validity_months": 12,
+    "initial_training_hours": 400,
+    "monthly_maintenance_hours": 24,
+    "minimum_proficiency_score": 75,
+    "recertification_requirements": "Annual evaluation and 24 hours maintenance training"
+  },
+  {
+    "doctype": "K9 Specialization",
+    "name": "Tracking / Trailing",
+    "specialization_name": "Tracking / Trailing",
+    "specialization_code": "TRK",
+    "category": "Tracking",
+    "certifying_body": "Search and Rescue K9 Association",
+    "certification_validity_months": 12,
+    "initial_training_hours": 200,
+    "monthly_maintenance_hours": 12,
+    "minimum_proficiency_score": 70,
+    "recertification_requirements": "Semi-annual evaluation and 12 hours maintenance training"
+  },
+  {
+    "doctype": "K9 Specialization",
+    "name": "Search and Rescue",
+    "specialization_name": "Search and Rescue",
+    "specialization_code": "SAR",
+    "category": "Search & Rescue",
+    "certifying_body": "National Search and Rescue K9 Association",
+    "certification_validity_months": 24,
+    "initial_training_hours": 600,
+    "monthly_maintenance_hours": 30,
+    "minimum_proficiency_score": 80,
+    "recertification_requirements": "Biennial certification and 30 hours monthly maintenance"
+  }
+]

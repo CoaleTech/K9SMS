@@ -1,0 +1,72 @@
+[
+  {
+    "doctype": "K9 Breed",
+    "name": "German Shepherd",
+    "breed_name": "German Shepherd",
+    "breed_group": "Herding",
+    "average_lifespan_years": 11,
+    "typical_service_years": 8,
+    "average_weight_male_kg": 34,
+    "average_weight_female_kg": 27,
+    "average_height_male_cm": 65,
+    "average_height_female_cm": 60,
+    "common_health_issues": "Hip dysplasia, elbow dysplasia, degenerative myelopathy",
+    "recommended_tests": "Hip certification, elbow certification, genetic testing for DM"
+  },
+  {
+    "doctype": "K9 Breed",
+    "name": "Belgian Malinois",
+    "breed_name": "Belgian Malinois",
+    "breed_group": "Herding",
+    "average_lifespan_years": 14,
+    "typical_service_years": 10,
+    "average_weight_male_kg": 29,
+    "average_weight_female_kg": 23,
+    "average_height_male_cm": 62,
+    "average_height_female_cm": 58,
+    "common_health_issues": "Hip dysplasia, progressive retinal atrophy",
+    "recommended_tests": "Hip certification, eye examination, genetic testing"
+  },
+  {
+    "doctype": "K9 Breed",
+    "name": "Dutch Shepherd",
+    "breed_name": "Dutch Shepherd",
+    "breed_group": "Herding",
+    "average_lifespan_years": 14,
+    "typical_service_years": 10,
+    "average_weight_male_kg": 30,
+    "average_weight_female_kg": 24,
+    "average_height_male_cm": 62,
+    "average_height_female_cm": 58,
+    "common_health_issues": "Hip dysplasia, elbow dysplasia",
+    "recommended_tests": "Hip certification, elbow certification"
+  },
+  {
+    "doctype": "K9 Breed",
+    "name": "Labrador Retriever",
+    "breed_name": "Labrador Retriever",
+    "breed_group": "Sporting",
+    "average_lifespan_years": 12,
+    "typical_service_years": 8,
+    "average_weight_male_kg": 32,
+    "average_weight_female_kg": 27,
+    "average_height_male_cm": 59,
+    "average_height_female_cm": 55,
+    "common_health_issues": "Hip dysplasia, elbow dysplasia, progressive retinal atrophy",
+    "recommended_tests": "Hip certification, elbow certification, eye examination"
+  },
+  {
+    "doctype": "K9 Breed",
+    "name": "Bloodhound",
+    "breed_name": "Bloodhound",
+    "breed_group": "Hound",
+    "average_lifespan_years": 10,
+    "typical_service_years": 6,
+    "average_weight_male_kg": 50,
+    "average_weight_female_kg": 40,
+    "average_height_male_cm": 69,
+    "average_height_female_cm": 64,
+    "common_health_issues": "Hip dysplasia, bloat, ear infections",
+    "recommended_tests": "Hip certification, cardiac evaluation"
+  }
+]

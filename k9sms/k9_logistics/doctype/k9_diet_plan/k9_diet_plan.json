@@ -2,9 +2,8 @@
   "actions": [],
   "allow_copy": 0,
   "autoname": "naming_series:",
-  "creation": "2026-01-28 00:00:00.000000",
+  "creation": "2024-01-28 00:00:00.000000",
   "doctype": "DocType",
-  "document_type": "Document",
   "editable_grid": 1,
   "engine": "InnoDB",
   "field_order": [
@@ -19,13 +18,13 @@
     "status",
     "section_meals",
     "food_item",
-    "grams_per_meal",
+    "daily_amount_grams",
     "column_break_meals",
     "special_instructions",
-    "section_supplements",
-    "supplements",
     "section_notes",
     "notes",
+    "section_supplements",
+    "supplements",
     "amended_from"
   ],
   "fields": [
@@ -111,10 +110,10 @@
       "description": "Main food type (e.g., \"Premium Kibble - Chicken\")"
     },
     {
-      "fieldname": "grams_per_meal",
+      "fieldname": "daily_amount_grams",
       "fieldtype": "Int",
-      "label": "Grams Per Meal",
-      "description": "Amount per meal (total daily = grams_per_meal * meals_per_day)"
+      "label": "Daily Amount (grams)",
+      "description": "Total daily food amount in grams"
     },
     {
       "fieldname": "column_break_meals",
@@ -127,17 +126,6 @@
       "description": "Feeding schedule, restrictions, etc."
     },
     {
-      "fieldname": "section_supplements",
-      "fieldtype": "Section Break",
-      "label": "Supplements"
-    },
-    {
-      "fieldname": "supplements",
-      "fieldtype": "Table",
-      "label": "Supplements",
-      "options": "K9 Diet Supplement Item"
-    },
-    {
       "fieldname": "section_notes",
       "fieldtype": "Section Break",
       "label": "Additional Information"
@@ -147,6 +135,18 @@
       "fieldtype": "Text",
       "label": "Notes",
       "description": "Any additional notes about this diet plan"
+    },
+    {
+      "fieldname": "section_supplements",
+      "fieldtype": "Section Break",
+      "label": "Supplements",
+      "collapsible": 1
+    },
+    {
+      "fieldname": "supplements",
+      "fieldtype": "Table",
+      "label": "Supplements",
+      "options": "K9 Diet Supplement Item"
     },
     {
       "fieldname": "amended_from",
@@ -163,7 +163,7 @@
   "is_submittable": 1,
   "issingle": 0,
   "links": [],
-  "modified": "2026-01-28 00:00:00.000000",
+  "modified": "2024-01-28 00:00:00.000000",
   "module": "K9 Logistics",
   "name": "K9 Diet Plan",
   "naming_rule": "Expression",

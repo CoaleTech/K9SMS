@@ -1,0 +1,65 @@
+[
+  {
+    "doctype": "Server Script",
+    "name": "K9 Profile - Calculate Age",
+    "script_type": "DocType Event",
+    "reference_doctype": "K9 Profile",
+    "doctype_event": "Before Save",
+    "enabled": 1,
+    "script": "from datetime import date\nfrom dateutil.relativedelta import relativedelta\n\nif doc.date_of_birth:\n    today = date.today()\n    dob = doc.date_of_birth\n    if isinstance(dob, str):\n        from frappe.utils import getdate\n        dob = getdate(dob)\n    rd = relativedelta(today, dob)\n    years = rd.years\n    months = rd.months\n    if years > 0:\n        doc.current_age = f\"{years} year{'s' if years != 1 else ''}, {months} month{'s' if months != 1 else ''}\"\n    else:\n        doc.current_age = f\"{months} month{'s' if months != 1 else ''}\"\n\nif doc.date_acquired:\n    acquired = doc.date_acquired\n    if isinstance(acquired, str):\n        from frappe.utils import getdate\n        acquired = getdate(acquired)\n    doc.total_service_days = (date.today() - acquired).days\n\nif doc.has_value_changed('status'):\n    doc.status_changed_on = frappe.utils.today()\n    doc.status_changed_by = frappe.session.user"
+  },
+  {
+    "doctype": "Server Script",
+    "name": "K9 Weight Log - Calculate Variance",
+    "script_type": "DocType Event",
+    "reference_doctype": "K9 Weight Log",
+    "doctype_event": "Before Save",
+    "enabled": 1,
+    "script": "import frappe\n\nprevious_logs = frappe.get_all(\n    'K9 Weight Log',\n    filters={'k9_profile': doc.k9_profile, 'name': ['!=', doc.name or ''], 'date': ['<', doc.date]},\n    fields=['weight_kg'],\n    order_by='date desc',\n    limit=1\n)\n\nif previous_logs:\n    doc.previous_weight_kg = previous_logs[0].weight_kg\n    doc.weight_change_kg = round(doc.weight_kg - doc.previous_weight_kg, 2)\n    if doc.previous_weight_kg > 0:\n        doc.weight_change_percent = round((doc.weight_change_kg / doc.previous_weight_kg) * 100, 2)"
+  },
+  {
+    "doctype": "Server Script",
+    "name": "K9 Training Log - Calculate Metrics",
+    "script_type": "DocType Event",
+    "reference_doctype": "K9 Training Log",
+    "doctype_event": "Before Save",
+    "enabled": 1,
+    "script": "from frappe.utils import time_diff_in_seconds\n\nif doc.start_time and doc.end_time:\n    diff_seconds = time_diff_in_seconds(doc.end_time, doc.start_time)\n    doc.duration_minutes = max(0, int(diff_seconds / 60))\n\nif doc.trials_conducted and doc.trials_conducted > 0:\n    doc.performance_score = round((doc.trials_successful / doc.trials_conducted) * 100, 2)\n\nif doc.response_times:\n    valid_times = [rt.response_time_seconds for rt in doc.response_times if rt.response_time_seconds]\n    if valid_times:\n        doc.average_response_time = round(sum(valid_times) / len(valid_times), 2)"
+  },
+  {
+    "doctype": "Server Script",
+    "name": "K9 Deployment - Calculate Duration",
+    "script_type": "DocType Event",
+    "reference_doctype": "K9 Deployment",
+    "doctype_event": "Before Save",
+    "enabled": 1,
+    "script": "from frappe.utils import time_diff_in_seconds\n\nif doc.start_time and doc.end_time:\n    diff_seconds = time_diff_in_seconds(doc.end_time, doc.start_time)\n    doc.duration_minutes = max(0, int(diff_seconds / 60))\n\nif doc.use_of_force or doc.bite_incident:\n    doc.incident_report_required = 1\nelse:\n    doc.incident_report_required = 0"
+  },
+  {
+    "doctype": "Server Script",
+    "name": "K9 Certification - Update Status",
+    "script_type": "DocType Event",
+    "reference_doctype": "K9 Certification",
+    "doctype_event": "Before Save",
+    "enabled": 1,
+    "script": "from frappe.utils import date_diff, today\n\nif doc.expiry_date:\n    days_remaining = date_diff(doc.expiry_date, today())\n    doc.days_until_expiry = days_remaining\n    if days_remaining < 0:\n        doc.status = 'Expired'\n    elif days_remaining <= 30:\n        doc.status = 'Expiring Soon'\n    else:\n        doc.status = 'Valid'"
+  },
+  {
+    "doctype": "Server Script",
+    "name": "K9 Feeding Log - Prefill Diet",
+    "script_type": "DocType Event",
+    "reference_doctype": "K9 Feeding Log",
+    "doctype_event": "Before Insert",
+    "enabled": 1,
+    "script": "import frappe\n\nif doc.k9_profile:\n    diet_plan = frappe.get_all(\n        'K9 Diet Plan',\n        filters={'k9_profile': doc.k9_profile, 'is_active': 1, 'effective_from': ['<=', doc.feeding_date]},\n        fields=['name', 'primary_food_item', 'daily_amount_grams', 'meals_per_day'],\n        order_by='effective_from desc',\n        limit=1\n    )\n    if diet_plan:\n        plan = diet_plan[0]\n        doc.diet_plan = plan.name\n        if not doc.food_item:\n            doc.food_item = plan.primary_food_item\n        meals_per_day = plan.meals_per_day or 2\n        doc.planned_amount_grams = round(plan.daily_amount_grams / meals_per_day)\n        if not doc.actual_amount_grams:\n            doc.actual_amount_grams = doc.planned_amount_grams"
+  },
+  {
+    "doctype": "Server Script",
+    "name": "K9 Medical Record - Calculate Costs",
+    "script_type": "DocType Event",
+    "reference_doctype": "K9 Medical Record",
+    "doctype_event": "Before Save",
+    "enabled": 1,
+    "script": "total = 0\nif doc.cost_items:\n    for item in doc.cost_items:\n        if item.quantity and item.rate:\n            item.amount = item.quantity * item.rate\n        if item.amount:\n            total += item.amount\ndoc.total_cost = total"
+  }
+]

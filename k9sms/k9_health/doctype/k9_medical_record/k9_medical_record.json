@@ -98,13 +98,13 @@
       "fieldname": "temperature",
       "fieldtype": "Float",
       "label": "Temperature (°F)",
-      "precision": "1"
+      "precision": 1
     },
     {
       "fieldname": "weight_kg",
       "fieldtype": "Float",
       "label": "Weight (kg)",
-      "precision": "2"
+      "precision": 2
     },
     {
       "fieldname": "heart_rate",

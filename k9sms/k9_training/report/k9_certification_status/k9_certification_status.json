@@ -1,0 +1,8 @@
+{
+  "name": "K9 Certification Status",
+  "doctype": "Report",
+  "is_standard": "Yes",
+  "module": "K9 Training",
+  "ref_doctype": "K9 Certification",
+  "report_type": "Script Report"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "doctype": "K9 Vaccine Type",
+    "name": "Rabies",
+    "vaccine_name": "Rabies",
+    "vaccine_code": "RAB",
+    "category": "Required by Law",
+    "validity_months": 12,
+    "reminder_days_before": 30
+  },
+  {
+    "doctype": "K9 Vaccine Type",
+    "name": "Rabies (3-Year)",
+    "vaccine_name": "Rabies (3-Year)",
+    "vaccine_code": "RAB3",
+    "category": "Required by Law",
+    "validity_months": 36,
+    "reminder_days_before": 30
+  },
+  {
+    "doctype": "K9 Vaccine Type",
+    "name": "DHPP (Distemper/Parvo)",
+    "vaccine_name": "DHPP (Distemper/Parvo)",
+    "vaccine_code": "DHPP",
+    "category": "Core",
+    "validity_months": 12,
+    "reminder_days_before": 30
+  },
+  {
+    "doctype": "K9 Vaccine Type",
+    "name": "Bordetella",
+    "vaccine_name": "Bordetella",
+    "vaccine_code": "BORD",
+    "category": "Non-Core",
+    "validity_months": 6,
+    "reminder_days_before": 14
+  },
+  {
+    "doctype": "K9 Vaccine Type",
+    "name": "Leptospirosis",
+    "vaccine_name": "Leptospirosis",
+    "vaccine_code": "LEPTO",
+    "category": "Non-Core",
+    "validity_months": 12,
+    "reminder_days_before": 30
+  }
+]

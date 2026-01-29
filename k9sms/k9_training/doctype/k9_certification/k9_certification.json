@@ -103,13 +103,13 @@
       "fieldname": "training_hours_completed",
       "fieldtype": "Float",
       "label": "Training Hours Completed",
-      "precision": "1"
+      "precision": 1
     },
     {
       "fieldname": "proficiency_score",
       "fieldtype": "Percent",
       "label": "Proficiency Score",
-      "precision": "0"
+      "precision": 0
     },
     {
       "fieldname": "section_status",

@@ -1,0 +1,44 @@
+[
+  {
+    "doctype": "Scheduled Job Type",
+    "name": "k9_certification_expiry_check",
+    "method": "k9sms.tasks.check_certification_expiry",
+    "frequency": "Daily",
+    "cron_format": "0 6 * * *"
+  },
+  {
+    "doctype": "Scheduled Job Type",
+    "name": "k9_vaccination_reminder",
+    "method": "k9sms.tasks.send_vaccination_reminders",
+    "frequency": "Daily",
+    "cron_format": "0 7 * * *"
+  },
+  {
+    "doctype": "Scheduled Job Type",
+    "name": "k9_stock_level_monitor",
+    "method": "k9sms.tasks.check_stock_levels",
+    "frequency": "Daily",
+    "cron_format": "0 8 * * *"
+  },
+  {
+    "doctype": "Scheduled Job Type",
+    "name": "k9_medical_leave_status_update",
+    "method": "k9sms.tasks.update_medical_leave_status",
+    "frequency": "Daily",
+    "cron_format": "0 1 * * *"
+  },
+  {
+    "doctype": "Scheduled Job Type",
+    "name": "k9_weekly_weight_trend_analysis",
+    "method": "k9sms.tasks.analyze_weight_trends",
+    "frequency": "Weekly",
+    "cron_format": "0 6 * * 1"
+  },
+  {
+    "doctype": "Scheduled Job Type",
+    "name": "k9_monthly_training_compliance_report",
+    "method": "k9sms.tasks.generate_training_compliance_report",
+    "frequency": "Monthly",
+    "cron_format": "0 6 1 * *"
+  }
+]

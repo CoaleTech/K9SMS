@@ -1,0 +1,133 @@
+[
+  {
+    "name": "K9 Incident Report Workflow",
+    "document_type": "K9 Incident Report",
+    "is_active": 1,
+    "workflow_state_field": "workflow_state",
+    "states": [
+      {
+        "state": "Draft",
+        "doc_status": 0,
+        "allow_edit": "K9 Handler"
+      },
+      {
+        "state": "Pending Commander Review",
+        "doc_status": 0,
+        "allow_edit": "K9 Unit Commander"
+      },
+      {
+        "state": "Pending Legal Review",
+        "doc_status": 0,
+        "allow_edit": "K9 Legal"
+      },
+      {
+        "state": "Closed",
+        "doc_status": 1,
+        "allow_edit": ""
+      },
+      {
+        "state": "Rejected",
+        "doc_status": 0,
+        "allow_edit": "K9 Handler"
+      }
+    ],
+    "transitions": [
+      {
+        "state": "Draft",
+        "action": "Submit for Review",
+        "next_state": "Pending Commander Review",
+        "allowed": "K9 Handler"
+      },
+      {
+        "state": "Pending Commander Review",
+        "action": "Approve",
+        "next_state": "Pending Legal Review",
+        "allowed": "K9 Unit Commander",
+        "condition": "doc.incident_type in ['Use of Force', 'Bite Incident', 'K9 Injury']"
+      },
+      {
+        "state": "Pending Commander Review",
+        "action": "Approve and Close",
+        "next_state": "Closed",
+        "allowed": "K9 Unit Commander"
+      },
+      {
+        "state": "Pending Commander Review",
+        "action": "Reject",
+        "next_state": "Rejected",
+        "allowed": "K9 Unit Commander"
+      },
+      {
+        "state": "Pending Legal Review",
+        "action": "Approve and Close",
+        "next_state": "Closed",
+        "allowed": "K9 Legal"
+      },
+      {
+        "state": "Pending Legal Review",
+        "action": "Reject",
+        "next_state": "Rejected",
+        "allowed": "K9 Legal"
+      },
+      {
+        "state": "Rejected",
+        "action": "Resubmit",
+        "next_state": "Pending Commander Review",
+        "allowed": "K9 Handler"
+      }
+    ]
+  },
+  {
+    "name": "K9 Medical Leave Workflow",
+    "document_type": "K9 Medical Leave",
+    "is_active": 1,
+    "workflow_state_field": "workflow_state",
+    "states": [
+      {
+        "state": "Pending",
+        "doc_status": 0,
+        "allow_edit": "K9 Handler,K9 Veterinarian"
+      },
+      {
+        "state": "Approved",
+        "doc_status": 1,
+        "allow_edit": ""
+      },
+      {
+        "state": "Active",
+        "doc_status": 1,
+        "allow_edit": "K9 Veterinarian"
+      },
+      {
+        "state": "Completed",
+        "doc_status": 1,
+        "allow_edit": ""
+      },
+      {
+        "state": "Cancelled",
+        "doc_status": 2,
+        "allow_edit": ""
+      }
+    ],
+    "transitions": [
+      {
+        "state": "Pending",
+        "action": "Approve",
+        "next_state": "Approved",
+        "allowed": "K9 Veterinarian,K9 Unit Commander"
+      },
+      {
+        "state": "Pending",
+        "action": "Cancel",
+        "next_state": "Cancelled",
+        "allowed": "K9 Veterinarian,K9 Unit Commander"
+      },
+      {
+        "state": "Active",
+        "action": "Complete",
+        "next_state": "Completed",
+        "allowed": "K9 Veterinarian"
+      }
+    ]
+  }
+]

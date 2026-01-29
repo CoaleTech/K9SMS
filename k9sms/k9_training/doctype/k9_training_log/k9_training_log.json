@@ -137,14 +137,14 @@
       "fieldtype": "Percent",
       "label": "Performance Score",
       "read_only": 1,
-      "precision": "0"
+      "precision": 0
     },
     {
       "fieldname": "average_response_time",
       "fieldtype": "Float",
       "label": "Average Response Time (sec)",
       "read_only": 1,
-      "precision": "2"
+      "precision": 2
     },
     {
       "fieldname": "trials_conducted",

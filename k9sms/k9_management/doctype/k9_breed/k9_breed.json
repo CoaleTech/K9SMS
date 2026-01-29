@@ -68,13 +68,13 @@
       "fieldname": "average_weight_male_kg",
       "fieldtype": "Float",
       "label": "Avg Weight Male (kg)",
-      "precision": "1"
+      "precision": 1
     },
     {
       "fieldname": "average_weight_female_kg",
       "fieldtype": "Float",
       "label": "Avg Weight Female (kg)",
-      "precision": "1"
+      "precision": 1
     },
     {
       "fieldname": "column_break_2",
@@ -84,13 +84,13 @@
       "fieldname": "average_height_male_cm",
       "fieldtype": "Float",
       "label": "Avg Height Male (cm)",
-      "precision": "1"
+      "precision": 1
     },
     {
       "fieldname": "average_height_female_cm",
       "fieldtype": "Float",
       "label": "Avg Height Female (cm)",
-      "precision": "1"
+      "precision": 1
     },
     {
       "collapsible": 1,
@@ -118,7 +118,8 @@
       "fieldname": "suitable_specializations",
       "fieldtype": "Table",
       "label": "Suitable Specializations",
-      "options": "K9 Specialization Item"
+      "options": "K9 Specialization Item",
+      "read_only": 1
     },
     {
       "fieldname": "breed_notes",

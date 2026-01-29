@@ -8,6 +8,7 @@
   "engine": "InnoDB",
   "field_order": [
     "tab_identity",
+    "naming_series",
     "k9_photo",
     "k9_name",
     "call_name",
@@ -94,6 +95,14 @@
       "fieldname": "tab_identity",
       "fieldtype": "Tab Break",
       "label": "Identity"
+    },
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Select",
+      "label": "Series",
+      "options": "K9-.YYYY.-.#####",
+      "reqd": 1,
+      "set_only_once": 1
     },
     {
       "fieldname": "k9_photo",
@@ -372,14 +381,14 @@
       "fieldname": "current_weight_kg",
       "fieldtype": "Float",
       "label": "Current Weight (kg)",
-      "precision": "2",
+      "precision": 2,
       "read_only": 1
     },
     {
       "fieldname": "ideal_weight_kg",
       "fieldtype": "Float",
       "label": "Ideal Weight (kg)",
-      "precision": "2"
+      "precision": 2
     },
     {
       "fieldname": "weight_status",
@@ -396,7 +405,7 @@
       "fieldname": "height_at_withers_cm",
       "fieldtype": "Float",
       "label": "Height at Withers (cm)",
-      "precision": "1"
+      "precision": 1
     },
     {
       "fieldname": "temperament_score",
@@ -463,8 +472,7 @@
     {
       "fieldname": "html_training_summary",
       "fieldtype": "HTML",
-      "label": "Training Summary",
-      "options": "<div id='training-summary-chart'></div>"
+      "label": "Training Summary"
     },
     {
       "fieldname": "total_training_hours",
@@ -571,110 +579,14 @@
   "in_create": 0,
   "in_dialog": 0,
   "is_submittable": 0,
-  "links": [
-    {
-      "group": "Training",
-      "link_doctype": "K9 Training Log",
-      "link_fieldname": "k9_profile"
-    },
-    {
-      "group": "Training",
-      "link_doctype": "K9 Certification",
-      "link_fieldname": "k9_profile"
-    },
-    {
-      "group": "Health",
-      "link_doctype": "K9 Medical Record",
-      "link_fieldname": "k9_profile"
-    },
-    {
-      "group": "Health",
-      "link_doctype": "K9 Weight Log",
-      "link_fieldname": "k9_profile"
-    },
-    {
-      "group": "Operations",
-      "link_doctype": "K9 Deployment",
-      "link_fieldname": "k9_profile"
-    },
-    {
-      "group": "Operations",
-      "link_doctype": "K9 Incident Report",
-      "link_fieldname": "k9_profile"
-    },
-    {
-      "group": "Logistics",
-      "link_doctype": "K9 Feeding Log",
-      "link_fieldname": "k9_profile"
-    },
-    {
-      "group": "Logistics",
-      "link_doctype": "K9 Diet Plan",
-      "link_fieldname": "k9_profile"
-    }
-  ],
+  "links": [],
   "modified": "2026-01-28 00:00:00.000000",
   "modified_by": "Administrator",
   "module": "K9 Management",
   "name": "K9 Profile",
   "naming_rule": "Expression",
   "owner": "Administrator",
-  "permissions": [
-    {
-      "create": 1,
-      "delete": 1,
-      "email": 1,
-      "export": 1,
-      "import": 1,
-      "print": 1,
-      "read": 1,
-      "report": 1,
-      "role": "K9 System Manager",
-      "share": 1,
-      "write": 1
-    },
-    {
-      "create": 1,
-      "delete": 1,
-      "email": 1,
-      "export": 1,
-      "print": 1,
-      "read": 1,
-      "report": 1,
-      "role": "K9 Unit Commander",
-      "share": 1,
-      "write": 1
-    },
-    {
-      "email": 1,
-      "print": 1,
-      "read": 1,
-      "report": 1,
-      "role": "K9 Training Supervisor",
-      "write": 1
-    },
-    {
-      "email": 1,
-      "print": 1,
-      "read": 1,
-      "report": 1,
-      "role": "K9 Veterinarian",
-      "write": 1
-    },
-    {
-      "email": 1,
-      "print": 1,
-      "read": 1,
-      "report": 1,
-      "role": "K9 Quartermaster",
-      "share": 1
-    },
-    {
-      "if_owner": 0,
-      "read": 1,
-      "role": "K9 Handler"
-    }
-  ],
+  "permissions": [],
   "quick_entry": 1,
   "read_only": 0,
   "read_only_onload": 0,
@@ -686,29 +598,5 @@
   "states": [],
   "title_field": "call_name",
   "track_changes": 1,
-  "naming_series": "K9-.YYYY.-.#####",
-  "v16_data_masking": {
-    "enabled": true,
-    "exempt_roles": [
-      "K9 System Manager",
-      "K9 Unit Commander",
-      "K9 Veterinarian"
-    ],
-    "masked_fields": [
-      "microchip_id"
-    ]
-  },
-  "v16_form_config": {
-    "enable_tab_urls": true,
-    "sidebar_position": "right",
-    "tabs": [
-      "identity",
-      "lifecycle",
-      "assignment",
-      "health",
-      "training",
-      "documents",
-      "statistics"
-    ]
-  }
+  "naming_series": "K9-.YYYY.-.#####"
 }

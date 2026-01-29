@@ -1,0 +1,25 @@
+{
+  "app_name": "K9 Handler",
+  "technology_stack": {
+    "framework": "Vue 3",
+    "ui_library": "Frappe UI",
+    "state_management": "Pinia",
+    "styling": "Tailwind CSS with Espresso preset",
+    "offline_storage": "IndexedDB"
+  },
+  "colors": {
+    "primary": "#1E3A5F",
+    "secondary": "#2E7D32",
+    "accent": "#F57C00"
+  },
+  "dark_mode": true,
+  "offline_enabled": true,
+  "screens": [
+    "Home",
+    "K9 Profile",
+    "Log Feed",
+    "Log Training",
+    "Deployment",
+    "Incident Report"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "app": "k9sms",
   "charts": [],
-  "content": "[]",
+  "content": "[{\"id\": \"k9-training-dashboard-header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>K9 Training & Certification</b></span>\", \"col\": 12}}, {\"id\": \"k9-training-logs-card\", \"type\": \"card\", \"data\": {\"card_name\": \"Training Hours\", \"col\": 3}}, {\"id\": \"k9-training-certs-card\", \"type\": \"card\", \"data\": {\"card_name\": \"Valid Certs\", \"col\": 3}}, {\"id\": \"k9-training-expiring-card\", \"type\": \"card\", \"data\": {\"card_name\": \"Expiring Soon\", \"col\": 3}}, {\"id\": \"k9-training-compliance-card\", \"type\": \"card\", \"data\": {\"card_name\": \"Compliance\", \"col\": 3}}]",
   "creation": "2026-01-29 00:00:00.000000",
   "custom_blocks": [],
   "docstatus": 0,
@@ -17,7 +17,7 @@
     {
       "hidden": 0,
       "is_query_report": 0,
-      "label": "Training Records",
+      "label": "Training",
       "link_count": 0,
       "type": "Card Break"
     },
@@ -46,7 +46,7 @@
     {
       "hidden": 0,
       "is_query_report": 0,
-      "label": "Configuration",
+      "label": "Master Data",
       "link_count": 0,
       "type": "Card Break"
     },
@@ -60,10 +60,28 @@
       "link_type": "DocType",
       "onboard": 0,
       "type": "Link"
+    },
+    {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Reports",
+      "link_count": 0,
+      "type": "Card Break"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 1,
+      "label": "Certification Status",
+      "link_count": 0,
+      "link_to": "K9 Certification Status",
+      "link_type": "Report",
+      "onboard": 0,
+      "type": "Link"
     }
   ],
   "module": "K9 Training",
-  "modified": "2026-01-29 00:00:00.000000",
+  "modified": "2026-01-30 00:00:00.000000",
   "modified_by": "Administrator",
   "name": "K9 Training",
   "owner": "Administrator",
@@ -75,9 +93,9 @@
     {
       "color": "Orange",
       "doc_view": "List",
-      "format": "{}",
+      "format": "{} Logs",
       "is_query_report": 0,
-      "label": "Training Logs",
+      "label": "Training Log",
       "link_count": 0,
       "link_to": "K9 Training Log",
       "link_type": "DocType",
@@ -88,7 +106,7 @@
     {
       "color": "Green",
       "doc_view": "List",
-      "format": "{}",
+      "format": "{} Valid",
       "is_query_report": 0,
       "label": "Certifications",
       "link_count": 0,
@@ -99,12 +117,26 @@
       "type_restrictions": ""
     },
     {
+      "color": "Red",
+      "doc_view": "List",
+      "format": "{}",
+      "is_query_report": 0,
+      "label": "Expiring Soon",
+      "link_count": 0,
+      "link_to": "K9 Certification",
+      "link_type": "DocType",
+      "onboard": 0,
+      "stats_filter": "{\"status\": \"Expiring Soon\"}",
+      "type": "DocType",
+      "type_restrictions": ""
+    },
+    {
       "color": "Blue",
       "doc_view": "List",
       "is_query_report": 1,
-      "label": "Compliance Report",
+      "label": "Certification Status",
       "link_count": 0,
-      "link_to": "K9 Training Compliance Report",
+      "link_to": "K9 Certification Status",
       "link_type": "Report",
       "onboard": 0,
       "type": "Report",

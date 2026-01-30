@@ -4,6 +4,12 @@ from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
 from frappe.utils import flt
+from k9sms.config import (
+	WEIGHT_CHANGE_PERCENT_ALERT,
+	WEIGHT_CHANGE_PERCENT_MODERATE,
+	BCS_UNDERWEIGHT_THRESHOLD,
+	BCS_OVERWEIGHT_THRESHOLD
+)
 
 
 class K9WeightLog(Document):
@@ -60,16 +66,15 @@ class K9WeightLog(Document):
 
 		# Calculate weight status based on body condition score if available
 		if self.body_condition_score:
-			if self.body_condition_score < 4:
+			if self.body_condition_score < BCS_UNDERWEIGHT_THRESHOLD:
 				profile.weight_status = "Underweight"
-			elif self.body_condition_score > 6:
+			elif self.body_condition_score > BCS_OVERWEIGHT_THRESHOLD:
 				profile.weight_status = "Overweight"
 			else:
 				profile.weight_status = "Normal"
 
 			# Set alert level if significant weight change
-			if abs(self.weight_change_percent or 0) > 5:
+			if abs(self.weight_change_percent or 0) > WEIGHT_CHANGE_PERCENT_MODERATE:
 				profile.weight_status = "Alert"
 
-		profile.save(ignore_permissions=True)
-		frappe.db.commit()
+		profile.save()

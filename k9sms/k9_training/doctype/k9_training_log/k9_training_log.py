@@ -78,3 +78,36 @@ class K9TrainingLog(Document):
 			self.trials_successful = 0
 			self.performance_score = 0
 			self.average_response_time = 0
+
+	def on_submit(self):
+		"""Update K9 Profile training statistics"""
+		self.update_profile_stats()
+
+	def update_profile_stats(self):
+		"""Update K9 Profile with training statistics"""
+		if not self.k9_profile:
+			return
+
+		# Update total training hours in profile
+		total_hours = frappe.db.sql("""
+			SELECT SUM(duration_minutes) as total_minutes
+			FROM `tabK9 Training Log`
+			WHERE k9_profile = %s AND docstatus = 1
+		""", (self.k9_profile,), as_dict=True)[0].total_minutes or 0
+
+		frappe.db.set_value("K9 Profile", self.k9_profile, "total_training_hours", round(total_hours / 60, 2))
+
+		# Update hours this month
+		from frappe.utils import get_first_day, today
+		this_month = get_first_day(today())
+		monthly_hours = frappe.db.sql("""
+			SELECT SUM(duration_minutes) as monthly_minutes
+			FROM `tabK9 Training Log`
+			WHERE k9_profile = %s AND training_date >= %s AND docstatus = 1
+		""", (self.k9_profile, this_month), as_dict=True)[0].monthly_minutes or 0
+
+		frappe.db.set_value("K9 Profile", self.k9_profile, "training_hours_this_month", round(monthly_hours / 60, 2))
+
+	def on_cancel(self):
+		"""Revert K9 Profile training statistics"""
+		self.update_profile_stats()

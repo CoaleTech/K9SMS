@@ -113,5 +113,7 @@ class K9FeedingLog(Document):
 			self.stock_entry = stock_entry.name
 
 		except Exception as e:
-			# Log error but don't fail the submission
-			frappe.msgprint(_("Note: Stock entry could not be created: {0}").format(str(e)))
+			# Log error for tracking but don't fail the feeding log submission
+			error_msg = _("Stock entry could not be created for {0}: {1}").format(self.food_item, str(e))
+			frappe.log_error(error_msg, "K9 Feeding Log Stock Entry")
+			frappe.msgprint(_("Note: Stock entry could not be created. The feeding log was saved anyway."))

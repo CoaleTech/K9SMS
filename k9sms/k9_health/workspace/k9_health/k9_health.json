@@ -1,14 +1,14 @@
 {
   "app": "k9sms",
   "charts": [],
-  "content": "[]",
+  "content": "[{\"id\": \"k9-health-dashboard-header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>K9 Health & Wellness</b></span>\", \"col\": 12}}, {\"id\": \"k9-health-active-card\", \"type\": \"card\", \"data\": {\"card_name\": \"Active K9s\", \"col\": 3}}, {\"id\": \"k9-health-medical-card\", \"type\": \"card\", \"data\": {\"card_name\": \"Medical Leave\", \"col\": 3}}, {\"id\": \"k9-health-weight-card\", \"type\": \"card\", \"data\": {\"card_name\": \"Weight Alerts\", \"col\": 3}}, {\"id\": \"k9-health-vet-card\", \"type\": \"card\", \"data\": {\"card_name\": \"Vet Visits\", \"col\": 3}}]",
   "creation": "2026-01-29 00:00:00.000000",
   "custom_blocks": [],
   "docstatus": 0,
   "doctype": "Workspace",
   "for_user": "",
   "hide_custom": 0,
-  "icon": "heart",
+  "icon": "heart-pulse",
   "idx": 0,
   "indicator_color": "#2E7D32",
   "is_hidden": 0,
@@ -17,7 +17,7 @@
     {
       "hidden": 0,
       "is_query_report": 0,
-      "label": "Medical Management",
+      "label": "Medical Records",
       "link_count": 0,
       "type": "Card Break"
     },
@@ -68,7 +68,7 @@
     {
       "hidden": 0,
       "is_query_report": 0,
-      "label": "Reports & Analytics",
+      "label": "Reports",
       "link_count": 0,
       "type": "Card Break"
     },
@@ -85,7 +85,7 @@
     }
   ],
   "module": "K9 Health",
-  "modified": "2026-01-29 00:00:00.000000",
+  "modified": "2026-01-30 00:00:00.000000",
   "modified_by": "Administrator",
   "name": "K9 Health",
   "owner": "Administrator",
@@ -97,33 +97,44 @@
     {
       "color": "Green",
       "doc_view": "List",
-      "format": "{} Active",
+      "format": "{} Records",
       "is_query_report": 0,
       "label": "Medical Records",
       "link_count": 0,
       "link_to": "K9 Medical Record",
       "link_type": "DocType",
       "onboard": 0,
-      "stats_filter": "{\"status\": \"Active\"}",
       "type": "DocType",
       "type_restrictions": ""
     },
     {
       "color": "Blue",
       "doc_view": "List",
-      "format": "{} Active",
+      "format": "{} Logs",
       "is_query_report": 0,
-      "label": "Weight Logs",
+      "label": "Weight Log",
       "link_count": 0,
       "link_to": "K9 Weight Log",
       "link_type": "DocType",
       "onboard": 0,
-      "stats_filter": "{\"status\": \"Active\"}",
       "type": "DocType",
       "type_restrictions": ""
     },
     {
       "color": "Orange",
+      "doc_view": "List",
+      "format": "{} Active",
+      "is_query_report": 0,
+      "label": "Medical Leave",
+      "link_count": 0,
+      "link_to": "K9 Medical Leave",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "DocType",
+      "type_restrictions": ""
+    },
+    {
+      "color": "Purple",
       "doc_view": "List",
       "is_query_report": 1,
       "label": "Health Summary",

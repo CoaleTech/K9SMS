@@ -6,6 +6,32 @@ from frappe.model.document import Document
 
 
 class K9Profile(Document):
+	def validate(self):
+		"""Validate K9 Profile before save"""
+		self.validate_microchip_id()
+		self.validate_dates()
+
+	def validate_microchip_id(self):
+		"""Validate microchip ID format (15-digit ISO 11784/11785)"""
+		import re
+		if self.microchip_id:
+			if not re.match(r'^\d{15}$', self.microchip_id):
+				frappe.throw(_("Microchip ID must be exactly 15 digits (ISO 11784/11785 format)"))
+
+			# Check for duplicate microchip ID
+			existing = frappe.db.exists("K9 Profile", {
+				"microchip_id": self.microchip_id,
+				"name": ["!=", self.name]
+			})
+			if existing:
+				frappe.throw(_("This Microchip ID is already registered to another K9"))
+
+	def validate_dates(self):
+		"""Validate date consistency"""
+		if self.date_of_birth and self.date_acquired:
+			if self.date_acquired < self.date_of_birth:
+				frappe.throw(_("Date Acquired cannot be before Date of Birth"))
+
 	def before_save(self):
 		from datetime import date
 		from dateutil.relativedelta import relativedelta

@@ -1,7 +1,7 @@
 {
   "app": "k9sms",
   "charts": [],
-  "content": "[]",
+  "content": "[{\"id\": \"k9-logistics-dashboard-header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>K9 Logistics & Supply</b></span>\", \"col\": 12}}, {\"id\": \"k9-logistics-feeding-card\", \"type\": \"card\", \"data\": {\"card_name\": \"Today's Feedings\", \"col\": 3}}, {\"id\": \"k9-logistics-diet-card\", \"type\": \"card\", \"data\": {\"card_name\": \"Active Diet Plans\", \"col\": 3}}, {\"id\": \"k9-logistics-vehicle-card\", \"type\": \"card\", \"data\": {\"card_name\": \"Active Vehicles\", \"col\": 3}}, {\"id\": \"k9-logistics-stock-card\", \"type\": \"card\", \"data\": {\"card_name\": \"Stock Alerts\", \"col\": 3}}]",
   "creation": "2026-01-29 00:00:00.000000",
   "custom_blocks": [],
   "docstatus": 0,
@@ -17,7 +17,7 @@
     {
       "hidden": 0,
       "is_query_report": 0,
-      "label": "Logistics",
+      "label": "Nutrition",
       "link_count": 0,
       "type": "Card Break"
     },
@@ -44,6 +44,13 @@
       "type": "Link"
     },
     {
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "Transportation",
+      "link_count": 0,
+      "type": "Card Break"
+    },
+    {
       "dependencies": "",
       "hidden": 0,
       "is_query_report": 0,
@@ -53,10 +60,21 @@
       "link_type": "DocType",
       "onboard": 0,
       "type": "Link"
+    },
+    {
+      "dependencies": "",
+      "hidden": 0,
+      "is_query_report": 0,
+      "label": "K9 Kennel Facility",
+      "link_count": 0,
+      "link_to": "K9 Kennel Facility",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "Link"
     }
   ],
   "module": "K9 Logistics",
-  "modified": "2026-01-29 00:00:00.000000",
+  "modified": "2026-01-30 00:00:00.000000",
   "modified_by": "Administrator",
   "name": "K9 Logistics",
   "owner": "Administrator",
@@ -68,9 +86,9 @@
     {
       "color": "Purple",
       "doc_view": "List",
-      "format": "{}",
+      "format": "{} Logs",
       "is_query_report": 0,
-      "label": "Feeding Logs",
+      "label": "Feeding Log",
       "link_count": 0,
       "link_to": "K9 Feeding Log",
       "link_type": "DocType",
@@ -81,7 +99,7 @@
     {
       "color": "Green",
       "doc_view": "List",
-      "format": "{}",
+      "format": "{} Active",
       "is_query_report": 0,
       "label": "Diet Plans",
       "link_count": 0,
@@ -94,11 +112,24 @@
     {
       "color": "Blue",
       "doc_view": "List",
-      "format": "{}",
+      "format": "{} Active",
       "is_query_report": 0,
       "label": "Vehicles",
       "link_count": 0,
       "link_to": "K9 Vehicle",
+      "link_type": "DocType",
+      "onboard": 0,
+      "type": "DocType",
+      "type_restrictions": ""
+    },
+    {
+      "color": "Orange",
+      "doc_view": "List",
+      "format": "{}",
+      "is_query_report": 0,
+      "label": "Kennels",
+      "link_count": 0,
+      "link_to": "K9 Kennel Facility",
       "link_type": "DocType",
       "onboard": 0,
       "type": "DocType",

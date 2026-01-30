@@ -586,7 +586,17 @@
   "name": "K9 Profile",
   "naming_rule": "Expression",
   "owner": "Administrator",
-  "permissions": [],
+  "permissions": [
+    {"create": 1, "delete": 1, "read": 1, "role": "K9 System Manager", "write": 1},
+    {"create": 1, "if_owner": 1, "read": 1, "role": "K9 Unit Commander", "write": 1},
+    {"create": 0, "delete": 0, "read": 1, "role": "K9 Handler", "write": 0},
+    {"create": 1, "delete": 0, "read": 1, "role": "K9 Training Supervisor", "write": 1},
+    {"create": 1, "delete": 0, "read": 1, "role": "K9 Veterinarian", "write": 1},
+    {"create": 0, "delete": 0, "read": 1, "role": "K9 Kennel Technician", "write": 0},
+    {"create": 0, "delete": 0, "read": 1, "role": "K9 Quartermaster", "write": 0},
+    {"create": 0, "delete": 0, "read": 1, "role": "K9 Legal", "write": 0},
+    {"create": 0, "delete": 0, "perm_level": 1, "read": 1, "role": "K9 Auditor", "write": 0}
+  ],
   "quick_entry": 1,
   "read_only": 0,
   "read_only_onload": 0,

@@ -139,18 +139,24 @@ def end_deployment():
         frappe.log_error(f"K9 End Deployment API Error: {str(e)}")
         return {"error": str(e)}
 
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist()
 def get_k9_emergency_card():
-    """Get emergency medical card for a K9 (public access)"""
+    """Get emergency medical card for a K9 (requires authentication)"""
     try:
         k9_id = frappe.local.form_dict.get("k9_id")
         if not k9_id:
             frappe.throw(_("K9 ID is required"))
 
+        # Audit log access
+        frappe.log_error(
+            f"Emergency card accessed for K9 ID: {k9_id} by {frappe.session.user}",
+            "K9 Emergency Card Access"
+        )
+
         # Find K9 by microchip ID or name
         k9 = frappe.db.get_value("K9 Profile",
             {"microchip_id": k9_id},
-            ["name", "call_name", "k9_name", "sex", "color_markings", "current_handler", "emergency_contact"],
+            ["name", "call_name", "k9_name", "sex", "color_markings", "current_handler"],
             as_dict=True
         )
 
@@ -158,20 +164,28 @@ def get_k9_emergency_card():
             # Try searching by call name
             k9 = frappe.db.get_value("K9 Profile",
                 {"call_name": k9_id},
-                ["name", "call_name", "k9_name", "sex", "color_markings", "current_handler", "emergency_contact"],
+                ["name", "call_name", "k9_name", "sex", "color_markings", "current_handler"],
                 as_dict=True
             )
 
         if not k9:
             frappe.throw(_("K9 not found"))
 
-        # Get recent medical info
-        medical_info = frappe.db.get_value("K9 Medical Record",
-            {"k9_profile": k9.name, "docstatus": 1},
-            ["diagnosis", "treatment", "medications"],
-            order_by="creation desc",
-            as_dict=True
-        )
+        # Get emergency contact from handler
+        emergency_contact = ""
+        if k9.current_handler:
+            emergency_contact = frappe.db.get_value("Employee", k9.current_handler, "cell_number")
+
+        # Get recent medical info (restricted - veterinarians and handlers only)
+        user_has_medical_access = frappe.has_permission("K9 Medical Record", "read", doc=None)
+        medical_info = None
+        if user_has_medical_access:
+            medical_info = frappe.db.get_value("K9 Medical Record",
+                {"k9_profile": k9.name, "docstatus": 1},
+                ["diagnosis", "treatment", "medications"],
+                order_by="creation desc",
+                as_dict=True
+            )
 
         return {
             "k9_name": k9.call_name or k9.k9_name,
@@ -179,7 +193,7 @@ def get_k9_emergency_card():
             "sex": k9.sex,
             "color_markings": k9.color_markings,
             "handler": k9.current_handler,
-            "emergency_contact": k9.emergency_contact,
+            "emergency_contact": emergency_contact,
             "medical_conditions": medical_info.diagnosis if medical_info else "",
             "current_medications": medical_info.medications if medical_info else "",
             "last_updated": frappe.utils.now()

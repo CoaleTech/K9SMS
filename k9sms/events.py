@@ -1,6 +1,9 @@
 import frappe
 from frappe import _
 from frappe.utils import today, add_days, get_datetime, now_datetime, time_diff_in_seconds
+from k9sms.config import (
+	CERTIFICATION_EXPIRY_WARNING_DAYS
+)
 
 class K9Profile:
     @staticmethod
@@ -34,42 +37,6 @@ class K9Profile:
             doc.status_changed_on = frappe.utils.today()
             doc.status_changed_by = frappe.session.user
 
-class WeightLog:
-    @staticmethod
-    def calculate_variance(doc, method):
-        """Calculate weight variance for K9 Weight Log"""
-        previous_logs = frappe.get_all(
-            'K9 Weight Log',
-            filters={'k9_profile': doc.k9_profile, 'name': ['!=', doc.name or ''], 'date': ['<', doc.date]},
-            fields=['weight_kg'],
-            order_by='date desc',
-            limit=1
-        )
-
-        if previous_logs:
-            doc.previous_weight_kg = previous_logs[0].weight_kg
-            doc.weight_change_kg = round(doc.weight_kg - doc.previous_weight_kg, 2)
-            if doc.previous_weight_kg > 0:
-                doc.weight_change_percent = round((doc.weight_change_kg / doc.previous_weight_kg) * 100, 2)
-
-    @staticmethod
-    def update_profile_and_alert(doc, method):
-        """Update profile weight and create alerts if needed"""
-        # Update current weight in profile
-        frappe.db.set_value("K9 Profile", doc.k9_profile, "current_weight_kg", doc.weight_kg)
-
-        # Check for significant weight changes
-        if abs(doc.weight_change_percent or 0) > 10:
-            # Create notification
-            frappe.get_doc({
-                "doctype": "Notification Log",
-                "document_type": "K9 Weight Log",
-                "document_name": doc.name,
-                "subject": f"Significant Weight Change for {doc.k9_profile}",
-                "message": f"Weight change of {doc.weight_change_percent}% detected",
-                "type": "Alert"
-            }).insert()
-
 class TrainingLog:
     @staticmethod
     def validate_k9_availability(doc, method):
@@ -77,90 +44,6 @@ class TrainingLog:
         k9_status = frappe.db.get_value("K9 Profile", doc.k9_profile, "status")
         if k9_status not in ["Active", "Light Duty", "In Training"]:
             frappe.throw(_("K9 is not available for training"))
-
-    @staticmethod
-    def calculate_metrics(doc, method):
-        """Calculate training metrics"""
-        if doc.start_time and doc.end_time:
-            diff_seconds = time_diff_in_seconds(doc.end_time, doc.start_time)
-            doc.duration_minutes = max(0, int(diff_seconds / 60))
-
-        if doc.trials_conducted and doc.trials_conducted > 0:
-            doc.performance_score = round((doc.trials_successful / doc.trials_conducted) * 100, 2)
-
-        if doc.response_times:
-            valid_times = [rt.response_time_seconds for rt in doc.response_times if rt.response_time_seconds]
-            if valid_times:
-                doc.average_response_time = round(sum(valid_times) / len(valid_times), 2)
-
-    @staticmethod
-    def update_profile_stats(doc, method):
-        """Update training statistics in K9 profile"""
-        # Update total training hours
-        total_hours = frappe.db.sql("""
-            SELECT SUM(duration_minutes) as total_minutes
-            FROM `tabK9 Training Log`
-            WHERE k9_profile = %s AND docstatus = 1
-        """, (doc.k9_profile,), as_dict=True)[0].total_minutes or 0
-
-        frappe.db.set_value("K9 Profile", doc.k9_profile, "total_training_hours", round(total_hours / 60, 2))
-
-        # Update hours this month
-        this_month = frappe.utils.get_first_day(today())
-        monthly_hours = frappe.db.sql("""
-            SELECT SUM(duration_minutes) as monthly_minutes
-            FROM `tabK9 Training Log`
-            WHERE k9_profile = %s AND date >= %s AND docstatus = 1
-        """, (doc.k9_profile, this_month), as_dict=True)[0].monthly_minutes or 0
-
-        frappe.db.set_value("K9 Profile", doc.k9_profile, "training_hours_this_month", round(monthly_hours / 60, 2))
-
-class Deployment:
-    @staticmethod
-    def validate_k9_availability(doc, method):
-        """Validate that K9 is available for deployment"""
-        k9_status = frappe.db.get_value("K9 Profile", doc.k9_profile, "status")
-        if k9_status not in ["Active", "Light Duty"]:
-            frappe.throw(_("K9 is not available for deployment"))
-
-    @staticmethod
-    def calculate_duration(doc, method):
-        """Calculate deployment duration"""
-        if doc.start_time and doc.end_time:
-            diff_seconds = time_diff_in_seconds(doc.end_time, doc.start_time)
-            doc.duration_minutes = max(0, int(diff_seconds / 60))
-
-        if doc.use_of_force or doc.bite_incident:
-            doc.incident_report_required = 1
-        else:
-            doc.incident_report_required = 0
-
-    @staticmethod
-    def update_profile_stats(doc, method):
-        """Update deployment statistics in K9 profile"""
-        # Update total deployments
-        total_deployments = frappe.db.count("K9 Deployment", {
-            "k9_profile": doc.k9_profile,
-            "docstatus": 1
-        })
-        frappe.db.set_value("K9 Profile", doc.k9_profile, "total_deployments", total_deployments)
-
-        # Update total positive alerts and apprehensions
-        stats = frappe.db.sql("""
-            SELECT
-                SUM(positive_alerts) as total_alerts,
-                SUM(apprehensions) as total_apprehensions
-            FROM `tabK9 Deployment`
-            WHERE k9_profile = %s AND docstatus = 1
-        """, (doc.k9_profile,), as_dict=True)[0]
-
-        frappe.db.set_value("K9 Profile", doc.k9_profile, "total_positive_alerts", stats.total_alerts or 0)
-        frappe.db.set_value("K9 Profile", doc.k9_profile, "total_apprehensions", stats.total_apprehensions or 0)
-
-        # Calculate success rate
-        if total_deployments > 0:
-            success_rate = round(((stats.total_alerts or 0) / total_deployments) * 100, 2)
-            frappe.db.set_value("K9 Profile", doc.k9_profile, "success_rate", success_rate)
 
 class Certification:
     @staticmethod
@@ -173,7 +56,7 @@ class Certification:
             doc.days_until_expiry = days_remaining
             if days_remaining < 0:
                 doc.status = 'Expired'
-            elif days_remaining <= 30:
+            elif days_remaining <= CERTIFICATION_EXPIRY_WARNING_DAYS:
                 doc.status = 'Expiring Soon'
             else:
                 doc.status = 'Valid'

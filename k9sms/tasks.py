@@ -1,6 +1,15 @@
 import frappe
 from frappe import _
 from frappe.utils import today, add_days, get_datetime, now_datetime
+from k9sms.config import (
+	CERTIFICATION_EXPIRY_WARNING_DAYS,
+	CERTIFICATION_EXPIRY_CRITICAL_DAYS,
+	VACCINATION_REMINDER_DAYS,
+	WEIGHT_ALERT_KG,
+	WEIGHT_TREND_MIN_LOGS,
+	WEIGHT_TREND_DAYS,
+	TRAINING_COMPLIANCE_DAYS
+)
 
 def check_certification_expiry():
     """Check for expiring K9 certifications and send notifications"""
@@ -12,16 +21,16 @@ def check_certification_expiry():
             WHERE status IN ('Valid', 'Expiring Soon')
             AND expiry_date <= %s
             AND docstatus = 1
-        """, (add_days(today(), 30),), as_dict=True)
+        """, (add_days(today(), CERTIFICATION_EXPIRY_WARNING_DAYS),), as_dict=True)
 
         for cert in expiring_certs:
             # Update status if needed
             if cert.days_until_expiry <= 0:
                 frappe.db.set_value("K9 Certification", cert.name, "status", "Expired")
-            elif cert.days_until_expiry <= 30:
+            elif cert.days_until_expiry <= CERTIFICATION_EXPIRY_WARNING_DAYS:
                 frappe.db.set_value("K9 Certification", cert.name, "status", "Expiring Soon")
 
-        frappe.db.commit()
+        # Frappe handles transaction commits automatically
 
         if expiring_certs:
             frappe.logger().info(f"Updated {len(expiring_certs)} K9 certifications with expiry status")
@@ -39,7 +48,7 @@ def send_vaccination_reminders():
             WHERE next_vaccination_due <= %s
             AND next_vaccination_due >= %s
             AND status = 'Active'
-        """, (add_days(today(), 7), today()), as_dict=True)
+        """, (add_days(today(), VACCINATION_REMINDER_DAYS), today()), as_dict=True)
 
         for k9 in due_vaccinations:
             # Create notification (this will trigger the notification system)
@@ -98,7 +107,7 @@ def update_medical_leave_status():
                 k9_profile.status = "Active"
                 k9_profile.save()
 
-        frappe.db.commit()
+        # Frappe handles transaction commits automatically
 
         if ended_leaves:
             frappe.logger().info(f"Completed {len(ended_leaves)} medical leave records")
@@ -119,13 +128,13 @@ def analyze_weight_trends():
             WHERE date >= %s
             AND docstatus = 1
             GROUP BY k9_profile
-            HAVING log_count >= 3
-        """, (add_days(today(), -7),), as_dict=True)
+            HAVING log_count >= WEIGHT_TREND_MIN_LOGS
+        """, (add_days(today(), -WEIGHT_TREND_DAYS),), as_dict=True)
 
         for weight_data in recent_weights:
             # Check for concerning trends
             weight_range = weight_data.max_weight - weight_data.min_weight
-            if weight_range > 2:  # More than 2kg variation
+            if weight_range > WEIGHT_ALERT_KG:  # More than 2kg variation
                 # Create alert
                 frappe.get_doc({
                     "doctype": "Notification Log",
@@ -146,7 +155,7 @@ def generate_training_compliance_report():
     """Generate monthly training compliance report"""
     try:
         # Calculate training compliance for the past month
-        last_month = add_days(today(), -30)
+        last_month = add_days(today(), -TRAINING_COMPLIANCE_DAYS)
 
         compliance_data = frappe.db.sql("""
             SELECT

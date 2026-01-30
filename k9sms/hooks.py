@@ -5,6 +5,11 @@ app_description = "Enterprise Resource Planning for K9 Units - Police, Military,
 app_email = "support@coalescesolutions.com"
 app_license = "MIT"
 
+# Branding
+# --------
+app_logo_url = "/assets/k9sms/images/k9-logo.svg"
+app_home = "/desk/k9_operations"
+
 # Apps
 # ------------------
 
@@ -14,9 +19,10 @@ required_apps = ["frappe", "erpnext", "hrms"]
 add_to_apps_screen = [
 	{
 		"name": "k9sms",
-		"logo": "/assets/frappe/images/app-icon.svg",
+		"logo": "/assets/k9sms/images/k9-logo.svg",
 		"title": "K9 Management System",
-		"route": "/app/k9_operations"
+		"route": "/desk/k9_operations",
+		"has_permission": "k9sms.utils.check_app_permission"
 	}
 ]
 
@@ -84,8 +90,9 @@ add_to_apps_screen = [
 # Installation
 # ------------
 
-# before_install = "k9sms.install.before_install"
-# after_install = "k9sms.install.after_install"
+before_install = "k9sms.install.before_install"
+after_install = "k9sms.install.after_install"
+setup_wizard_complete = "k9sms.setup.setup_wizard_complete"
 
 # Uninstallation
 # ------------
@@ -130,22 +137,14 @@ add_to_apps_screen = [
 # Document Events
 # ---------------
 # Hook on document methods and events
+# Note: Some logic has been moved to controllers for better maintainability
 
 doc_events = {
-    "K9 Weight Log": {
-        "before_save": "k9sms.events.weight_log.calculate_variance",
-        "after_insert": "k9sms.events.weight_log.update_profile_and_alert"
-    },
     "K9 Training Log": {
-        "validate": "k9sms.events.training_log.validate_k9_availability",
-        "before_save": "k9sms.events.training_log.calculate_metrics",
-        "on_submit": "k9sms.events.training_log.update_profile_stats"
+        "validate": "k9sms.events.training_log.validate_k9_availability"
+        # Note: calculate_metrics and update_profile_stats are now in controller
     },
-    "K9 Deployment": {
-        "validate": "k9sms.events.deployment.validate_k9_availability",
-        "before_save": "k9sms.events.deployment.calculate_duration",
-        "on_submit": "k9sms.events.deployment.update_profile_stats"
-    },
+    # K9 Deployment validation handled in controller (more comprehensive checks)
     "K9 Certification": {
         "before_save": "k9sms.events.certification.update_status",
         "on_submit": "k9sms.events.certification.update_profile_status"
@@ -165,6 +164,7 @@ doc_events = {
     "K9 Profile": {
         "before_save": "k9sms.events.k9_profile.calculate_age"
     }
+    # K9 Weight Log logic now fully in controller (before_save, on_submit)
 }
 
 # Scheduled Tasks
@@ -286,6 +286,8 @@ scheduler_events = {
 
 # Fixtures
 # --------
+# Note: K9 Vaccine Type, K9 Specialization, and K9 Breed have their own JSON fixture files
+# in the fixtures/ directory and will be imported automatically.
 
 fixtures = [
     {
@@ -300,15 +302,6 @@ fixtures = [
     },
     {
         "dt": "Workflow"
-    },
-    {
-        "dt": "K9 Vaccine Type"
-    },
-    {
-        "dt": "K9 Specialization"
-    },
-    {
-        "dt": "K9 Breed"
     },
     {
         "dt": "Workspace",
